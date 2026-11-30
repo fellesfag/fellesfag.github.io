@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testoppdrag</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 "Segoe UI",system-ui,sans-serif;background:#f4f1ea;color:#17262b}
+main{max-width:760px;margin:auto;padding:20px}h1{color:#12474f}section{background:#fff;border-radius:10px;padding:20px;margin-top:16px}
+h2{margin-top:0;font-size:1.3rem}label{display:block;font-weight:600;margin:12px 0 4px}
+textarea{width:100%;min-height:110px;font:inherit;padding:10px;border:2px solid #9bb5b5;border-radius:6px}
+button,a.dl{display:inline-block;font:inherit;font-weight:600;background:#12474f;color:#fff;border:0;border-radius:6px;padding:10px 18px;margin:8px 8px 0 0;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.4;cursor:default}a.dl{background:#8f4b1c}video{width:100%;margin-top:12px;border-radius:6px;background:#000}audio{width:100%;margin-top:12px}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Testoppdrag</h1>
+<p>Ingenting sendes fra denne siden. Last ned filene, og legg dem ved i oppgaven i Teams.</p>
+
+<section><h2>1. Skriv</h2><div id="q"></div>
+<button id="word">Last ned som Word</button><button id="clear">Tøm svarene</button></section>
+
+<section><h2>2. Spill inn</h2>
+<button id="a">Start lydopptak</button><button id="v">Start filmopptak</button><button id="stop" disabled>Stopp</button>
+<p id="status" role="status"></p><video id="live" muted playsinline hidden></video><div id="result"></div></section>
+</main>
+<script>
+// BYTT UT SPØRSMÅLENE HER
+const QUESTIONS = ["Hva gikk oppdraget ut på?", "Hva gjorde du, og hvorfor?", "Hva vil du gjøre annerledes neste gang?"];
+const KEY = "testoppdrag", $ = id => document.getElementById(id);
+let saved = []; try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) {}
+const boxes = QUESTIONS.map((q,i) => {
+  const l = document.createElement("label"), t = document.createElement("textarea");
+  l.textContent = q; l.htmlFor = t.id = "s" + i; t.value = saved[i] || "";
+  t.oninput = () => { try { localStorage.setItem(KEY, JSON.stringify(boxes.map(b => b.value))); } catch(e) {} };
+  $("q").append(l, t); return t;
+});
+$("clear").onclick = () => { if (confirm("Slette alle svarene?")) { boxes.forEach(b => b.value = ""); try { localStorage.removeItem(KEY); } catch(e) {} } };
+
+// Lager en ekte .docx uten eksterne bibliotek
+const enc = new TextEncoder();
+const crc = d => { let c = ~0; for (const b of d) { c ^= b; for (let k=0;k<8;k++) c = (c>>>1) ^ (0xEDB88320 & -(c&1)); } return ~c >>> 0; };
+const le = (n,s) => Array.from({length:s}, (_,i) => (n >>> (8*i)) & 255);
+function zip(files) {
+  const out = [], dir = []; let off = 0;
+  for (const [name, text] of files) {
+    const n = enc.encode(name), d = enc.encode(text);
+    const meta = [...le(20,2),...le(0x800,2),...le(0,2),...le(0,2),...le(33,2),...le(crc(d),4),...le(d.length,4),...le(d.length,4),...le(n.length,2),...le(0,2)];
+    out.push(new Uint8Array([...le(0x04034b50,4),...meta]), n, d);
+    dir.push(new Uint8Array([...le(0x02014b50,4),...le(20,2),...meta,...le(0,2),...le(0,2),...le(0,2),...le(0,4),...le(off,4)]), n);
+    off += 30 + n.length + d.length;
+  }
+  const size = dir.reduce((s,x) => s + x.length, 0);
+  const end = new Uint8Array([...le(0x06054b50,4),...le(0,4),...le(files.length,2),...le(files.length,2),...le(size,4),...le(off,4),...le(0,2)]);
+  return new Blob([...out,...dir,end], {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+const esc = s => s.replace(/[^\t\n\r -퟿-�\u{10000}-\u{10FFFF}]/gu,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const para = (s,bold) => `<w:p><w:r>${bold?"<w:rPr><w:b/></w:rPr>":""}<w:t xml:space="preserve">${esc(s)}</w:t></w:r></w:p>`;
+function save(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); }
+$("word").onclick = () => {
+  const body = QUESTIONS.map((q,i) => para(q,true) + boxes[i].value.split("\n").map(x => para(x)).join("") + para("")).join("");
+  save(zip([
+    ["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ["_rels/.rels",'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ["word/document.xml",`<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}</w:body></w:document>`]
+  ]), "svar.docx");
+};
+
+let rec;
+async function start(video) {
+  $("a").disabled = $("v").disabled = true;
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({audio:true, video});
+    const types = video ? ["video/mp4","video/webm"] : ["audio/mp4","audio/webm"];
+    const type = types.find(t => MediaRecorder.isTypeSupported(t));
+    rec = new MediaRecorder(stream, type ? {mimeType:type} : {});
+  } catch(e) {
+    stream?.getTracks().forEach(t => t.stop());
+    $("a").disabled = $("v").disabled = false;
+    $("status").textContent = "Fikk ikke startet. Gi nettleseren tilgang til mikrofon og kamera."; return;
+  }
+  const parts = [];
+  rec.ondataavailable = e => parts.push(e.data);
+  rec.onstop = () => {
+    stream.getTracks().forEach(t => t.stop()); $("live").hidden = true;
+    const blob = new Blob(parts, {type: rec.mimeType}), url = URL.createObjectURL(blob);
+    const p = document.createElement(video ? "video" : "audio"); p.controls = true; p.src = url;
+    const a = document.createElement("a"); a.className = "dl"; a.href = url;
+    a.download = (video ? "film." : "lyd.") + (rec.mimeType.includes("mp4") ? (video ? "mp4" : "m4a") : "webm");
+    a.textContent = "Last ned opptaket";
+    $("result").append(p, a);
+    $("a").disabled = $("v").disabled = false; $("stop").disabled = true; $("status").textContent = "Opptaket er klart. Last det ned før du lukker siden.";
+  };
+  if (video) { $("live").srcObject = stream; $("live").hidden = false; $("live").play(); }
+  rec.start(); $("stop").disabled = false; $("status").textContent = "Tar opp …";
+}
+$("a").onclick = () => start(false); $("v").onclick = () => start(true); $("stop").onclick = () => rec.stop();
+addEventListener("beforeunload", e => { if ($("result").children.length || rec?.state === "recording") e.preventDefault(); });
+</script></body></html>
