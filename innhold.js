@@ -55,7 +55,22 @@ const FAG = [
             "«Det er den draumen» av Olav H. Hauge (1966)", "Et kort dikt med enkle ord om håpet om at noe vidunderlig skal skje, og at det stengte skal åpne seg. Hva vi drømmer om, må hver leser tenke ut selv."],
         ] } },
         { id: "drama", navn: "Drama", tekst: "Skuespill og scenetekster.", ressurser: [] },
-        { id: "romaner", navn: "Romaner", tekst: "Lange fortellinger.", ressurser: [] },
+        { id: "romaner", navn: "Romaner", tekst: "Lange fortellinger.", ressurser: [], kjennetegn: {
+        tittel: "Fem kjennetegn på en roman",
+        merk: "En roman trenger ikke å ha alle kjennetegnene.",
+        punkter: [
+          // [kjennetegn, forklaring, verk, eksempel]
+          ["Lang fortelling", "En roman er vanligvis mye lengre enn en novelle. Forfatteren har god plass til å utvikle historien.",
+            "«Kristin Lavransdatter» av Sigrid Undset (1920–1922)", "Historien er så lang at den er delt i tre bøker: «Kransen», «Husfrue» og «Korset». Vi følger Kristin fra hun er barn til hun dør."],
+          ["Personer som utvikler seg", "Vi blir godt kjent med hovedpersonene, og de forandrer seg ofte underveis.",
+            "«Tante Ulrikkes vei» av Zeshan Shakar (2017)", "Mo og Jamal vokser opp på Stovner i Oslo på 2000-tallet. Vi følger dem over flere år og ser at livene deres går i ulike retninger."],
+          ["Flere personer og handlingstråder", "Romanen har ofte mange personer og sidehandlinger ved siden av hovedhandlingen.",
+            "«Garman & Worse» av Alexander Kielland (1880)", "Vi møter både den rike kjøpmannsfamilien og vanlige arbeidsfolk i en kystby. Historiene deres veves sammen."],
+          ["Grundige miljøskildringer", "Tid og sted blir ofte grundig beskrevet, og miljøet påvirker personene.",
+            "«De usynlige» av Roy Jacobsen (2013)", "Ingrid vokser opp på en liten øy på Helgelandskysten på begynnelsen av 1900-tallet. Været, havet og arbeidet preger livet til familien."],
+          ["Fortelleren styrer hva vi får vite", "En roman har en forteller. Synsvinkelen bestemmer hvem sine tanker og opplevelser vi får del i.",
+            "«Sult» av Knut Hamsun (1890)", "En jeg-forteller sulter og prøver å leve av å skrive i Kristiania. Vi opplever alt gjennom ham og kommer tett på tankene hans."],
+        ] } },
         { id: "film", navn: "Film", tekst: "Spillefilm og kortfilm.", ressurser: [] },
       ] },
       { id: "kulturmoter", navn: "Kulturmøter", tekst: "Tilhørighet, språk og møter mellom kulturer.", ressurser: [
