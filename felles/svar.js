@@ -87,7 +87,9 @@ function bildefelt(t) {
 
 // ---------- Samler svarene i rekkefølge ----------
 const sporsmal = f => (f.dataset.sporsmal || document.querySelector(`label[for="${f.id}"]`)?.textContent || f.closest("label")?.textContent || "Svar").trim();
-const kolonne = f => { // overskriften til et felt i en tabell
+// Ledetekst foran et kort svar: ett skilletegn til slutt, aldri ".:"
+  const ledetekst = x => { const s = x.trim().replace(/[.:]+$/, ""); return /[?!]$/.test(s) ? s : s + ":"; };
+  const kolonne = f => { // overskriften til et felt i en tabell
   const k = f.closest("label")?.cloneNode(true);
   if (!k) return sporsmal(f);
   alle(".sjekk, input, select, textarea", k).forEach(e => e.remove());
@@ -114,7 +116,7 @@ function samle() {
       if (f.classList.contains("sorter")) {
         for (const sak of f.children) {
           const a = sak.querySelector("[aria-pressed=true]")?.dataset.v;
-          if (a) blokker.push({ t: "kort", q: sak.querySelector("p").textContent.trim(), a }); else mangler++;
+          if (a) blokker.push({ t: "kort", q: ledetekst(sak.querySelector("p").textContent), a }); else mangler++;
         }
       } else if (pef) {
         if (sett.has(pef)) continue;
@@ -135,7 +137,7 @@ function samle() {
         const liste = forrige?.t === "liste" ? forrige : blokker[blokker.push({ t: "liste", x: [], av: 0 }) - 1];
         liste.av++; if (f.checked) liste.x.push(sporsmal(f).replace(/\s+/g, " "));
       } else if (f.tagName === "SELECT" || f.type === "text") {
-        if (f.value.trim()) blokker.push({ t: "kort", q: sporsmal(f), a: f.value.trim() }); else mangler++;
+        if (f.value.trim()) blokker.push({ t: "kort", q: ledetekst(sporsmal(f)), a: f.value.trim() }); else mangler++;
       } else {
         const a = f.value.split("\n").filter(x => x.trim()), b = bilder[f.id] || [];
         if (a.length || b.length) blokker.push({ t: "qa", q: sporsmal(f), a, bilder: b }); else mangler++;
@@ -210,7 +212,7 @@ function word(blokker) {
     else if (b.t === "qa") {
       body += p(run(b.q, { fet: true, farge: GRA, str: 18 }), "<w:keepNext/>" + luft(100, 20));
       body += b.a.map(x => p(run(x), luft(0, 20) + '<w:ind w:left="170"/>')).join("") + b.bilder.map(bilde).join("");
-    } else if (b.t === "kort") body += p(run(b.q + ":  ", { fet: true, farge: GRA, str: 18 }) + run(b.a), luft(40, 20));
+    } else if (b.t === "kort") body += p(run(b.q + "  ", { fet: true, farge: GRA, str: 18 }) + run(b.a), luft(40, 20));
     else if (b.t === "pef") {
       body += p(run(b.q, { fet: true, str: 20 }), "<w:keepNext/>" + luft(140, 40));
       body += PEF.map(([bokstav, k, farge]) => p(run(` ${bokstav} `, { fet: true, farge: "FFFFFF", str: 18, fyll: farge.slice(1) }) + "<w:r><w:tab/></w:r>" + (b[k] ? run(b[k]) : run("(mangler)", { farge: "8A93A6" })),
@@ -294,10 +296,10 @@ async function pdf(blokker) {
       b.a.forEach(x => linjer(del(x, B - 3, 10.5), M + 3, 10.5, false));
       b.bilder.forEach(bilde); y += 2.2;
     } else if (b.t === "kort") {
-      stil(9, true); const qb = doc.getTextWidth(rens(b.q + ":  "));
+      stil(9, true); const qb = doc.getTextWidth(rens(b.q + "  "));
       stil(10.5); const ab = doc.getTextWidth(rens(b.a));
       if (qb + ab <= B) {
-        plass(hoyde(10.5)); stil(9, true, GRA); doc.text(rens(b.q + ":"), M, y + 3.7); stil(10.5); doc.text(rens(b.a), M + qb, y + 3.7); y += hoyde(10.5) + 1;
+        plass(hoyde(10.5)); stil(9, true, GRA); doc.text(rens(b.q), M, y + 3.7); stil(10.5); doc.text(rens(b.a), M + qb, y + 3.7); y += hoyde(10.5) + 1;
       } else {
         const q = del(b.q, B, 9, true); plass(q.length * hoyde(9) + hoyde(10.5));
         linjer(q, M, 9, true, GRA); linjer(del(b.a, B - 3, 10.5), M + 3, 10.5, false); y += 1;
