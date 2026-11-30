@@ -2,6 +2,7 @@
 // Gir eleven mulighet til å lime inn bilder i svarfeltene,
 // og til å laste ned alle svarene som Word og PDF.
 //
+// Tips: øk ?v=… når filene endres, så nettleserne henter ny versjon.
 // Bruk: legg disse to linjene i oppgavesiden (skriptet helt nederst i <body>):
 //   <link rel="stylesheet" href="../felles/svar.css">
 //   <script src="../felles/svar.js" data-tittel="Navn på oppgaven" data-fil="filnavn"></script>
