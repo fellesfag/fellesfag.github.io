@@ -15,10 +15,12 @@ header{background:var(--hvit)}
 .topp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px}
 .logo{display:flex;align-items:center;gap:10px;font-size:1.55rem;font-weight:800;text-decoration:none;color:var(--blekk)}
 .logo::before{content:"";width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 68% 30%,var(--sol) 0 5px,transparent 5.5px),var(--dyp);box-shadow:inset 0 -11px 0 #8fc4c4}
-#meny{display:flex;flex-wrap:wrap;gap:4px}
+#meny{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 #meny a{padding:6px 14px;border-radius:99px;text-decoration:none;font-size:.95rem;color:var(--blekk)}
 #meny a:hover{background:color-mix(in srgb,var(--farge) 13%,#fff)}
 #meny a[aria-current]{background:var(--farge);color:#fff;font-weight:700}
+#meny .studiolenke{display:flex;align-items:center;gap:8px;padding-left:6px}
+.studiolenke img{display:block}
 
 main{flex:1;outline:none;padding-bottom:64px}
 .banner{position:relative;overflow:hidden;background:var(--farge);color:#fff;padding:36px 0 72px;margin-bottom:32px}

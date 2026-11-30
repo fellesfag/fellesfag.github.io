@@ -110,7 +110,8 @@ function vis() {
     const a = el("a", { href: `#/${f.id}`, style: `--farge:${f.farge}` }, f.navn);
     if (f === fag) a.setAttribute("aria-current", "page");
     return a;
-  }));
+  }), el("a", { class: "studiolenke", href: "podkast.html", style: "--farge:#2f7d6b" },
+    el("img", { src: "podkast-logo.svg", alt: "", width: 28, height: 28 }), "Podkast-studio"));
 
   const innhold = el("div", { class: "ramme" });
   let topp, tittel = "Fellesfag";
