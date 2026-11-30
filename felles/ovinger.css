@@ -42,7 +42,9 @@ fieldset.oppg legend+*{clear:both}
 .valg>span{flex:1}
 .status{margin:6px 0 0;font-weight:700}
 .status:empty{display:none}
-.status.ja{color:#1f6b2a}.status.nei{color:#a3271c}
+.status.ja,.status.nei,.status.delvis{padding:8px 12px;border-radius:10px}
+.status.ja{color:#1f6b2a;background:#e4f4e6}.status.nei{color:#a3271c;background:#fbe9e7}.status.delvis{color:#6b4a00;background:#fdf0d0}
+.status .ov{color:inherit}
 .knapper{margin:24px 0}
 .sum{font-weight:700;margin:4px 0}
 #lever{color:var(--blekk);border-color:var(--farge)}

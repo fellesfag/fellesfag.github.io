@@ -18,6 +18,12 @@ const U = {
   refl: ["Tenk og skriv", "Подумай и напиши", "Подумай і напиши", "Tekereza wandike", "فكّر واكتب"],
   paNorsk: ["Skriv på norsk.", "Пиши по-норвежски.", "Пиши норвезькою.", "Andika mu kinyanoruveje.", "اكتب بالنرويجية."],
 };
+// Tilbakemelding på avkrysningsspørsmål
+const SVARTEKST = {
+  riktig: ["✔ Riktig!", "✔ Правильно!", "✔ Правильно!", "✔ Ni byo!", "✔ صحيح!"],
+  feil: ["✘ Feil. Prøv igjen.", "✘ Неправильно. Попробуй ещё раз.", "✘ Неправильно. Спробуй ще раз.", "✘ Si byo. Ongera ugerageze.", "✘ خطأ. حاول مرة أخرى."],
+  delvis: ["Riktig så langt, men det er flere riktige svar.", "Пока правильно, но есть ещё правильные ответы.", "Поки правильно, але є ще правильні відповіді.", "Kugeza ubu ni byo, ariko hari ibindi bisubizo by'ukuri.", "صحيح حتى الآن، لكن توجد إجابات صحيحة أخرى."],
+};
 const lag = (tag, attr = {}, ...barn) => {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attr)) e.setAttribute(k, v);
@@ -77,10 +83,11 @@ O.niva.forEach((n, ni) => {
           const innhold = lag("span", {}, lag("span", {}, v));
           if (k.valgT) innhold.append(ov(k.valgT[i]));
           boks.append(lag("label", { class: "valg" }, inn, innhold));
-          inn.onchange = () => { svar[o.id] = o.felt.flatMap((f, j) => f.checked ? [j] : []); lagre(o); };
+          inn.onchange = () => { svar[o.id] = o.felt.flatMap((f, j) => f.checked ? [j] : []); lagre(o); tilbakemelding(o); };
           return inn;
         });
         o.status = lag("p", { class: "status", role: "status" }); boks.append(o.status); sek.append(boks);
+        tilbakemelding(o); // viser tilbakemeldingen på lagrede svar
       }
     }
     if (d.fyll) {
@@ -115,8 +122,9 @@ O.niva.forEach((n, ni) => {
       alt++;
       const res = vurder(o);
       if (res) r++;
+      if (o.type === "kryss" && res !== null) { tilbakemelding(o); continue; }
       o.status.textContent = res === null ? "Ikke besvart." : res ? "✔ Riktig!" : "✘ Prøv igjen.";
-      o.status.className = "status " + (res ? "ja" : "nei");
+      o.status.className = "status " + (res ? "ja" : "nei"); o.fb = null;
     }
     sum.textContent = `Du har ${r} av ${alt} riktige.`; fasit.hidden = false;
   };
@@ -124,12 +132,26 @@ O.niva.forEach((n, ni) => {
     for (const o of oppgaver.filter(o => o.niva === ni && o.type !== "refl")) {
       if (vurder(o)) continue;
       o.status.textContent = "Fasit: " + (o.type === "fyll" ? o.svar[0] : o.riktig.map(i => o.valg[i]).join(" · "));
-      o.status.className = "status";
+      o.status.className = "status"; o.fb = null;
     }
   };
   side.append(lag("div", { class: "knapper" }, sjekk, fasit, sum));
   ramme.append(side);
 });
+
+// Sier fra med en gang om avkrysningen er riktig eller feil
+function tilbakemelding(o) {
+  const v = o.felt.flatMap((f, i) => f.checked ? [i] : []);
+  o.fb = !v.length ? null : v.some(i => !o.riktig.includes(i)) ? "feil" : v.length < o.riktig.length ? "delvis" : "riktig";
+  tegnTilbakemelding(o);
+}
+function tegnTilbakemelding(o) {
+  o.status.className = "status" + ({ riktig: " ja", feil: " nei", delvis: " delvis" }[o.fb] || "");
+  if (!o.fb) { o.status.replaceChildren(); return; }
+  const t = SVARTEKST[o.fb], s = velger.value, deler = [lag("span", {}, t[0])];
+  if (KOL[s]) deler.push(lag("span", { class: "ov", lang: s, dir: s === "ar" ? "rtl" : "ltr" }, t[KOL[s]]));
+  o.status.replaceChildren(...deler);
+}
 
 // null = ikke besvart, true = riktig, false = feil
 function vurder(o) {
@@ -157,6 +179,7 @@ function byttSprak(s) {
   }
   velgerTekst.textContent = i ? `Oversettelse · ${U.velg[i]}` : "Oversettelse";
   varsel.hidden = !i;
+  oppgaver.filter(o => o.fb).forEach(tegnTilbakemelding);
   sett(SPRAKNOKKEL, s);
 }
 velger.onchange = () => byttSprak(velger.value);
