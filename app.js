@@ -59,6 +59,21 @@ function kompetansemal(fag) {
   return [del];
 }
 
+// Kompetansemål med praktiske eksempler, øverst på temasiden
+function temamal(fag, tema) {
+  const mal = typeof TEMAMAL !== "undefined" && TEMAMAL[`${fag.id}/${tema.id}`];
+  if (!mal) return [];
+  const sett = KOMPETANSEMAL[fag.id][0];
+  const lenke = el("a", { href: sett.lenke, target: "_blank", rel: "noopener" }, sett.plan + " ↗");
+  return [el("section", { class: "mal mal-tema", style: `--farge:${fag.farge}`, "aria-labelledby": "mal-tittel" },
+    el("h2", { id: "mal-tittel" }, "Dette skal du lære"),
+    el("p", { class: "plan" }, sett.trinn + " · ", lenke),
+    el("ul", { class: "maliste" }, ...mal.map(m => el("li", {},
+      el("p", { class: "jeg" }, m.jeg),
+      el("ul", { class: "ekseliste" }, ...m.eks.map(([navn, tekst]) => el("li", {}, el("strong", {}, navn + ": "), tekst))),
+      el("details", {}, el("summary", {}, "Slik står det i læreplanen"), el("p", {}, "Eleven skal kunne " + m.mal + ".")))))) ];
+}
+
 function vis() {
   const [fagId, temaId, ekstra] = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const fag = FAG.find(f => f.id === fagId);
@@ -93,6 +108,7 @@ function vis() {
   } else {
     tittel = `${tema.navn} – ${fag.navn}`;
     topp = banner(fag.farge, tema.navn, tema.tekst, [["Forside", "#/"], [fag.navn, `#/${fag.id}`]]);
+    innhold.append(...temamal(fag, tema));
     if (!tema.ressurser.length) innhold.append(el("p", { class: "tom" }, "Det er ikke lagt ut ressurser i dette temaet ennå."));
     else innhold.append(el("ul", { class: "liste" }, ...tema.ressurser.map(r => {
       const a = el("a", { href: r.lenke }, r.tittel);

@@ -72,11 +72,16 @@ ul{list-style:none;margin:0;padding:0}
 .mal h3{font-family:"Overskrift",system-ui,sans-serif;font-size:1.35rem;margin:32px 0 2px}
 .mal .plan{margin:0 0 14px;font-size:.95rem}
 .maliste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
-.maliste li{background:#fff;border-radius:16px;padding:18px 20px;border-left:6px solid var(--farge)}
+.maliste>li{background:#fff;border-radius:16px;padding:18px 20px;border-left:6px solid var(--farge)}
 .maliste .jeg{margin:0;font-weight:700;font-size:1.05rem;line-height:1.45}
 .maliste .eks{margin:8px 0 10px;color:#3d5157}
 .maliste summary{cursor:pointer;font-size:.9rem;color:#12525c;text-decoration:underline}
 .maliste details p{margin:8px 0 0;font-size:.95rem;font-style:italic}
+.mal-tema{margin:0 0 40px}
+.mal-tema .plan{margin:0 0 16px}
+.ekseliste{margin:12px 0}
+.ekseliste li{margin-top:10px;color:#3d5157}
+.ekseliste strong{color:var(--blekk)}
 footer{background:var(--dyp);color:#fff;padding:28px 0;font-size:.95rem}
 
 @media (max-width:760px){

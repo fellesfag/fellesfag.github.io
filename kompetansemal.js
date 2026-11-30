@@ -69,3 +69,31 @@ const KOMPETANSEMAL = {
     ],
   }],
 };
+
+// KOMPETANSEMÅL ØVERST PÅ EN TEMASIDE. Nøkkelen er "fag-id/tema-id" fra innhold.js.
+// "mal" er ordrett fra læreplanen, "jeg" er elevforklaringen, "eks" er praktiske eksempler.
+const TEMAMAL = {
+  "norsk/muntlig": [
+    { mal: "lytte til andre, bygge opp saklig argumentasjon og bruke retoriske appellformer i diskusjoner",
+      jeg: "Jeg kan lytte til andre, argumentere saklig og bruke etos, logos og patos når vi diskuterer.",
+      eks: [
+        ["Lytte", "Dere er uenige om hvem som skal rydde på arbeidsplassen. Gjenta først det den andre sa («Du mener altså at …?»), og svar så på det."],
+        ["Argumentere", "Diskuter om mobilen bør ligge i brakka i arbeidstida. Si hva du mener, gi en grunn og vis med et eksempel."],
+        ["Overbevise", "Få arbeidslederen til å kjøpe bedre hørselvern. Bruk fakta om støy (logos), egen erfaring (etos) og hva et hørselstap betyr i hverdagen (patos)."],
+      ] },
+    { mal: "kommunisere klart og forståelig muntlig og skriftlig i yrkesrelevante sjangre",
+      jeg: "Jeg kan snakke tydelig og tilpasse språket til den jeg snakker med på jobb.",
+      eks: [
+        ["Kundemøte", "Kunden spør hvorfor jobben er forsinket. Forklar hva som har skjedd, hva du gjør nå, og når dere blir ferdige."],
+        ["Telefon", "Du har fått feil varer. Ring leverandøren og si hvem du er, hva som er feil, og hva du trenger."],
+        ["Sikkerhet", "Du ser en usikret grøft eller et stillas med feil. Si fra til arbeidslederen: hva er galt, hvor er det, og hva må gjøres?"],
+      ] },
+    { mal: "bruke relevant fagspråk til å presentere, gjøre rede for og dokumentere faglige emner og arbeidsprosesser fra eget utdanningsprogram",
+      jeg: "Jeg kan bruke fagord når jeg presenterer og forklarer arbeidet mitt.",
+      eks: [
+        ["Presentasjon", "Vis bilder av en jobb du har gjort, og fortell om den i tre minutter. Bruk minst fem fagord, og forklar dem."],
+        ["Opplæring", "Lær en medelev en arbeidsoperasjon, trinn for trinn: «Først …», «deretter …», «til slutt …»."],
+        ["Dokumentasjon", "Film eller ta opp at du forklarer hva du gjorde, hvilket verktøy og materiale du brukte, og hvorfor."],
+      ] },
+  ],
+};
