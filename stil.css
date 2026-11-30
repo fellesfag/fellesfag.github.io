@@ -1,31 +1,78 @@
+@font-face{font-family:"Overskrift";src:url("fonter/overskrift.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Tekst";src:url("fonter/tekst.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Tekst";src:url("fonter/tekst-fet.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--blekk:#102f38;--dyp:#173f4a;--sno:#eef5f4;--hvit:#fff;--sol:#ffc857}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;font:17px/1.55 "Segoe UI",system-ui,sans-serif;background:#f5f4f0;color:#17262b}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font:18px/1.55 "Tekst",system-ui,sans-serif;background:var(--sno);color:var(--blekk)}
+h1,h2,.logo{font-family:"Overskrift",system-ui,sans-serif;letter-spacing:-.015em}
 .ramme{width:100%;max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
-a{color:#12474f}
-a:focus-visible,button:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
+a{color:#12525c}
+a:focus-visible,button:focus-visible{outline:3px solid #e08a00;outline-offset:3px}
 .hopp{position:absolute;left:-999px}
 .hopp:focus{left:8px;top:8px;z-index:2;padding:8px 14px;font:inherit}
-header{background:#fff;border-bottom:1px solid #ddd9cf}
-.topp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:12px;padding-bottom:12px}
-.logo{font-size:1.45rem;font-weight:700;text-decoration:none;color:#12363d}
+
+header{background:var(--hvit)}
+.topp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.55rem;font-weight:800;text-decoration:none;color:var(--blekk)}
+.logo::before{content:"";width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 68% 30%,var(--sol) 0 5px,transparent 5.5px),var(--dyp);box-shadow:inset 0 -11px 0 #8fc4c4}
 #meny{display:flex;flex-wrap:wrap;gap:4px}
-#meny a{padding:6px 10px;text-decoration:none;color:#17262b;border-bottom:3px solid transparent}
-#meny a:hover,#meny a[aria-current]{border-bottom-color:var(--farge)}
-#meny a[aria-current]{font-weight:700}
-main{flex:1;outline:none;padding-bottom:48px}
-.banner{background:var(--farge);color:#fff;padding:32px 0;margin-bottom:28px}
-.banner h1{margin:0;font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
-.banner p{margin:8px 0 0;max-width:60ch}
-.sti{font-size:.9rem;margin-bottom:10px}.sti a{color:#fff}
+#meny a{padding:6px 14px;border-radius:99px;text-decoration:none;font-size:.95rem;color:var(--blekk)}
+#meny a:hover{background:color-mix(in srgb,var(--farge) 13%,#fff)}
+#meny a[aria-current]{background:var(--farge);color:#fff;font-weight:700}
+
+main{flex:1;outline:none;padding-bottom:64px}
+.banner{position:relative;overflow:hidden;background:var(--farge);color:#fff;padding:36px 0 72px;margin-bottom:32px}
+.banner::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;background:var(--sno);clip-path:polygon(0 80%,12% 30%,21% 62%,34% 5%,47% 70%,58% 42%,71% 78%,83% 18%,92% 55%,100% 25%,100% 100%,0 100%)}
+.banner .ramme{position:relative;z-index:1}
+.banner h1{margin:0;font-size:clamp(2rem,6vw,3.4rem);font-weight:800;line-height:1.08;overflow-wrap:anywhere;hyphens:auto}
+.banner p{margin:12px 0 0;max-width:52ch;font-size:1.1rem}
+.banner .tegn{position:absolute;right:20px;top:50%;translate:0 -50%;width:130px;height:130px;opacity:.28}
+.banner:has(.tegn) h1,.banner:has(.tegn) p{max-width:min(52ch,calc(100% - 160px))}
+.sti{font-size:.9rem;margin-bottom:14px}.sti a{color:#fff}
+
+.banner.forside{--bilde:clamp(280px,22.3vw,430px);background:#bfe0e4 url("landskap.svg") right bottom/100% var(--bilde) no-repeat;color:var(--blekk);padding-top:44px;padding-bottom:calc(var(--bilde) - 90px)}
+.banner.forside::after{display:none}
+.banner.forside h1{max-width:13ch;font-size:clamp(2.1rem,6.4vw,4rem)}
+.banner.forside p{max-width:34ch}
+
 ul{list-style:none;margin:0;padding:0}
-.rutenett{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:18px}
-.kort{display:flex;flex-direction:column;height:100%;padding:20px;background:#fff;border-radius:10px;border-top:6px solid var(--farge);box-shadow:0 1px 4px rgba(0,0,0,.1);text-decoration:none;color:inherit}
-.kort:hover{box-shadow:0 6px 18px rgba(0,0,0,.16)}
-.kort h2{margin:0;font-size:1.25rem;color:var(--farge)}
-.kort p{margin:8px 0 14px}
-.info{margin-top:auto;font-size:.85rem;color:#546368}
-.liste li{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:10px;border-left:6px solid var(--farge);padding:18px 20px;margin-bottom:14px}
-.liste h2{margin:0;font-size:1.15rem}.liste p{margin:4px 0 0}
-.merke{flex:none;min-width:76px;text-align:center;font-size:.8rem;font-weight:700;padding:3px 8px;border-radius:4px;border:1px solid var(--farge);color:var(--farge)}
-.tom{background:#fff;border:2px dashed #c9c5ba;border-radius:10px;padding:24px}
-footer{background:#12363d;color:#fff;padding:20px 0;font-size:.9rem}
+.rutenett{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.rutenett>li{grid-column:span 3}
+.kort{position:relative;display:flex;flex-direction:column;height:100%;padding:24px;border-radius:20px;text-decoration:none;color:inherit;transition:translate .15s,box-shadow .15s}
+.kort:hover{translate:0 -4px;box-shadow:0 12px 24px -12px color-mix(in srgb,var(--farge) 70%,transparent)}
+.kort h2{margin:0;font-size:1.5rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+.kort p{margin:8px 0 18px;max-width:42ch}
+.info{margin-top:auto;align-self:flex-start;font-size:.85rem;font-weight:700;padding:3px 12px;border-radius:99px}
+
+/* Forsiden: fag i hver sin farge. To store øverst, tre under. */
+.fag>li:nth-child(n+3){grid-column:span 2}
+.fag .kort{background:var(--farge);color:#fff;min-height:230px}
+.fag .tegn{width:56px;height:56px;margin-bottom:28px}
+.fag h2{font-size:1.75rem}
+.fag .info{background:#fff;color:var(--farge)}
+
+/* Tema inne i et fag */
+.temaer .kort{background:color-mix(in srgb,var(--farge) 11%,#fff);border:2px solid color-mix(in srgb,var(--farge) 28%,#fff)}
+.temaer .kort:hover{border-color:var(--farge)}
+.temaer h2{color:var(--farge)}
+.temaer .info{background:var(--farge);color:#fff}
+.temaer>li:last-child:nth-child(odd){grid-column:1/-1}
+
+.liste li{position:relative;display:flex;gap:20px;align-items:flex-start;background:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px}
+.liste li:hover{box-shadow:0 0 0 2px var(--farge)}
+.liste h2{margin:0;font-size:1.3rem}.liste p{margin:4px 0 0}
+.liste h2 a{color:var(--farge)}
+.liste h2 a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.merke{flex:none;min-width:88px;text-align:center;font-size:.85rem;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--farge);color:#fff}
+.tom{background:#fff;border:2px dashed #a9c6c6;border-radius:16px;padding:28px}
+footer{background:var(--dyp);color:#fff;padding:28px 0;font-size:.95rem}
+
+@media (max-width:760px){
+  .rutenett>li,.fag>li:nth-child(n+3){grid-column:1/-1}
+  .fag .kort{min-height:0}.fag .tegn{margin-bottom:14px}
+  .banner .tegn{display:none}
+  .banner:has(.tegn) h1,.banner:has(.tegn) p{max-width:52ch}
+  .banner.forside{--bilde:220px;padding-top:32px;padding-bottom:190px}
+  .liste li{flex-direction:column;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){.kort{transition:none}.kort:hover{translate:none}}

@@ -26,7 +26,9 @@ const FAG = [
     tema: [
       { id: "identitet", navn: "Identitet og fellesskap", tekst: "Hvem er du, og hvor hører du til?", ressurser: [] },
       { id: "demokrati", navn: "Demokrati og medborgerskap", tekst: "Politikk, rettigheter og deltakelse.", ressurser: [] },
-      { id: "arbeidsliv", navn: "Arbeidsliv og økonomi", tekst: "Rettigheter på jobb, privatøkonomi og skatt.", ressurser: [] },
+      { id: "arbeidsliv", navn: "Arbeidsliv og økonomi", tekst: "Rettigheter på jobb, privatøkonomi og skatt.", ressurser: [
+        { type: "Læringssti", tittel: "Sosial likhet og ulikhet", tekst: "Ni stasjoner om fattigdom, likestilling, sosial arv og befolkning.", lenke: "oppdrag/sosial-ulikhet.html" },
+      ] },
       { id: "globalt", navn: "Verden og bærekraft", tekst: "Globale utfordringer og samarbeid.", ressurser: [] },
     ] },
   { id: "engelsk", navn: "Engelsk", farge: "#6b2a6e",

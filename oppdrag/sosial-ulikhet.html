@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sosial likhet og ulikhet – Fellesfag</title>
+<style>
+@font-face{font-family:"Overskrift";src:url("../fonter/overskrift.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Tekst";src:url("../fonter/tekst.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tekst";src:url("../fonter/tekst-fet.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--str:20px;--bak:#fbf6e6;--blekk:#102f38;--fag:#1f4e8c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{font-size:var(--str)}
+body{margin:0;font:1rem/1.7 "Tekst",Verdana,sans-serif;letter-spacing:.025em;word-spacing:.1em;background:var(--bak);color:var(--blekk);text-align:left}
+main,.hode>div{max-width:44rem;margin:0 auto;padding:0 1rem}
+.hode{background:var(--fag);color:#fff;padding:1rem 0}.hode a{color:#fff}
+h1,h2,h3,summary{font-family:"Overskrift",Verdana,sans-serif;line-height:1.3;letter-spacing:.01em}
+h1{margin:.5rem 0;font-size:1.9rem}h2{margin:0;font-size:1.45rem;color:var(--fag)}h3{font-size:1.15rem;margin:1.6rem 0 .4rem}
+a{color:#0f4a8a}.hode p{margin:.3rem 0}
+:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
+button,select{font:inherit;font-size:.95rem;min-height:2.6rem;border-radius:.5rem;cursor:pointer}
+button{background:var(--fag);color:#fff;border:2px solid var(--fag);padding:.35rem 1rem;margin:.3rem .5rem .3rem 0;font-weight:700}
+button.lys,.lytt,.valg,.verktoy button{background:#fff;color:var(--fag)}
+button:disabled{opacity:.45;cursor:default}
+.verktoy{display:flex;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.rute{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.4rem;list-style:none;padding:0}
+.rute button{width:100%;height:100%;text-align:left;background:#fff;color:var(--blekk);border-color:#b9c9de;font-weight:400;margin:0;line-height:1.35}
+.rute button[aria-current]{background:var(--fag);border-color:var(--fag);color:#fff}
+section{background:#fff;border-radius:1rem;padding:1.4rem;margin:1rem 0}
+.form{display:inline-block;margin:.5rem 0 0;padding:.1rem .8rem;border-radius:99px;background:#e3ecf8;font-weight:700;font-size:.9rem}
+li{margin-bottom:.5rem}
+.brikker{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}.brikker li{background:#e3ecf8;padding:.3rem .9rem;border-radius:.5rem}
+.steg{background:#f1f6f6;border-radius:.6rem;padding:.9rem 1rem .5rem 2.4rem}
+label{display:block;font-weight:700;margin:1.2rem 0 .3rem}
+textarea{width:100%;min-height:6rem;font:inherit;letter-spacing:inherit;padding:.6rem;border:2px solid #8aa3c4;border-radius:.5rem}
+::placeholder{color:#5d6d75}
+.sak,.par{border:2px solid #d5deea;border-radius:.6rem;padding:.6rem .9rem;margin-bottom:.7rem}.sak p{margin:0 0 .3rem}
+.par label{margin:0 0 .4rem;font-weight:400}select{max-width:100%;border:2px solid #8aa3c4;background:#fff}
+.valg[aria-pressed=true]{background:var(--fag);color:#fff}
+.tilbake{display:inline-block;font-weight:700;margin-left:.3rem}
+.to{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:1rem}.boks{background:#f1f6f6;border-radius:.6rem;padding:0 1rem}.boks h3{margin-top:.8rem}
+figure{margin:1.4rem 0}svg{width:100%;height:auto;font-family:"Tekst",sans-serif}figcaption{font-size:.9rem}
+.strek{display:inline-block;margin-right:1rem;border-bottom:5px solid #1b6b3a}.strek.d{border-bottom:5px dashed #6b2a6e}.strek.b{border-bottom:5px dotted #a8430f}
+details{border:2px solid #d5deea;border-radius:.6rem;padding:.5rem .9rem;margin-bottom:.6rem}summary{cursor:pointer;font-weight:700}
+.sjekkliste label{font-weight:400;margin:.5rem 0}.sjekkliste input{width:1.2rem;height:1.2rem;vertical-align:middle}
+audio{width:100%}a.dl{display:inline-block;font-weight:700;margin-bottom:.6rem}
+.kilde{font-size:.85rem}
+.blar{display:flex;justify-content:space-between;margin-bottom:2rem}
+</style></head><body>
+<div class="hode"><div><a href="../index.html#/samfunnskunnskap/arbeidsliv">← Tilbake til Arbeidsliv og økonomi</a>
+<h1>Sosial likhet og ulikhet</h1>
+<p>En læringssti med ni stasjoner.</p></div></div>
+<main>
+<div class="verktoy"><button type="button" id="mindre">Mindre tekst</button><button type="button" id="storre">Større tekst</button><button type="button" id="farge">Bytt bakgrunn</button></div>
+<p>Svarene lagres bare i denne nettleseren. Ingenting sendes fra siden.</p>
+<nav aria-label="Stasjoner"><ol class="rute"><li><button type="button" data-n="0"><b>1</b> <span>Kan alle lykkes i Norge?</span></button></li><li><button type="button" data-n="1"><b>2</b> <span>Ulikhet og fattigdom</span></button></li><li><button type="button" data-n="2"><b>3</b> <span>Utforsk statistikk</span></button></li><li><button type="button" data-n="3"><b>4</b> <span>Likestilling</span></button></li><li><button type="button" data-n="4"><b>5</b> <span>Sosial arv</span></button></li><li><button type="button" data-n="5"><b>6</b> <span>Befolkningen endrer seg</span></button></li><li><button type="button" data-n="6"><b>7</b> <span>Historien i bilder</span></button></li><li><button type="button" data-n="7"><b>8</b> <span>Den norske modellen</span></button></li><li><button type="button" data-n="8"><b>9</b> <span>Forklar det du har lært</span></button></li></ol></nav>
+<section id="s0" aria-labelledby="h0"><div class="topp"><h2 id="h0" tabindex="-1">1. Kan alle lykkes i Norge?</h2><p class="form">Tenk og snakk</p></div><div class="les"><p>Har alle i Norge de samme mulighetene i livet?</p><p>Her er fem ting som kan påvirke mulighetene:</p><ul class="brikker"><li>inntekt</li><li>utdanning</li><li>helse</li><li>bolig</li><li>makt og innflytelse</li></ul></div><button type="button" class="lytt">Les opp</button><h3>Slik gjør du</h3><ol class="steg"><li>Tenk selv først.</li><li>Snakk med en medelev.</li><li>Velg de to tingene dere mener betyr mest.</li></ol><label for="q1">Hvilke to valgte dere, og hvorfor?</label><textarea id="q1" data-sporsmal="Hvilke to valgte dere, og hvorfor?" placeholder="Vi valgte … fordi …"></textarea><div class="opptak" data-navn="stasjon-1"></div></section><section id="s1" aria-labelledby="h1"><div class="topp"><h2 id="h1" tabindex="-1">2. Ulikhet og fattigdom</h2><p class="form">Les, lytt og sorter</p></div><div class="les"><h3>Sosial ulikhet</h3><p>Sosial ulikhet er forskjeller mellom mennesker i samfunnet.</p><p>Alle samfunn har ulikheter. Noen har større forskjeller enn andre.</p><h3>Absolutt fattigdom</h3><p>Du klarer ikke å dekke det mest grunnleggende, som mat, klær og et sted å bo.</p><h3>Relativ fattigdom</h3><p>Du har mye mindre enn det som er vanlig der du bor. Du kan bli stående utenfor.</p><h3>Tall fra Norge</h3><ul><li>I 2024 levde 605 600 personer i en husholdning med lavinntekt. Det er 11,1 prosent. Studenter er ikke regnet med.</li><li>For en som bodde alene, gikk grensen ved 305 400 kroner i året etter skatt.</li><li>I 2025 manglet omtrent 1 av 5 minst ett materielt gode, for eksempel råd til tannlege.</li></ul></div><button type="button" class="lytt">Les opp</button><p class="kilde">Kilder: <a href="https://www.ssb.no/inntekt-og-forbruk/inntekt-og-formue/artikler/hvor-mange-er-fattige-i-norge" target="_blank" rel="noopener">SSB om lavinntekt</a> og <a href="https://www.ssb.no/sosiale-forhold-og-kriminalitet/levekar/statistikk/fattigdomsproblemer-levekarsundersokelsen/artikler/faerre-har-okonomiske-vansker" target="_blank" rel="noopener">SSB om økonomiske vansker</a>.</p><figure><svg viewBox="0 0 600 330" role="img" aria-label="Maslows behovspyramide. Nederst: kroppslige behov. Så trygghet, fellesskap, anerkjennelse og øverst selvrealisering."><g stroke="#fff" stroke-width="3"><path fill="#fdf0b8" d="M280.0 10H320.0L374.0 72H226.0Z"/><path fill="#fbdcb4" d="M226.0 72H374.0L428.0 134H172.0Z"/><path fill="#f8cbbd" d="M172.0 134H428.0L482.0 196H118.0Z"/><path fill="#f4c9dd" d="M118.0 196H482.0L536.0 258H64.0Z"/><path fill="#cfc8ec" d="M64.0 258H536.0L590.0 320H10.0Z"/></g><g font-size="21" text-anchor="middle" fill="#102f38" font-weight="700"><text x="425" y="42">Selvrealisering</text><path d="M312 36H340" stroke="#102f38" stroke-width="2"/><text x="300" y="111">Anerkjennelse</text><text x="300" y="173">Fellesskap</text><text x="300" y="235">Trygghet</text><text x="300" y="297">Mat, søvn, varme</text></g></svg><figcaption>Maslows behovspyramide. Behovene nederst er de mest grunnleggende.</figcaption></figure><h3>Sorter</h3><p>Er dette absolutt eller relativ fattigdom?</p><div class="sorter" data-navn="Fattigdom"><div class="sak" data-fasit="Absolutt"><p>En familie har ikke nok mat.</p><button type="button" class="valg" aria-pressed="false" data-v="Absolutt">Absolutt</button><button type="button" class="valg" aria-pressed="false" data-v="Relativ">Relativ</button><span class="tilbake" role="status"></span></div><div class="sak" data-fasit="Relativ"><p>En gutt har ikke råd til å spille fotball, slik de andre i klassen gjør.</p><button type="button" class="valg" aria-pressed="false" data-v="Absolutt">Absolutt</button><button type="button" class="valg" aria-pressed="false" data-v="Relativ">Relativ</button><span class="tilbake" role="status"></span></div><div class="sak" data-fasit="Absolutt"><p>En kvinne har ikke tak over hodet.</p><button type="button" class="valg" aria-pressed="false" data-v="Absolutt">Absolutt</button><button type="button" class="valg" aria-pressed="false" data-v="Relativ">Relativ</button><span class="tilbake" role="status"></span></div><div class="sak" data-fasit="Relativ"><p>En familie har mat og bolig, men har aldri råd til ferie.</p><button type="button" class="valg" aria-pressed="false" data-v="Absolutt">Absolutt</button><button type="button" class="valg" aria-pressed="false" data-v="Relativ">Relativ</button><span class="tilbake" role="status"></span></div></div></section><section id="s2" aria-labelledby="h2"><div class="topp"><h2 id="h2" tabindex="-1">3. Utforsk statistikk</h2><p class="form">Gruppearbeid</p></div><div class="les"><p>Norge er et rikt land. Likevel finnes det sosial ulikhet. Hvorfor?</p><p>Nå skal dere lete etter svar hos Statistisk sentralbyrå (SSB).</p></div><button type="button" class="lytt">Les opp</button><h3>Slik gjør du</h3><ol class="steg"><li>Lag en gruppe.</li><li>Fordel temaene: <b>arbeid</b>, <b>lønn</b> og <b>utdanning</b>.</li><li>Finn ditt tema på <a href="https://www.ssb.no" target="_blank" rel="noopener">ssb.no</a>.</li><li>Fyll ut feltene under.</li><li>Fortell gruppa hva du fant.</li></ol><label for="q3t">Mitt tema</label><textarea id="q3t" data-sporsmal="Mitt tema"></textarea><label for="q3a">Én viktig statistikk</label><textarea id="q3a" data-sporsmal="Én viktig statistikk"></textarea><label for="q3b">To fakta om temaet</label><textarea id="q3b" data-sporsmal="To fakta om temaet" placeholder="1. …  2. …"></textarea><label for="q3c">Én overraskende forskjell</label><textarea id="q3c" data-sporsmal="Én overraskende forskjell"></textarea><label for="q3d">Hvordan kan dette påvirke sosial ulikhet?</label><textarea id="q3d" data-sporsmal="Hvordan kan dette påvirke sosial ulikhet?" placeholder="Dette kan føre til …"></textarea><label for="q3e">Gruppa: Hvorfor finnes det sosial ulikhet i Norge?</label><textarea id="q3e" data-sporsmal="Gruppa: Hvorfor finnes det sosial ulikhet i Norge?" placeholder="Vi tror … fordi …"></textarea><div class="opptak" data-navn="stasjon-3"></div></section><section id="s3" aria-labelledby="h3"><div class="topp"><h2 id="h3" tabindex="-1">4. Likestilling</h2><p class="form">Sorter og si din mening</p></div><div class="les"><p>Likestilling handler om rettferdig fordeling av makt, innflytelse og ressurser.</p><p>Norge er blant de mest likestilte landene i verden. Men vi er ikke i mål.</p></div><button type="button" class="lytt">Les opp</button><h3>Sorter</h3><p>Går dette bra, eller er det en utfordring?</p><div class="sorter" data-navn="Likestilling"><div class="sak" data-fasit="Går bra"><p>Foreldrepermisjon og barnehage gjør det lettere for kvinner å jobbe.</p><button type="button" class="valg" aria-pressed="false" data-v="Går bra">Går bra</button><button type="button" class="valg" aria-pressed="false" data-v="Utfordring">Utfordring</button><span class="tilbake" role="status"></span></div><div class="sak" data-fasit="Utfordring"><p>Kvinner har i gjennomsnitt lavere lønn enn menn.</p><button type="button" class="valg" aria-pressed="false" data-v="Går bra">Går bra</button><button type="button" class="valg" aria-pressed="false" data-v="Utfordring">Utfordring</button><span class="tilbake" role="status"></span></div><div class="sak" data-fasit="Går bra"><p>I politikken er det stort sett god balanse mellom kjønnene.</p><button type="button" class="valg" aria-pressed="false" data-v="Går bra">Går bra</button><button type="button" class="valg" aria-pressed="false" data-v="Utfordring">Utfordring</button><span class="tilbake" role="status"></span></div><div class="sak" data-fasit="Utfordring"><p>Langt færre kvinner enn menn er toppsjefer i næringslivet.</p><button type="button" class="valg" aria-pressed="false" data-v="Går bra">Går bra</button><button type="button" class="valg" aria-pressed="false" data-v="Utfordring">Utfordring</button><span class="tilbake" role="status"></span></div><div class="sak" data-fasit="Går bra"><p>Kvinner og menn deler nesten likt på husarbeid og omsorg.</p><button type="button" class="valg" aria-pressed="false" data-v="Går bra">Går bra</button><button type="button" class="valg" aria-pressed="false" data-v="Utfordring">Utfordring</button><span class="tilbake" role="status"></span></div><div class="sak" data-fasit="Utfordring"><p>Kvinner jobber oftere deltid.</p><button type="button" class="valg" aria-pressed="false" data-v="Går bra">Går bra</button><button type="button" class="valg" aria-pressed="false" data-v="Utfordring">Utfordring</button><span class="tilbake" role="status"></span></div><div class="sak" data-fasit="Utfordring"><p>Kvinner er oftere utsatt for vold hjemme og seksuell trakassering.</p><button type="button" class="valg" aria-pressed="false" data-v="Går bra">Går bra</button><button type="button" class="valg" aria-pressed="false" data-v="Utfordring">Utfordring</button><span class="tilbake" role="status"></span></div></div><label for="q4">Hvordan er det i yrket du utdanner deg til? Hvem jobber der?</label><textarea id="q4" data-sporsmal="Hvordan er det i yrket du utdanner deg til? Hvem jobber der?" placeholder="I mitt yrke …"></textarea><div class="opptak" data-navn="stasjon-4"></div></section><section id="s4" aria-labelledby="h4"><div class="topp"><h2 id="h4" tabindex="-1">5. Sosial arv</h2><p class="form">Case og diskusjon</p></div><div class="to"><div class="boks"><h3>Kari</h3><ul><li>Foreldre med høy utdanning</li><li>God økonomi</li><li>Egen, romslig bolig</li></ul></div><div class="boks"><h3>Marit</h3><ul><li>Foreldre uten høyere utdanning</li><li>Lav familieinntekt</li><li>Trang bolig</li></ul></div></div><div class="les"><h3>Hva er sosial arv?</h3><p>Barn av foreldre med høy utdanning og inntekt har i gjennomsnitt større sjanse for å fullføre skolen, få jobb, tjene godt og ha god helse.</p><h3>Hvorfor?</h3><ul><li><b>Penger:</b> råd til fritidsaktiviteter, utstyr og bolig.</li><li><b>Kunnskap om skole:</b> foreldrene kan hjelpe med lekser og valg.</li><li><b>Nettverk:</b> foreldrene kjenner folk som kan gi tips og kontakter.</li><li><b>Helse og oppvekst:</b> god økonomi henger ofte sammen med bedre bolig og helse.</li></ul><h3>Sosial mobilitet</h3><p>Sosial mobilitet betyr at du kan få et annet liv enn foreldrene dine.</p><p>I Norge er mobiliteten høy. Videregående skole er gratis. Lånekassen gir lån og stipend.</p><p>I USA kan høyere utdanning koste svært mye. Skolene varierer også mer etter hvor du bor.</p></div><button type="button" class="lytt">Les opp</button><h3>Slik gjør du</h3><ol class="steg"><li>Snakk sammen: Har Kari og Marit samme sjanse til å lykkes?</li><li>Still dere på en linje i rommet. Helt enig i den ene enden, helt uenig i den andre.</li><li>Påstand: «I Norge kan alle bli det de vil.»</li><li>Forklar hvorfor du står der du står.</li></ol><label for="q5">Hva mener du om påstanden?</label><textarea id="q5" data-sporsmal="Hva mener du om påstanden?" placeholder="Jeg mener … fordi …"></textarea><div class="opptak" data-navn="stasjon-5"></div></section><section id="s5" aria-labelledby="h5"><div class="topp"><h2 id="h5" tabindex="-1">6. Befolkningen endrer seg</h2><p class="form">Utforsk og tegn</p></div><div class="les"><p>Den demografiske overgangsmodellen viser hvordan fødsler, dødsfall og folketall endrer seg når et samfunn utvikler seg.</p></div><button type="button" class="lytt">Les opp</button><figure><svg viewBox="0 0 700 360" role="img" aria-label="Forenklet modell. Dødsraten faller i fase 2. Fødselsraten faller i fase 3. Folketallet vokser mest i fase 2 og 3 og flater ut i fase 4 og 5.">
+<g fill="#f1f6f6"><path d="M60 30h124v270H60zM312 30h124v270H312zM564 30h124v270H564z"/></g>
+<path d="M60 20V300H695" fill="none" stroke="#102f38" stroke-width="3"/>
+<g fill="none" stroke-width="5" stroke-linecap="round">
+<path stroke="#1b6b3a" d="M64 78 90 70 118 82 150 72 184 76C230 76 270 72 312 82S390 215 436 238 520 248 564 250 640 268 688 272"/>
+<path stroke="#6b2a6e" stroke-dasharray="14 9" d="M64 96 90 108 118 90 150 104 184 96C220 105 260 190 312 215S400 245 436 248 520 252 564 250 640 242 688 240"/>
+<path stroke="#a8430f" stroke-dasharray="3 10" d="M64 282C120 280 150 278 184 272S270 245 312 215 390 120 436 95 520 66 564 64 640 66 688 74"/>
+</g>
+<g font-size="19" font-weight="700" text-anchor="middle" fill="#102f38"><text x="122" y="22">Fase 1</text><text x="248" y="22">Fase 2</text><text x="374" y="22">Fase 3</text><text x="500" y="22">Fase 4</text><text x="626" y="22">Fase 5</text><text x="375" y="335">Tid</text><text transform="translate(30 165) rotate(-90)">Antall</text></g>
+</svg><figcaption><span class="strek f">Fødsler (hel linje)</span> <span class="strek d">Dødsfall (stiplet)</span> <span class="strek b">Folketall (prikket)</span></figcaption></figure><p>Trykk på en fase for å lese mer.</p><details><summary>Fase 1: Gamledager</summary><div class="les"><p>Norge fram til tidlig på 1800-tallet.</p><ul><li>Mange blir født.</li><li>Mange dør.</li><li>Folketallet vokser sakte.</li><li>Det finnes ingen velferdsstat. Barna blir tryggheten når du blir gammel.</li></ul></div><button type="button" class="lytt">Les opp</button></details><details><summary>Fase 2: Dødsfallene går ned</summary><div class="les"><p>Norge fra omkring 1815.</p><ul><li>Færre dør.</li><li>Det blir fortsatt født mange barn.</li><li>Folketallet vokser fort.</li><li>Industrien vokser, for eksempel møbler, mat og fisk.</li><li>Mange flytter til byene eller utvandrer til Amerika.</li></ul></div><button type="button" class="lytt">Les opp</button></details><details><summary>Fase 3: Fødselstallene går ned</summary><div class="les"><p>Norge fra omkring 1900.</p><ul><li>Folk får færre barn.</li><li>Få dør.</li><li>Folketallet vokser fortsatt, men saktere.</li><li>Mange flytter fra bygd til by.</li></ul></div><button type="button" class="lytt">Les opp</button></details><details><summary>Fase 4: Utjevning</summary><div class="les"><p>Få fødsler og få dødsfall.</p><ul><li>God helse og velferd gjør at folk lever lenge.</li><li>Folk får færre barn, og ofte senere i livet.</li><li>Mange bor i byer og tar lang utdanning.</li><li>Innvandring betyr mye for veksten.</li></ul></div><button type="button" class="lytt">Les opp</button></details><details><summary>Fase 5: Mange eldre</summary><div class="les"><p>Svært få fødsler.</p><ul><li>Andelen eldre øker.</li><li>Det blir færre i arbeid for hver pensjonist.</li></ul></div><button type="button" class="lytt">Les opp</button></details><h3>Slik gjør du</h3><ol class="steg"><li>Tegn modellen på et ark. Bruk tre farger.</li><li>Skriv ett stikkord i hver fase.</li><li>Forklar tegningen til en medelev.</li><li>Ta bilde av arket, og legg det ved i Teams.</li></ol><label for="q6">Hvorfor fikk folk så mange barn før?</label><textarea id="q6" data-sporsmal="Hvorfor fikk folk så mange barn før?" placeholder="Folk fikk mange barn fordi …"></textarea></section><section id="s6" aria-labelledby="h6"><div class="topp"><h2 id="h6" tabindex="-1">7. Historien i bilder</h2><p class="form">Bildejakt</p></div><div class="les"><p>Gamle bilder forteller hvordan folk levde.</p><p>Finn ett bilde som passer til en av fasene.</p></div><button type="button" class="lytt">Les opp</button><h3>Slik gjør du</h3><ol class="steg"><li>Gå til <a href="https://digitaltmuseum.no" target="_blank" rel="noopener">digitaltmuseum.no</a>.</li><li>Søk for eksempel på «fiskeindustri», «utvandring», «barnehage» eller stedet du bor.</li><li>Velg ett bilde.</li><li>Vis bildet til en medelev, og forklar hvilken fase det passer til.</li></ol><label for="q7a">Lenke til bildet</label><textarea id="q7a" data-sporsmal="Lenke til bildet"></textarea><label for="q7b">Hva ser du på bildet?</label><textarea id="q7b" data-sporsmal="Hva ser du på bildet?" placeholder="På bildet ser jeg …"></textarea><label for="q7c">Hvilken fase passer det til, og hvorfor?</label><textarea id="q7c" data-sporsmal="Hvilken fase passer det til, og hvorfor?" placeholder="Fase … fordi …"></textarea><div class="opptak" data-navn="stasjon-7"></div></section><section id="s7" aria-labelledby="h7"><div class="topp"><h2 id="h7" tabindex="-1">8. Den norske modellen</h2><p class="form">Koble sammen</p></div><div class="les"><p>Norge har små forskjeller sammenlignet med mange land. Men andelen med lavinntekt har økt over tid.</p><p>Den norske modellen skal begrense forskjellene.</p></div><button type="button" class="lytt">Les opp</button><h3>Koble sammen</h3><p>Hvilken ordning passer til forklaringen?</p><div class="koble"><div class="par"><label for="m3">Gir hjelp og penger hvis du mister jobben eller blir syk.</label><select id="m3" data-fasit="NAV" data-sporsmal="Gir hjelp og penger hvis du mister jobben eller blir syk."><option value="">Velg ordning</option><option>Gratis skole</option><option>Offentlig helsevesen</option><option>Skatt</option><option>NAV</option><option>Fagforeninger</option><option>Trepartssamarbeidet</option></select><span class="tilbake" role="status"></span></div><div class="par"><label for="m0">Alle kan ta utdanning, uansett hva foreldrene tjener.</label><select id="m0" data-fasit="Gratis skole" data-sporsmal="Alle kan ta utdanning, uansett hva foreldrene tjener."><option value="">Velg ordning</option><option>Gratis skole</option><option>Offentlig helsevesen</option><option>Skatt</option><option>NAV</option><option>Fagforeninger</option><option>Trepartssamarbeidet</option></select><span class="tilbake" role="status"></span></div><div class="par"><label for="m5">Arbeidstakere, arbeidsgivere og staten samarbeider.</label><select id="m5" data-fasit="Trepartssamarbeidet" data-sporsmal="Arbeidstakere, arbeidsgivere og staten samarbeider."><option value="">Velg ordning</option><option>Gratis skole</option><option>Offentlig helsevesen</option><option>Skatt</option><option>NAV</option><option>Fagforeninger</option><option>Trepartssamarbeidet</option></select><span class="tilbake" role="status"></span></div><div class="par"><label for="m2">Alle betaler inn til felles tjenester. De som tjener mest, betaler mest.</label><select id="m2" data-fasit="Skatt" data-sporsmal="Alle betaler inn til felles tjenester. De som tjener mest, betaler mest."><option value="">Velg ordning</option><option>Gratis skole</option><option>Offentlig helsevesen</option><option>Skatt</option><option>NAV</option><option>Fagforeninger</option><option>Trepartssamarbeidet</option></select><span class="tilbake" role="status"></span></div><div class="par"><label for="m4">Arbeidstakere går sammen for å få bedre lønn og arbeidsforhold.</label><select id="m4" data-fasit="Fagforeninger" data-sporsmal="Arbeidstakere går sammen for å få bedre lønn og arbeidsforhold."><option value="">Velg ordning</option><option>Gratis skole</option><option>Offentlig helsevesen</option><option>Skatt</option><option>NAV</option><option>Fagforeninger</option><option>Trepartssamarbeidet</option></select><span class="tilbake" role="status"></span></div><div class="par"><label for="m1">Alle får hjelp når de er syke.</label><select id="m1" data-fasit="Offentlig helsevesen" data-sporsmal="Alle får hjelp når de er syke."><option value="">Velg ordning</option><option>Gratis skole</option><option>Offentlig helsevesen</option><option>Skatt</option><option>NAV</option><option>Fagforeninger</option><option>Trepartssamarbeidet</option></select><span class="tilbake" role="status"></span></div></div><button type="button" id="sjekk">Sjekk svarene</button><label for="q8">Hvilken ordning tror du er viktigst? Hvorfor?</label><textarea id="q8" data-sporsmal="Hvilken ordning tror du er viktigst? Hvorfor?" placeholder="Jeg tror … er viktigst fordi …"></textarea><div class="opptak" data-navn="stasjon-8"></div></section><section id="s8" aria-labelledby="h8"><div class="topp"><h2 id="h8" tabindex="-1">9. Forklar det du har lært</h2><p class="form">Muntlig oppsummering</p></div><div class="les"><p>Flere eldre og færre i arbeid gir nye utfordringer for velferden.</p><p>Forklar nå det viktigste med egne ord.</p></div><button type="button" class="lytt">Les opp</button><h3>Slik gjør du</h3><ol class="steg"><li>Velg to spørsmål.</li><li>Ta opp svaret som lyd, eller skriv det.</li></ol><ul><li>Hva er forskjellen på absolutt og relativ fattigdom?</li><li>Hvordan kan foreldrene påvirke mulighetene til et barn?</li><li>Hva skjer med samfunnet når det blir flere eldre?</li><li>Hvordan prøver Norge å redusere forskjeller?</li></ul><label for="q9">Mine svar</label><textarea id="q9" data-sporsmal="Mine svar"></textarea><div class="opptak" data-navn="stasjon-9"></div><h3>Hva kan du nå?</h3><div class="sjekkliste"><label><input type="checkbox" data-sporsmal="Jeg kan forklare sosial ulikhet"> Jeg kan forklare sosial ulikhet</label><label><input type="checkbox" data-sporsmal="Jeg kan skille mellom absolutt og relativ fattigdom"> Jeg kan skille mellom absolutt og relativ fattigdom</label><label><input type="checkbox" data-sporsmal="Jeg kan forklare sosial arv"> Jeg kan forklare sosial arv</label><label><input type="checkbox" data-sporsmal="Jeg kan beskrive fasene i overgangsmodellen"> Jeg kan beskrive fasene i overgangsmodellen</label><label><input type="checkbox" data-sporsmal="Jeg kan gi eksempler fra den norske modellen"> Jeg kan gi eksempler fra den norske modellen</label></div><h3>Lever</h3><p>Last ned svarene. Legg Word-fila og lydfilene ved oppgaven i Teams.</p><button type="button" id="word">Last ned svarene som Word</button><button type="button" id="tom" class="lys">Tøm alle svar</button></section>
+<div class="blar"><button type="button" id="forrige">Forrige stasjon</button><button type="button" id="neste">Neste stasjon</button></div>
+<p class="kilde">Bygger på et undervisningsopplegg laget av en kollega.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id), alle = s => [...document.querySelectorAll(s)];
+const KEY = "sosial-ulikhet";
+let data = {}; try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
+const lagre = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e) {} };
+
+// Én stasjon om gangen
+const deler = alle("section"), knapper = alle(".rute button");
+function vis(n, flytt) {
+  n = Math.max(0, Math.min(deler.length - 1, n || 0));
+  deler.forEach((s,i) => s.hidden = i !== n);
+  knapper.forEach((k,i) => i === n ? k.setAttribute("aria-current","step") : k.removeAttribute("aria-current"));
+  $("forrige").disabled = n === 0; $("neste").disabled = n === deler.length - 1;
+  data.stasjon = n; lagre(); stopp();
+  if (flytt) $("h" + n).focus();
+}
+knapper.forEach((k,i) => k.onclick = () => vis(i, true));
+$("forrige").onclick = () => vis(data.stasjon - 1, true);
+$("neste").onclick = () => vis(data.stasjon + 1, true);
+
+// Skrivefelt, valg og avkryssing lagres i nettleseren
+alle("textarea, select, input[type=checkbox]").forEach((f,i) => {
+  const k = f.id || "kryss" + i, boks = f.type === "checkbox";
+  if (data[k] !== undefined) boks ? f.checked = data[k] : f.value = data[k];
+  f.addEventListener(boks || f.tagName === "SELECT" ? "change" : "input", () => { data[k] = boks ? f.checked : f.value; lagre(); });
+});
+alle(".sorter").forEach(s => [...s.children].forEach((sak,i) => {
+  const k = s.dataset.navn + i, valg = [...sak.querySelectorAll(".valg")];
+  const marker = v => {
+    valg.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+    sak.querySelector(".tilbake").textContent = v ? (v === sak.dataset.fasit ? "✓ Riktig" : "✗ Prøv igjen") : "";
+  };
+  valg.forEach(b => b.onclick = () => { data[k] = b.dataset.v; lagre(); marker(b.dataset.v); });
+  marker(data[k]);
+}));
+$("sjekk").onclick = () => alle(".koble select").forEach(v =>
+  v.nextElementSibling.textContent = !v.value ? "Ikke valgt ennå" : v.value === v.dataset.fasit ? "✓ Riktig" : "✗ Prøv igjen");
+alle(".koble select").forEach(v => v.addEventListener("change", () => v.nextElementSibling.textContent = ""));
+
+// Les opp
+let aktiv = null;
+function stopp() { if (window.speechSynthesis) speechSynthesis.cancel(); if (aktiv) aktiv.textContent = "Les opp"; aktiv = null; }
+alle(".lytt").forEach(k => {
+  if (!window.speechSynthesis) { k.hidden = true; return; }
+  k.onclick = () => {
+    const samme = aktiv === k; stopp(); if (samme) return;
+    const biter = [...k.previousElementSibling.querySelectorAll("h3, p, li")].map(e => e.textContent);
+    aktiv = k; k.textContent = "Stopp opplesing";
+    biter.forEach((t,i) => {
+      const u = new SpeechSynthesisUtterance(t); u.lang = "nb-NO"; u.rate = .9;
+      const stemme = speechSynthesis.getVoices().find(v => /^(nb|no)/i.test(v.lang)); if (stemme) u.voice = stemme;
+      if (i === biter.length - 1) u.onend = () => { if (aktiv === k) stopp(); };
+      speechSynthesis.speak(u);
+    });
+  };
+});
+
+// Tekststørrelse og bakgrunn
+const stil = document.documentElement.style;
+function utseende() { stil.setProperty("--str", (data.str || 20) + "px"); stil.setProperty("--bak", data.bak || "#fbf6e6"); }
+$("mindre").onclick = () => { data.str = Math.max(16, (data.str || 20) - 2); lagre(); utseende(); };
+$("storre").onclick = () => { data.str = Math.min(28, (data.str || 20) + 2); lagre(); utseende(); };
+$("farge").onclick = () => { const f = ["#fbf6e6","#e8f1fb","#e9f5ea","#ffffff"]; data.bak = f[(f.indexOf(data.bak || f[0]) + 1) % f.length]; lagre(); utseende(); };
+
+// Lydopptak
+let opptaker = null;
+alle(".opptak").forEach(boks => {
+  const start = document.createElement("button"), status = document.createElement("p"), ut = document.createElement("div");
+  start.type = "button"; start.className = "lys"; start.textContent = "Svar med lyd"; status.setAttribute("role","status");
+  boks.append(start, status, ut);
+  start.onclick = async () => {
+    if (opptaker) { if (opptaker.boks === boks) opptaker.rec.stop(); else status.textContent = "Stopp det andre opptaket først."; return; }
+    stopp(); let stream, rec;
+    opptaker = { boks, rec: { stop() {}, state: "starter" } };
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      const type = ["audio/mp4","audio/webm"].find(t => MediaRecorder.isTypeSupported(t));
+      rec = new MediaRecorder(stream, type ? {mimeType:type} : {});
+    } catch(e) {
+      stream?.getTracks().forEach(t => t.stop()); opptaker = null;
+      status.textContent = "Fikk ikke startet. Gi nettleseren tilgang til mikrofonen."; return;
+    }
+    const biter = []; rec.ondataavailable = e => biter.push(e.data);
+    rec.onstop = () => {
+      stream.getTracks().forEach(t => t.stop()); opptaker = null;
+      const url = URL.createObjectURL(new Blob(biter, {type: rec.mimeType}));
+      const lyd = document.createElement("audio"), a = document.createElement("a");
+      lyd.controls = true; lyd.src = url; a.className = "dl"; a.href = url;
+      a.download = boks.dataset.navn + (rec.mimeType.includes("mp4") ? ".m4a" : ".webm"); a.textContent = "Last ned opptaket";
+      ut.append(lyd, a); start.textContent = "Ta opp en gang til";
+      status.textContent = "Opptaket er klart. Last det ned før du lukker siden.";
+    };
+    opptaker = { boks, rec }; rec.start(); start.textContent = "Stopp opptaket"; status.textContent = "Tar opp …";
+  };
+});
+addEventListener("beforeunload", e => { if (document.querySelector(".opptak audio") || opptaker) e.preventDefault(); });
+
+// Lager en ekte .docx uten eksterne bibliotek
+const enc = new TextEncoder();
+const crc = d => { let c = ~0; for (const b of d) { c ^= b; for (let k=0;k<8;k++) c = (c>>>1) ^ (0xEDB88320 & -(c&1)); } return ~c >>> 0; };
+const le = (n,s) => Array.from({length:s}, (_,i) => (n >>> (8*i)) & 255);
+function zip(files) {
+  const out = [], dir = []; let off = 0;
+  for (const [name, text] of files) {
+    const n = enc.encode(name), d = enc.encode(text);
+    const meta = [...le(20,2),...le(0x800,2),...le(0,2),...le(0,2),...le(33,2),...le(crc(d),4),...le(d.length,4),...le(d.length,4),...le(n.length,2),...le(0,2)];
+    out.push(new Uint8Array([...le(0x04034b50,4),...meta]), n, d);
+    dir.push(new Uint8Array([...le(0x02014b50,4),...le(20,2),...meta,...le(0,2),...le(0,2),...le(0,2),...le(0,4),...le(off,4)]), n);
+    off += 30 + n.length + d.length;
+  }
+  const size = dir.reduce((s,x) => s + x.length, 0);
+  const end = new Uint8Array([...le(0x06054b50,4),...le(0,4),...le(files.length,2),...le(files.length,2),...le(size,4),...le(off,4),...le(0,2)]);
+  return new Blob([...out,...dir,end], {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+const esc = s => s.replace(/[^\t\n\r -퟿-�\u{10000}-\u{10FFFF}]/gu,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const para = (s,bold) => `<w:p><w:r>${bold?"<w:rPr><w:b/></w:rPr>":""}<w:t xml:space="preserve">${esc(s)}</w:t></w:r></w:p>`;
+function save(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); }
+const CT = '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>', RELS = '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+$("word").onclick = () => {
+  let body = para("Læringssti: Sosial likhet og ulikhet", true) + para("Navn: ") + para("");
+  deler.forEach((s,i) => {
+    body += para($("h" + i).textContent, true);
+    s.querySelectorAll("textarea, select, input[type=checkbox], .sorter").forEach(f => {
+      if (f.classList.contains("sorter")) {
+        [...f.children].forEach(sak => body += para(sak.querySelector("p").textContent + " – " + (sak.querySelector("[aria-pressed=true]")?.dataset.v || "ikke svart")));
+      } else if (f.type === "checkbox") body += para((f.checked ? "☒ " : "☐ ") + f.dataset.sporsmal);
+      else body += para(f.dataset.sporsmal, true) + (f.value || "").split("\n").map(x => para(x)).join("");
+    });
+    body += para("");
+  });
+  save(zip([
+    ["[Content_Types].xml",CT],["_rels/.rels",RELS],
+    ["word/document.xml",`<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}</w:body></w:document>`]
+  ]), "sosial-ulikhet.docx");
+};
+$("tom").onclick = () => { if (confirm("Slette alle svarene?")) { try { localStorage.removeItem(KEY); } catch(e) {} location.reload(); } };
+utseende(); vis(data.stasjon);
+</script></body></html>

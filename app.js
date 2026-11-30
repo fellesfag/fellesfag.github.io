@@ -10,9 +10,30 @@ function el(tag, attr = {}, ...barn) {
 }
 const antall = (n, en, flere) => `${n} ${n === 1 ? en : flere}`;
 
-function kort(href, farge, tittel, tekst, info) {
+// Tegningene til hvert fag. Et nytt fag uten egen tegning får boka.
+const TEGN = {
+  norsk: "M8 10h32v22H22l-10 8v-8H8z M16 18h16 M16 24h10",
+  samfunnskunnskap: "M17 20a6 6 0 1 0 0-12 6 6 0 0 0 0 12z M33 22a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M6 40c0-8 5-13 11-13s11 5 11 13 M29 29c7-2 13 3 13 11",
+  engelsk: "M5 8h26v18H17l-7 6v-6H5z M31 18h12v18h-5v6l-7-6H19v-4",
+  geografi: "M24 43a19 19 0 1 0 0-38 19 19 0 0 0 0 38z M5 24h38 M24 5c-12 11-12 27 0 38 M24 5c12 11 12 27 0 38",
+  kroppsoving: "M3 39 17 16l8 12 6-8 14 19z M35 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z",
+  bok: "M24 12C18 7 10 8 6 10v28c4-2 12-3 18 2 6-5 14-4 18-2V10c-4-2-12-3-18 2z M24 12v28",
+};
+function tegn(id) {
+  const lag = (navn, attr) => {
+    const e = document.createElementNS("http://www.w3.org/2000/svg", navn);
+    for (const [k, v] of Object.entries(attr)) e.setAttribute(k, v);
+    return e;
+  };
+  const svg = lag("svg", { class: "tegn", viewBox: "0 0 48 48", fill: "none", stroke: "currentColor",
+    "stroke-width": 2.5, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+  svg.append(lag("path", { d: TEGN[id] || TEGN.bok }));
+  return svg;
+}
+
+function kort(href, farge, tittel, tekst, info, ikon) {
   return el("li", {}, el("a", { class: "kort", href, style: `--farge:${farge}` },
-    el("h2", {}, tittel), el("p", {}, tekst), el("span", { class: "info" }, info)));
+    ...(ikon ? [tegn(ikon)] : []), el("h2", {}, tittel), el("p", {}, tekst), el("span", { class: "info" }, info)));
 }
 function banner(farge, tittel, tekst, sti = []) {
   const ramme = el("div", { class: "ramme" });
@@ -42,12 +63,14 @@ function vis() {
     innhold.append(el("p", {}, el("a", { href: "#/" }, "Gå til forsiden")));
   } else if (!fag) {
     topp = banner("#12363d", "Læringsressurser i fellesfag", "Velg et fag for å finne tema, oppgaver og ressurser.");
-    innhold.append(el("ul", { class: "rutenett" }, ...FAG.map(f =>
-      kort(`#/${f.id}`, f.farge, f.navn, f.tekst, antall(f.tema.length, "tema", "tema")))));
+    topp.classList.add("forside");
+    innhold.append(el("ul", { class: "rutenett fag" }, ...FAG.map(f =>
+      kort(`#/${f.id}`, f.farge, f.navn, f.tekst, antall(f.tema.length, "tema", "tema"), f.id))));
   } else if (!tema) {
     tittel = `${fag.navn} – Fellesfag`;
     topp = banner(fag.farge, fag.navn, fag.tekst, [["Forside", "#/"]]);
-    innhold.append(el("ul", { class: "rutenett" }, ...fag.tema.map(t =>
+    topp.querySelector(".ramme").append(tegn(fag.id));
+    innhold.append(el("ul", { class: "rutenett temaer" }, ...fag.tema.map(t =>
       kort(`#/${fag.id}/${t.id}`, fag.farge, t.navn, t.tekst, antall(t.ressurser.length, "ressurs", "ressurser")))));
   } else {
     tittel = `${tema.navn} – ${fag.navn}`;
