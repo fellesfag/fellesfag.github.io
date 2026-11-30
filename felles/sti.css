@@ -266,3 +266,52 @@ body.inne{display:flex;flex-direction:column;min-height:100vh}.inne main{flex:1}
 .sjekk:empty{display:none}
 .pefhjelp{margin-top:12px;font-size:16px}
 .pefhjelp summary{cursor:pointer;font-weight:700;color:var(--coText)}
+
+/* farger: lys side som standard, mørk bare når eleven velger det */
+:root{color-scheme:light}
+:root[data-bg=mork]{color-scheme:dark}
+/* hver stasjon har sin farge */
+body[data-sek=s1]{--co:#855300;--coText:light-dark(#855300,#ffd27a)}
+.path li[data-s=s1]{--dot:#855300}
+body[data-sek=s2]{--co:#2b6644;--coText:light-dark(#2b6644,#8fd9a8)}
+.path li[data-s=s2]{--dot:#2b6644}
+body[data-sek=s3]{--co:#0d656a;--coText:light-dark(#0d656a,#7fd6da)}
+.path li[data-s=s3]{--dot:#0d656a}
+body[data-sek=s4]{--co:#a23f29;--coText:light-dark(#a23f29,#ffab97)}
+.path li[data-s=s4]{--dot:#a23f29}
+body[data-sek=s5]{--co:#1f3563;--coText:light-dark(#1f3563,#a9bcff)}
+.path li[data-s=s5]{--dot:#1f3563}
+body[data-sek=s6]{--co:#66408f;--coText:light-dark(#66408f,#d3b4f7)}
+.path li[data-s=s6]{--dot:#66408f}
+body[data-sek=s7]{--co:#2346a0;--coText:light-dark(#2346a0,#a9bcff)}
+.path li[data-s=s7]{--dot:#2346a0}
+body[data-sek=s8]{--co:#92305a;--coText:light-dark(#92305a,#ffacca)}
+.path li[data-s=s8]{--dot:#92305a}
+.path li:not(.done) .dot{background:var(--dot)}
+.path li.done .dot{color:var(--dot)}
+body.inne main{display:flex;flex-direction:column}
+body.inne main>section{flex:1;background:light-dark(color-mix(in srgb,var(--co) 13%,#fff),color-mix(in srgb,var(--co) 22%,#121826))}
+/* hvit og lyseblå gir rolig, ensfarget bakgrunn */
+:root:is([data-bg=hvit],[data-bg=blaa]) body.inne main>section{background:var(--bg)}
+.inne .sthead h2{color:var(--coText)}
+.inne .task{border:2px solid color-mix(in srgb,var(--co) 35%,var(--card));border-top:8px solid var(--co)}
+.inne .task>h3{color:var(--coText)}
+.inne .blar{background:light-dark(color-mix(in srgb,var(--co) 22%,#fff),color-mix(in srgb,var(--co) 30%,#121826));border-top:4px solid var(--co)}
+.inne .sthead .illu{border:4px solid #fff;border-radius:18px}
+fieldset{background:color-mix(in srgb,var(--co) 7%,var(--card))}
+fieldset:nth-of-type(even){background:light-dark(#fff6dc,#2c2716)}
+.inne .card{border-color:var(--co)}
+/* startsiden */
+.howto div:nth-child(1),#mal .card:nth-child(1){background:light-dark(#e3ecff,#1d2c52);border-color:light-dark(#2346a0,#a9bcff)}
+.howto div:nth-child(2),#mal .card:nth-child(2){background:light-dark(#fff0c2,#463808);border-color:light-dark(#c58a00,#ffd27a)}
+.howto div:nth-child(3),#mal .card:nth-child(3){background:light-dark(#e0f3e2,#18391f);border-color:light-dark(#2e7d32,#8fd9a8)}
+.howto div:nth-child(4){background:light-dark(#fde3da,#4a241b);border-color:light-dark(#c8432a,#ffab97)}
+/* P, E og F */
+.pefdel{border-radius:12px;border-left:10px solid;padding:8px 14px 10px;margin-top:10px}
+.pefdel.p{background:light-dark(#e3ecff,#1d2c52);border-color:light-dark(#2346a0,#a9bcff)}
+.pefdel.e{background:light-dark(#fff0c2,#3d3108);border-color:light-dark(#c58a00,#ffd27a)}
+.pefdel.f{background:light-dark(#e0f3e2,#18391f);border-color:light-dark(#2e7d32,#8fd9a8)}
+.pefdel label.felt,.inne .pefdel label.felt{margin-top:0}
+.pefdel .sjekk{color:light-dark(#8f2414,#ffb3a3)}
+.pefdel .sjekk.ok{color:light-dark(#1f6124,#9fe6a3)}
+:root[data-bg=mork] body[data-sek=s5]{--co:#3a5cab}

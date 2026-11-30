@@ -108,6 +108,7 @@ if(main){
   s.sec.classList.toggle('videre',s.k>0);
   const kryss=s.sec.querySelector('.done-row');if(kryss)kryss.hidden=s.k!==s.antall-1;
   document.body.classList.toggle('inne',nå>0);
+  document.body.dataset.sek=s.sec.id; /* gir stasjonen sin egen farge */
   document.querySelectorAll('#path li').forEach(li=>{const på=li.dataset.s===s.sec.id;li.classList.toggle('aktiv',på);const a=li.querySelector('a');på?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current')});
   const stasjon=s.sec.querySelector('.badge');
   hvor.textContent=nå===0?'Start':stasjon?stasjon.textContent.trim()+(s.antall>1?` · side ${s.k+1} av ${s.antall}`:''):'Lever arbeidet';
