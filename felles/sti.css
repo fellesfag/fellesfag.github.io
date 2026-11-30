@@ -213,7 +213,7 @@ section h2:focus{outline:none}
 .delt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
 .delt .task{margin-top:0}
 .innbygd{position:sticky;top:12px}
-.innbygd iframe{display:block;width:100%;height:calc(100vh - 150px);min-height:420px;border:2px solid var(--line);border-radius:14px;background:#fff}
+.innbygd iframe{display:block;width:100%;height:calc(100vh - 430px);min-height:400px;border:2px solid var(--line);border-radius:14px;background:#fff}
 .innbygd p{font-size:15px;margin:6px 0 0}
 @media(max-width:900px){.delt{grid-template-columns:1fr}.innbygd{position:static}.innbygd iframe{height:70vh}}
 /* lavere topp og tettere oppgaver, så mer får plass på skjermen */
