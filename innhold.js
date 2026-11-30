@@ -4,6 +4,7 @@
 //   { type: "Oppdrag", tittel: "Navn", tekst: "Kort forklaring", lenke: "oppdrag/filnavn.html" },
 // type kan være f.eks. "Les", "Se", "Lytt", "Oppdrag" eller "Lenke".
 // lenke kan være en fil i dette nettstedet eller en adresse som begynner med https://
+// Har temaet "undertema", legger du ressursen i "ressurser" under riktig undertema.
 // Husk komma etter hver } og anførselstegn rundt teksten.
 // "id" brukes i nettadressen: bare små bokstaver a–z og bindestrek.
 
@@ -16,7 +17,13 @@ const FAG = [
         { type: "Oppdrag", tittel: "Testoppdrag", tekst: "Skriv om et oppdrag, og ta opp lyd eller film.", lenke: "oppdrag/testoppdrag.html" },
       ] },
       { id: "retorikk", navn: "Sakprosa og retorikk", tekst: "Argumentasjon, reklame og påvirkning.", ressurser: [] },
-      { id: "litteratur", navn: "Skjønnlitteratur", tekst: "Noveller, dikt, drama og film.", ressurser: [] },
+      { id: "litteratur", navn: "Skjønnlitteratur", tekst: "Noveller, lyrikk, drama, romaner og film.", ressurser: [], undertema: [
+        { id: "noveller", navn: "Noveller", tekst: "Korte fortellinger.", ressurser: [] },
+        { id: "lyrikk", navn: "Lyrikk", tekst: "Dikt og sangtekster.", ressurser: [] },
+        { id: "drama", navn: "Drama", tekst: "Skuespill og scenetekster.", ressurser: [] },
+        { id: "romaner", navn: "Romaner", tekst: "Lange fortellinger.", ressurser: [] },
+        { id: "film", navn: "Film", tekst: "Spillefilm og kortfilm.", ressurser: [] },
+      ] },
       { id: "kulturmoter", navn: "Kulturmøter", tekst: "Tilhørighet, språk og møter mellom kulturer.", ressurser: [
         { type: "Læringssti", tittel: "Innenfor eller utenfor?", tekst: "Åtte stasjoner om romanen «Da vi var yngre» av Oliver Lovrenski. Norsk Vg2.", lenke: "oppdrag/innenfor-eller-utenfor.html" },
       ] },

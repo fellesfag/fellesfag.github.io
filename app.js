@@ -9,6 +9,8 @@ function el(tag, attr = {}, ...barn) {
   return e;
 }
 const antall = (n, en, flere) => `${n} ${n === 1 ? en : flere}`;
+// Ressursene i et tema, medregnet undertemaene
+const antallRessurser = t => t.ressurser.length + (t.undertema || []).reduce((sum, u) => sum + u.ressurser.length, 0);
 
 // Tegningene til hvert fag. Et nytt fag uten egen tegning får boka.
 const TEGN = {
@@ -75,10 +77,11 @@ function temamal(fag, tema) {
 }
 
 function vis() {
-  const [fagId, temaId, ekstra] = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  const [fagId, temaId, underId, ekstra] = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const fag = FAG.find(f => f.id === fagId);
   const tema = fag?.tema.find(t => t.id === temaId);
-  const ukjent = (fagId && !fag) || (temaId && !tema) || ekstra;
+  const under = tema?.undertema?.find(u => u.id === underId);
+  const ukjent = (fagId && !fag) || (temaId && !tema) || (underId && !under) || ekstra;
 
   meny.replaceChildren(...FAG.map(f => {
     const a = el("a", { href: `#/${f.id}`, style: `--farge:${f.farge}` }, f.navn);
@@ -102,15 +105,22 @@ function vis() {
     topp = banner(fag.farge, fag.navn, fag.tekst, [["Forside", "#/"]]);
     topp.querySelector(".ramme").append(tegn(fag.id));
     innhold.append(el("ul", { class: "rutenett temaer" }, ...fag.tema.map(t =>
-      kort(`#/${fag.id}/${t.id}`, fag.farge, t.navn, t.tekst, antall(t.ressurser.length, "ressurs", "ressurser")))),
+      kort(`#/${fag.id}/${t.id}`, fag.farge, t.navn, t.tekst, antall(antallRessurser(t), "ressurs", "ressurser")))),
       ...kompetansemal(fag));
     innhold.style.setProperty("--farge", fag.farge);
   } else {
-    tittel = `${tema.navn} – ${fag.navn}`;
-    topp = banner(fag.farge, tema.navn, tema.tekst, [["Forside", "#/"], [fag.navn, `#/${fag.id}`]]);
-    innhold.append(...temamal(fag, tema));
-    if (!tema.ressurser.length) innhold.append(el("p", { class: "tom" }, "Det er ikke lagt ut ressurser i dette temaet ennå."));
-    else innhold.append(el("ul", { class: "liste" }, ...tema.ressurser.map(r => {
+    // Temasiden, eller siden til ett av undertemaene
+    const del = under || tema;
+    const sti = [["Forside", "#/"], [fag.navn, `#/${fag.id}`]];
+    if (under) sti.push([tema.navn, `#/${fag.id}/${tema.id}`]);
+    tittel = `${del.navn} – ${fag.navn}`;
+    topp = banner(fag.farge, del.navn, del.tekst, sti);
+    if (!under) innhold.append(...temamal(fag, tema));
+    if (del.undertema) innhold.append(el("ul", { class: "rutenett temaer" }, ...del.undertema.map(u =>
+      kort(`#/${fag.id}/${tema.id}/${u.id}`, fag.farge, u.navn, u.tekst, antall(u.ressurser.length, "ressurs", "ressurser")))));
+    if (!del.ressurser.length) {
+      if (!del.undertema) innhold.append(el("p", { class: "tom" }, "Det er ikke lagt ut ressurser i dette temaet ennå."));
+    } else innhold.append(el("ul", { class: "liste" }, ...del.ressurser.map(r => {
       const a = el("a", { href: r.lenke }, r.tittel);
       if (/^https?:/.test(r.lenke)) { a.target = "_blank"; a.rel = "noopener"; a.append(" ↗"); }
       return el("li", { style: `--farge:${fag.farge}` },
