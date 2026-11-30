@@ -40,7 +40,9 @@ const FAG = [
   { id: "geografi", navn: "Geografi", farge: "#2f6130",
     tekst: "Natur, mennesker og ressurser.",
     tema: [
-      { id: "landskap", navn: "Landskap og naturprosesser", tekst: "Hvordan landskapet blir formet.", ressurser: [] },
+      { id: "landskap", navn: "Landskap og naturprosesser", tekst: "Hvordan landskapet blir formet.", ressurser: [
+        { type: "Oppdrag", tittel: "Tema 3: Indre og ytre krefter", tekst: "Videooppgave: Velg et landskap.", lenke: "https://tema3-geo.netlify.app/" },
+      ] },
       { id: "klima", navn: "Vær og klima", tekst: "Klimasystemet og klimaendringer.", ressurser: [] },
       { id: "befolkning", navn: "Befolkning og flytting", tekst: "Hvor folk bor, og hvorfor de flytter.", ressurser: [] },
       { id: "ressurser", navn: "Ressurser og bærekraft", tekst: "Arealbruk, næringer og naturressurser.", ressurser: [] },
