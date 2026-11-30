@@ -105,5 +105,6 @@ const FAG = [
     tema: [
       { id: "bygg-og-anlegg", navn: "Bygg og anlegg", tekst: "Fagord, sikkerhet og kommunikasjon på byggeplassen.", ressurser: [] },
       { id: "elektro", navn: "Elektro", tekst: "Fagord, sikkerhet og kommunikasjon i elektrofaget.", ressurser: [] },
+      { id: "grammatikkoving", navn: "Grammatikkøving", tekst: "Øv på ordklasser, bøying og setninger.", ressurser: [] },
     ] },
 ];
