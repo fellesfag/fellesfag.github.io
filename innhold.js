@@ -18,7 +18,22 @@ const FAG = [
       ] },
       { id: "retorikk", navn: "Sakprosa og retorikk", tekst: "Argumentasjon, reklame og påvirkning.", ressurser: [] },
       { id: "litteratur", navn: "Skjønnlitteratur", tekst: "Noveller, lyrikk, drama, romaner og film.", ressurser: [], undertema: [
-        { id: "noveller", navn: "Noveller", tekst: "Korte fortellinger.", ressurser: [] },
+        { id: "noveller", navn: "Noveller", tekst: "Korte fortellinger.", ressurser: [], kjennetegn: {
+        tittel: "Fem kjennetegn på en novelle",
+        merk: "En novelle trenger ikke å ha alle kjennetegnene.",
+        punkter: [
+          // [kjennetegn, forklaring, novelle, eksempel]
+          ["Få personer, kort tid og få steder", "Vi møter bare noen få personer, og handlingen er samlet om ett sted eller ett tidsrom.",
+            "«Karens jul» av Amalie Skram (1885)", "Vi møter mest Karen, spedbarnet hennes og en politikonstabel. Handlingen er knyttet til et lite skur på en kai i Kristiania rundt juletider."],
+          ["Går rett på handlingen", "Novellen hopper inn i en situasjon uten lang innledning. Det kalles «in medias res».",
+            "«Hundene i Tessaloniki» av Kjell Askildsen (1996)", "Fortellingen begynner en vanlig morgen i hagen til et ektepar. Vi får ikke en presentasjon av dem, men må selv oppdage spenningen mellom dem."],
+          ["Vendepunkt", "Noe skjer som forandrer situasjonen eller en person.",
+            "«Faderen» av Bjørnstjerne Bjørnson (1859)", "Like før bryllupet til sønnen er far og sønn ute i båt. Sønnen faller i vannet og drukner. Etterpå forandrer faren seg, og han gir bort penger til de fattige."],
+          ["Frampek og symboler", "Frampek er hint om hva som skal skje. Et symbol er noe konkret som står for noe mer.",
+            "«Karen» av Alexander Kielland (1882)", "En rev ligger på lur etter en hare ved en dyp torvgrav. Det som ser ut som en vei, ender ved kanten. Dette varsler at det går galt for Karen."],
+          ["Åpen slutt", "Leseren får ikke alle svarene og må tolke selv.",
+            "«Hundene i Tessaloniki» av Kjell Askildsen", "Dagen etter en vond episode spør kona om de har blitt uvenner. Mannen forklarer seg, men vi får ikke vite hva hun egentlig mener, eller hvordan det går med dem."],
+        ] } },
         { id: "lyrikk", navn: "Lyrikk", tekst: "Dikt og sangtekster.", ressurser: [] },
         { id: "drama", navn: "Drama", tekst: "Skuespill og scenetekster.", ressurser: [] },
         { id: "romaner", navn: "Romaner", tekst: "Lange fortellinger.", ressurser: [] },

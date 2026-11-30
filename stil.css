@@ -78,6 +78,11 @@ ul{list-style:none;margin:0;padding:0}
 .maliste summary{cursor:pointer;font-size:.9rem;color:#12525c;text-decoration:underline}
 .maliste details p{margin:8px 0 0;font-size:.95rem;font-style:italic}
 .mal-tema{margin:0 0 40px}
+.kjennetegn{list-style:none;padding:0}
+.mal .kjennetegn h3{margin:0 0 6px;font-size:1.2rem;color:var(--farge)}
+.kjennetegn p{margin:0}
+.kjennetegn .eks{margin:12px 0 0;padding-top:12px;border-top:1px solid #dbe5e5}
+.kjennetegn .eks strong{color:var(--blekk)}
 .mal-tema .plan{margin:0 0 16px}
 .ekseliste{margin:12px 0}
 .ekseliste li{margin-top:10px;color:#3d5157}

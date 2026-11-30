@@ -61,6 +61,19 @@ function kompetansemal(fag) {
   return [del];
 }
 
+// Sjangerkjennetegn med eksempler, øverst på siden til et tema eller undertema
+function kjennetegn(fag, del) {
+  const k = del.kjennetegn;
+  if (!k) return [];
+  return [el("section", { class: "mal mal-tema", style: `--farge:${fag.farge}`, "aria-labelledby": "kj-tittel" },
+    el("h2", { id: "kj-tittel" }, k.tittel),
+    el("p", { class: "plan" }, k.merk),
+    el("ol", { class: "maliste kjennetegn" }, ...k.punkter.map(([navn, forklaring, novelle, eksempel], i) => el("li", {},
+      el("h3", {}, `${i + 1}. ${navn}`),
+      el("p", {}, forklaring),
+      el("p", { class: "eks" }, el("strong", {}, "Eksempel: " + novelle), el("br"), eksempel)))))];
+}
+
 // Kompetansemål med praktiske eksempler, øverst på temasiden
 function temamal(fag, tema) {
   const mal = typeof TEMAMAL !== "undefined" && TEMAMAL[`${fag.id}/${tema.id}`];
@@ -116,6 +129,7 @@ function vis() {
     tittel = `${del.navn} – ${fag.navn}`;
     topp = banner(fag.farge, del.navn, del.tekst, sti);
     if (!under) innhold.append(...temamal(fag, tema));
+    innhold.append(...kjennetegn(fag, del));
     if (del.undertema) innhold.append(el("ul", { class: "rutenett temaer" }, ...del.undertema.map(u =>
       kort(`#/${fag.id}/${tema.id}/${u.id}`, fag.farge, u.navn, u.tekst, antall(u.ressurser.length, "ressurs", "ressurser")))));
     if (!del.ressurser.length) {
