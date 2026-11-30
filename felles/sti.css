@@ -257,3 +257,12 @@ body.inne{display:flex;flex-direction:column;min-height:100vh}.inne main{flex:1}
 .inne .illu-topp{display:none}
 @media(max-width:900px){.illu-topp{position:static;display:block;width:100%;max-width:260px;margin-top:16px}
 .sthead.har-bilde{padding-right:0;min-height:0}.sthead .illu{position:static;order:9;width:100%;max-width:240px;margin-top:8px}}
+/* PEF: påstand, eksempel, forklaring */
+.pef .sporsmal{clear:both;font-weight:700;font-size:1.08em;max-width:none;margin:12px 0 0}
+.eksrad{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px;align-items:start}
+.eksrad input{width:100%;margin-top:4px;min-height:60px}
+.sjekk{display:block;margin:4px 0 0;font-size:15px;font-weight:700;color:var(--acc)}
+.sjekk.ok{color:var(--g)}
+.sjekk:empty{display:none}
+.pefhjelp{margin-top:12px;font-size:16px}
+.pefhjelp summary{cursor:pointer;font-weight:700;color:var(--coText)}

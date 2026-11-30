@@ -95,7 +95,22 @@ function samle() {
     if (!felt.length) continue;
     const h = del.querySelector("h2");
     if (h && deler.length > 1) ut.push({ t: "h", x: del.dataset.overskrift || h.textContent.trim() });
+    let forrige;
     for (const f of felt) {
+      // PEF-oppgaver (data-pef="spørsmålet") samles under ett spørsmål
+      const pef = f.closest("[data-pef]");
+      if (pef) {
+        if (pef !== forrige) {
+          forrige = pef;
+          const v = d => pef.querySelector(`[data-pef-del=${d}]`).value.trim();
+          const side = v("s").replace(/^(side|s\.?)\s*/i, "");
+          const eks = [v("e"), side && `(s. ${side})`].filter(Boolean).join(" ");
+          ut.push({ t: "q", x: pef.dataset.pef });
+          for (const [navn, tekst] of [["Påstand", v("p")], ["Eksempel", eks], ["Forklaring", v("f")]])
+            `${navn}: ${tekst || "ikke svart"}`.split("\n").forEach(x => ut.push({ t: "p", x }));
+        }
+        continue;
+      }
       if (f.classList.contains("sorter")) {
         for (const sak of f.children) ut.push({ t: "p", x: `${sak.querySelector("p").textContent} – ${sak.querySelector("[aria-pressed=true]")?.dataset.v || "ikke svart"}` });
       } else if (f.type === "checkbox") {

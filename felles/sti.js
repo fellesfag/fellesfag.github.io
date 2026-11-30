@@ -70,6 +70,19 @@ plPause.addEventListener('click',()=>{
 $('plStop').addEventListener('click',()=>{synth.cancel();end()});
 if(synth&&window.SpeechSynthesisUtterance){addButtons();addEventListener('pagehide',()=>synth.cancel())}
 
+/* påminnelse om anførselstegn og sidetall: .pef-oppgaver og felt med data-sitat */
+const sitat=/[«“”"][^«»“”"]+[»“”"]/;
+const minn=(felt,msg,harSitat,harSide)=>{
+ const vis=()=>{const mangler=[];if(!harSitat())mangler.push('anførselstegn « » rundt sitatet');if(!harSide())mangler.push('sidetall');
+  const tekst=felt.every(f=>!f.value.trim())?'':mangler.length?`Husk ${mangler.join(' og ')}.`:'✓ Sitat og sidetall er med.';
+  if(msg.textContent!==tekst)msg.textContent=tekst;msg.classList.toggle('ok',!mangler.length)};
+ felt.forEach(f=>f.addEventListener('input',vis));vis();
+};
+document.querySelectorAll('main .pef').forEach(o=>{const e=o.querySelector('[data-pef-del=e]'),s=o.querySelector('[data-pef-del=s]');
+ minn([e,s],o.querySelector('.sjekk'),()=>sitat.test(e.value),()=>/\d/.test(s.value))});
+document.querySelectorAll('main [data-sitat]').forEach(f=>{const msg=document.createElement('span');msg.className='sjekk';msg.setAttribute('aria-live','polite');f.after(msg);
+ minn([f],msg,()=>sitat.test(f.value),()=>/\b(s\.?|side)\s*\d/i.test(f.value))});
+
 /* én side om gangen: sett class="sider" på <main>. Hver .task i en stasjon blir en egen side. */
 const main=document.querySelector('main.sider');
 if(main){
