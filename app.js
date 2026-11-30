@@ -17,6 +17,7 @@ const TEGN = {
   engelsk: "M5 8h26v18H17l-7 6v-6H5z M31 18h12v18h-5v6l-7-6H19v-4",
   geografi: "M24 43a19 19 0 1 0 0-38 19 19 0 0 0 0 38z M5 24h38 M24 5c-12 11-12 27 0 38 M24 5c12 11 12 27 0 38",
   kroppsoving: "M3 39 17 16l8 12 6-8 14 19z M35 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z",
+  norskopplaering: "M6 9h26v19H17l-8 7v-7H6z M12 23l4-9 4 9 M13.5 20h5 M23 18a3 3 0 1 1 6 0v5 M29 20h-3a3 3 0 0 0 0 6h3 M36 17h6v19h-4v6l-7-6h-9v-4",
   bok: "M24 12C18 7 10 8 6 10v28c4-2 12-3 18 2 6-5 14-4 18-2V10c-4-2-12-3-18 2z M24 12v28",
 };
 function tegn(id) {
@@ -41,6 +42,24 @@ function banner(farge, tittel, tekst, sti = []) {
     ...sti.flatMap(([navn, href]) => [el("a", { href }, navn), " / "]), el("span", {}, tittel)));
   ramme.append(el("h1", {}, tittel), el("p", {}, tekst));
   return el("div", { class: "banner", style: `--farge:${farge}` }, ramme);
+}
+
+// Kompetansemål med elevforklaring, nederst på fagsiden
+function kompetansemal(fag) {
+  const sett = typeof KOMPETANSEMAL !== "undefined" && KOMPETANSEMAL[fag.id];
+  if (!sett) return [];
+  const del = el("section", { class: "mal", "aria-labelledby": "mal-tittel" },
+    el("h2", { id: "mal-tittel" }, "Dette skal du lære"),
+    el("p", {}, "Kompetansemålene fra læreplanen, forklart med enkle ord. Trykk for å se hvordan målet står i læreplanen."));
+  for (const s of sett) {
+    const lenke = el("a", { href: s.lenke, target: "_blank", rel: "noopener" }, s.plan + " ↗");
+    del.append(el("h3", {}, s.trinn), el("p", { class: "plan" }, lenke),
+      el("ul", { class: "maliste" }, ...s.mal.map(([offisiell, jeg, eks]) => el("li", {},
+        el("p", { class: "jeg" }, jeg),
+        el("p", { class: "eks" }, "Eksempel: " + eks),
+        el("details", {}, el("summary", {}, "Slik står det i læreplanen"), el("p", {}, "Eleven skal kunne " + offisiell + "."))))));
+  }
+  return [del];
 }
 
 function vis() {
@@ -71,7 +90,9 @@ function vis() {
     topp = banner(fag.farge, fag.navn, fag.tekst, [["Forside", "#/"]]);
     topp.querySelector(".ramme").append(tegn(fag.id));
     innhold.append(el("ul", { class: "rutenett temaer" }, ...fag.tema.map(t =>
-      kort(`#/${fag.id}/${t.id}`, fag.farge, t.navn, t.tekst, antall(t.ressurser.length, "ressurs", "ressurser")))));
+      kort(`#/${fag.id}/${t.id}`, fag.farge, t.navn, t.tekst, antall(t.ressurser.length, "ressurs", "ressurser")))),
+      ...kompetansemal(fag));
+    innhold.style.setProperty("--farge", fag.farge);
   } else {
     tittel = `${tema.navn} – ${fag.navn}`;
     topp = banner(fag.farge, tema.navn, tema.tekst, [["Forside", "#/"], [fag.navn, `#/${fag.id}`]]);

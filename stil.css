@@ -46,6 +46,7 @@ ul{list-style:none;margin:0;padding:0}
 
 /* Forsiden: fag i hver sin farge. To store øverst, tre under. */
 .fag>li:nth-child(n+3){grid-column:span 2}
+.fag:has(>li:nth-child(6))>li{grid-column:span 2}
 .fag .kort{background:var(--farge);color:#fff;min-height:230px}
 .fag .tegn{width:56px;height:56px;margin-bottom:28px}
 .fag h2{font-size:1.75rem}
@@ -65,10 +66,22 @@ ul{list-style:none;margin:0;padding:0}
 .liste h2 a::after{content:"";position:absolute;inset:0;border-radius:16px}
 .merke{flex:none;min-width:88px;text-align:center;font-size:.85rem;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--farge);color:#fff}
 .tom{background:#fff;border:2px dashed #a9c6c6;border-radius:16px;padding:28px}
+.mal{margin-top:56px}
+.mal>h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:0 0 6px;color:var(--farge)}
+.mal>p{max-width:60ch;margin:0}
+.mal h3{font-family:"Overskrift",system-ui,sans-serif;font-size:1.35rem;margin:32px 0 2px}
+.mal .plan{margin:0 0 14px;font-size:.95rem}
+.maliste{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
+.maliste li{background:#fff;border-radius:16px;padding:18px 20px;border-left:6px solid var(--farge)}
+.maliste .jeg{margin:0;font-weight:700;font-size:1.05rem;line-height:1.45}
+.maliste .eks{margin:8px 0 10px;color:#3d5157}
+.maliste summary{cursor:pointer;font-size:.9rem;color:#12525c;text-decoration:underline}
+.maliste details p{margin:8px 0 0;font-size:.95rem;font-style:italic}
 footer{background:var(--dyp);color:#fff;padding:28px 0;font-size:.95rem}
 
 @media (max-width:760px){
   .rutenett>li,.fag>li:nth-child(n+3){grid-column:1/-1}
+  .fag:has(>li:nth-child(6))>li{grid-column:1/-1}
   .fag .kort{min-height:0}.fag .tegn{margin-bottom:14px}
   .banner .tegn{display:none}
   .banner:has(.tegn) h1,.banner:has(.tegn) p{max-width:52ch}

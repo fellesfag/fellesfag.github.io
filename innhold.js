@@ -57,4 +57,10 @@ const FAG = [
       { id: "friluftsliv", navn: "Friluftsliv", tekst: "Ferdsel og opphold i naturen.", ressurser: [] },
       { id: "ergonomi", navn: "Arbeidsstillinger og belastning", tekst: "Ta vare på kroppen i yrket.", ressurser: [] },
     ] },
+  { id: "norskopplaering", navn: "Norskopplæring", farge: "#8c1d4a",
+    tekst: "Norsk som andrespråk, med ord og situasjoner fra yrket.",
+    tema: [
+      { id: "bygg-og-anlegg", navn: "Bygg og anlegg", tekst: "Fagord, sikkerhet og kommunikasjon på byggeplassen.", ressurser: [] },
+      { id: "elektro", navn: "Elektro", tekst: "Fagord, sikkerhet og kommunikasjon i elektrofaget.", ressurser: [] },
+    ] },
 ];
