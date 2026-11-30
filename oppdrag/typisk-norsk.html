@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="nb" data-bg="krem">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typisk norsk – læringssti – Fellesfag</title>
+<style>
+/* VOICE: vennlig og tydelig, korte biter – skrevet for elever som strever med lesing
+   IDEA: en merket tursti med fem stasjoner; fagstoffet vises som bilder, blokker og fargekoder
+   COLOUR and TYPE: kobolt + korall på kremhvit (mindre blending); S/V/O alltid med både farge og bokstav; Atkinson Hyperlegible
+   LAYOUT: én kolonne, venstrejustert, korte linjer, mye luft; hvert steg har ikon, tid og «Du skal» */
+@font-face{font-family:"Tekst";src:url("../fonter/tekst.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Tekst";src:url("../fonter/tekst-fet.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6e9,#121826);--ink:light-dark(#1b1f2a,#eef1f6);--soft:light-dark(#f1ece0,#1b2335);--card:light-dark(#ffffff,#1b2335);
+--line:light-dark(#d9d2c0,#33405c);--co:light-dark(#2346a0,#2a4fb0);--coText:light-dark(#2346a0,#a9bcff);
+--acc:light-dark(#c8432a,#ff8a70);--g:light-dark(#2e7d32,#7fd483);--b:light-dark(#1e5fbf,#8fb6ff);--r:light-dark(#b3261e,#ff8f86);
+--sBg:light-dark(#dfe9ff,#22355e);--vBg:light-dark(#fde3da,#5a2a20);--oBg:light-dark(#dff1e0,#1f4424);
+--fs:18px;--lh:1.65;--ls:.01em;--ws:.05em}
+:root[data-bg=hvit]{--bg:light-dark(#ffffff,#121826);--soft:light-dark(#f2f4f8,#1b2335)}
+:root[data-bg=blaa]{--bg:light-dark(#eaf2fb,#121826);--soft:light-dark(#dce8f6,#1b2335)}
+:root.lese{--fs:21px;--lh:1.9;--ls:.03em;--ws:.12em}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/var(--lh) "Tekst",Verdana,Arial,sans-serif;letter-spacing:var(--ls);word-spacing:var(--ws);overflow-x:clip}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+a{color:var(--coText);font-weight:700}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(27px,3.4vw,36px)}h3{font-size:22px}
+p,li{max-width:62ch}p{margin:0 0 .9em}
+ul,ol{padding-left:1.3em}li{margin:.3em 0}
+.wrap{max-width:1080px;margin:0 auto}
+.band{padding:clamp(30px,4.5vw,64px) max(5vw,16px)}
+.ic{width:1.3em;height:1.3em;flex:none;vertical-align:-.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* hero */
+.hero{background:var(--co);color:#fff}
+.hero a{color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:16px;margin-top:14px}
+.tools .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tb{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.tb[aria-pressed=true]{background:#fff;color:var(--co)}
+.sw{width:44px;height:44px;border-radius:10px;border:3px solid #fff;cursor:pointer}
+.sw[aria-pressed=true]{outline:3px solid #ffd36e;outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero .lead{font-size:1.15em;max-width:40ch}
+.path{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.path::before{content:"";position:absolute;left:10%;right:10%;top:38px;border-top:5px dashed rgba(255,255,255,.5)}
+.path li{position:relative;text-align:center;padding:0 6px;margin:0;max-width:none}
+.path a{text-decoration:none;display:block;color:#fff;font-weight:400}
+.dot{width:76px;height:76px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--co);border:4px solid #fff;position:relative;transition:background .3s,color .3s}
+.dot .ic{width:34px;height:34px}
+.dot em{position:absolute;left:-6px;top:-6px;width:28px;height:28px;border-radius:50%;background:#ffd36e;color:#1b1f2a;font-style:normal;font-weight:700;font-size:15px;display:grid;place-items:center}
+.done .dot{background:#fff;color:var(--co)}
+.done .dot::after{content:"✓";position:absolute;right:-6px;top:-6px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-size:16px;display:grid;place-items:center}
+.path b{display:block;font-size:18px}.path small{display:block;font-size:15px;opacity:.92}
+.prog{margin-top:24px;font-size:16px}
+.bar{height:12px;background:rgba(255,255,255,.3);border-radius:6px;overflow:hidden;max-width:420px;margin-top:6px}
+.bar i{display:block;height:100%;background:#ffd36e;width:0;transition:width .4s}
+@media(max-width:720px){.path{grid-template-columns:1fr;gap:14px}.path::before{left:38px;right:auto;top:38px;bottom:38px;border-top:0;border-left:5px dashed rgba(255,255,255,.5)}
+.path li{text-align:left;padding:0}.path a{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center}.dot{margin:0}}
+/* felles byggeklosser */
+section.st{border-top:2px solid var(--line)}
+.sthead{display:grid;gap:6px;margin-bottom:22px}
+.badge{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--coText);font-size:17px}
+.badge span{width:52px;height:52px;border-radius:50%;background:var(--co);color:#fff;display:grid;place-items:center}
+.badge .ic{width:28px;height:28px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;padding:0;margin:6px 0 0}
+.meta li{display:flex;gap:8px;align-items:flex-start;margin:0;background:var(--soft);border-radius:10px;padding:8px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin:18px 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h3{display:flex;gap:10px;align-items:center}
+.card h3 .ic{color:var(--coText)}
+.task{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--co);border-radius:12px;padding:16px 20px;margin:20px 0}
+.task h3{display:flex;gap:10px;align-items:center;font-size:20px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:46px;margin:12px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--co);color:#fff;font-weight:700;display:grid;place-items:center;font-size:16px}
+.tip{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:14px 16px;margin:16px 0}
+.tip .ic{color:var(--acc);margin-top:3px}
+.ex{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:0 8px;margin:2px 0;font-weight:700}
+.big{font-size:1.5em;font-weight:700}
+figure{margin:18px 0}
+figcaption{font-size:.95em;margin-top:8px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.95em}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--soft)}
+.scroll{overflow-x:auto}
+textarea,select,input[type=text]{font:inherit;font-size:17px;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{width:100%;min-height:110px;resize:vertical;margin-top:8px}
+.btn,.bilder button,#last-ned button{font:inherit;font-size:17px;font-weight:700;min-height:48px;padding:8px 18px;border-radius:12px;border:2px solid var(--co);background:var(--card);color:var(--coText);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.btn.fill,#last-ned button{background:var(--co);color:#fff}
+#last-ned button{margin:0 10px 10px 0}
+.done-row{display:flex;align-items:center;gap:14px;margin-top:28px;padding:16px 20px;background:var(--soft);border-radius:14px;max-width:560px;font-weight:700;cursor:pointer}
+.done-row input{width:30px;height:30px;accent-color:var(--acc)}
+.fb{font-weight:700;min-height:1.6em}
+/* språktre */
+.tree{text-align:center}
+.root{display:inline-block;background:var(--co);color:#fff;font-weight:700;padding:10px 24px;border-radius:12px;font-size:1.1em}
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px;margin-top:22px;position:relative;padding-top:18px;border-top:4px solid var(--co)}
+.br{text-align:left;position:relative}
+.br::before{content:"";position:absolute;left:50%;top:-22px;height:22px;border-left:4px solid var(--co)}
+.br h4{margin:0 0 8px;background:var(--sBg);border-radius:10px;padding:8px 12px;text-align:center;font-size:18px}
+.br ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.br li{margin:0;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:2px 12px}
+.br li.me{background:#ffd36e;border-color:#c99a1a;color:#1b1f2a;font-weight:700}
+/* to og to */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.split{display:flex;gap:8px;margin-top:10px}
+.split div{flex:1;text-align:center;font-weight:700;padding:14px 8px;border-radius:12px;background:var(--sBg)}
+.split div+div{background:var(--oBg)}
+/* vokaler */
+.vowels{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:12px 0;max-width:560px}
+.vowels span{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(22px,4vw,32px);font-weight:700;background:var(--sBg);border-radius:10px}
+.len{display:grid;grid-template-columns:5.5em 1fr;gap:8px 12px;align-items:center;max-width:460px;margin:10px 0}
+.len i{display:block;height:18px;border-radius:9px;background:var(--acc)}
+.eq{font-weight:700;font-size:1.15em;margin:10px 0}
+/* ordblokker */
+.leg{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.w{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:6px 12px 6px 6px;font-weight:700;margin:3px 2px;border:2px solid transparent}
+.w::before{content:attr(data-r);width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:15px;color:#fff;flex:none}
+.w[data-r=S]{background:var(--sBg)}.w[data-r=S]::before{background:#1e5fbf}
+.w[data-r=V]{background:var(--vBg)}.w[data-r=V]::before{background:#c8432a}
+.w[data-r=O]{background:var(--oBg)}.w[data-r=O]::before{background:#2e7d32}
+.w[data-r="·"]{background:var(--soft)}.w[data-r="·"]::before{background:#6b7280}
+.srow{display:grid;grid-template-columns:7em 1fr 3.5em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.srow p{margin:0;max-width:none}
+.srow .tag{font-weight:700;color:var(--coText)}
+@media(max-width:560px){.srow{grid-template-columns:1fr}}
+.pos{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:8px 0 16px}
+.pos div{text-align:center}
+.pos small{display:block;font-weight:700;font-size:15px}
+.pos .hl .w{outline:3px solid var(--acc);outline-offset:2px}
+.morph{display:inline-flex;border-radius:10px;overflow:hidden;border:2px solid var(--line);margin:4px 0;vertical-align:middle}
+.morph span{padding:6px 12px;font-weight:700;text-align:center;background:var(--sBg)}
+.morph span+span{background:var(--vBg);border-left:2px dashed var(--line)}
+.morph span+span+span{background:var(--oBg)}
+.morph small{display:block;font-weight:400;font-size:14px}
+.sep{display:inline-flex;gap:8px;vertical-align:middle}
+.sep span{padding:6px 12px;font-weight:700;background:var(--soft);border:2px solid var(--line);border-radius:10px;text-align:center}
+.sep small{display:block;font-weight:400;font-size:14px}
+/* sortering */
+.sort{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:14px 0}
+.sort label{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);padding:8px 12px;border-radius:12px;border:3px solid var(--line);font-weight:700}
+.sort select{flex:none;width:6.8em}
+.sort label.ok{border-color:var(--g)}.sort label.no{border-color:var(--r)}
+.sort label.ok::after{content:"✓";color:var(--g)}.sort label.no::after{content:"✗";color:var(--r)}
+/* spor */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tab{font:inherit;font-size:17px;font-weight:700;min-height:48px;padding:8px 18px;border-radius:24px;border:3px solid var(--c);background:var(--card);color:var(--c);cursor:pointer;display:inline-flex;gap:10px;align-items:center}
+.tab[aria-selected=true]{background:var(--c);color:var(--bg)}
+.shape{width:18px;height:18px;flex:none;background:currentColor}
+.shape.c{border-radius:50%}.shape.t{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.panel{border:3px solid var(--c);border-radius:16px;padding:6px 22px 16px;background:var(--card)}
+.checks{list-style:none;padding:0;display:grid;gap:10px}
+.checks li{display:flex;gap:14px;align-items:flex-start;margin:0;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;max-width:none}
+.checks .ic{color:var(--coText);width:30px;height:30px}
+.checks input{width:26px;height:26px;margin-top:2px;flex:none;accent-color:var(--co)}
+.checks label{flex:1;cursor:pointer}
+.methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:14px 0}
+.methods div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center;font-weight:700}
+.methods .ic{width:40px;height:40px;color:var(--coText);display:block;margin:0 auto 8px}
+.lever{background:var(--soft);border-radius:16px;padding:20px 22px}
+.navnrad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:24px 0}
+.navnrad input{width:100%}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.howto div{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700}
+.howto .ic{width:34px;height:34px;color:var(--acc)}
+.bubbles{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;padding:0;list-style:none}
+.bubbles li{background:var(--card);border:2px solid var(--line);border-radius:20px 20px 20px 4px;padding:6px 14px;font-weight:700;margin:0}
+.bubbles span{font-weight:400;font-size:15px;margin-left:6px}
+.mouths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.mouths svg{width:100%;height:auto;max-width:300px;display:block}
+.tone svg{width:100%;height:auto;max-width:340px;display:block}
+/* opplesing og linjal */
+.rd{font:inherit;font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px;margin:0 0 8px;border-radius:22px;border:2px solid var(--co);background:var(--card);color:var(--coText);cursor:pointer;width:max-content}
+.rd svg{width:20px;height:20px;flex:none}
+.reading{outline:4px solid var(--acc);outline-offset:6px;border-radius:8px}
+.player{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;display:none;flex-wrap:wrap;align-items:center;gap:10px;background:var(--co);color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}
+.player.on{display:flex}
+.player .btn{min-height:44px;padding:4px 14px;background:transparent;color:#fff;border-color:#fff}
+.player select{min-height:44px}
+.ruler{position:fixed;left:0;right:0;height:2.3em;pointer-events:none;z-index:15;background:rgba(255,211,110,.28);border-top:2px solid rgba(200,154,26,.6);border-bottom:2px solid rgba(200,154,26,.6);display:none}
+.ruler.on{display:block}
+footer{font-size:16px}
+@media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<link rel="stylesheet" href="../felles/svar.css?v=20261130e">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2a2 2 0 0 0 2 2h14"/></symbol>
+ <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4z"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+ <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10v4h4l10 5V5L7 10H3zM20 9v6"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+ <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 12l3 3 7-7"/></symbol>
+ <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></symbol>
+ <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></symbol>
+ <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15.5 15c2.5 0 4.5 1.8 4.5 5"/></symbol>
+ <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h3l2-6 3 12 3-9 2 6 2-3h5"/></symbol>
+ <symbol id="i-mouth" viewBox="0 0 24 24"><path d="M3 12c4-5 14-5 18 0c-4 5-14 5-18 0zM3 12h18"/></symbol>
+ <symbol id="i-tree" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5"/><circle cx="5" cy="19.5" r="2.5"/><circle cx="19" cy="19.5" r="2.5"/><path d="M12 7v5M5 17v-5h14v5"/></symbol>
+ <symbol id="i-abc" viewBox="0 0 24 24"><path d="M3 18l4-11 4 11M4.5 14h5M14 7v11h3.5a2.8 2.8 0 0 0 0-5.6H14h3a2.7 2.7 0 0 0 0-5.4z"/></symbol>
+ <symbol id="i-blocks" viewBox="0 0 24 24"><rect x="2" y="8" width="6" height="8" rx="1.5"/><rect x="9" y="8" width="6" height="8" rx="1.5"/><rect x="16" y="8" width="6" height="8" rx="1.5"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+ <symbol id="i-slides" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></symbol>
+ <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></symbol>
+ <symbol id="i-poster" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M8 16h8"/></symbol>
+ <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+ <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></symbol>
+ <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V5h10v2M9 5v14M7 19h4M14 12v-1h6v1M17 11v8M15.5 19h3"/></symbol>
+</svg>
+
+<header class="band hero">
+ <div class="wrap">
+  <p style="margin:0"><a href="../index.html#/norsk/spraak">← Tilbake til Språk og språkmangfold</a></p>
+  <div class="tools" role="toolbar" aria-label="Lesestøtte">
+   <button class="tb" id="leseBtn" aria-pressed="false"><svg class="ic"><use href="#i-text"/></svg>Større tekst</button>
+   <button class="tb" id="rulerBtn" aria-pressed="false"><svg class="ic"><use href="#i-ruler"/></svg>Leselinjal</button>
+   <span class="grp">Bakgrunn:
+    <button class="sw" data-bg="krem" style="background:#fbf6e9" aria-label="Krem bakgrunn" aria-pressed="true"></button>
+    <button class="sw" data-bg="hvit" style="background:#ffffff" aria-label="Hvit bakgrunn" aria-pressed="false"></button>
+    <button class="sw" data-bg="blaa" style="background:#eaf2fb" aria-label="Lyseblå bakgrunn" aria-pressed="false"></button>
+   </span>
+  </div>
+  <p style="margin:24px 0 6px;font-weight:700">Norsk Vg2 · Periode 3a · Språket som system og mulighet</p>
+  <h1>Typisk norsk – læringssti</h1>
+  <p class="lead">Hva gjør norsk til norsk? Gå stien fra stasjon 1 til 5. Kryss av når du er ferdig.</p>
+  <ol class="path" id="path">
+   <li data-s="start"><a href="#start"><span class="dot"><em>1</em><svg class="ic"><use href="#i-flag"/></svg></span><span><b>Start</b><small>Språkene våre</small></span></a></li>
+   <li data-s="fagstoff"><a href="#fagstoff"><span class="dot"><em>2</em><svg class="ic"><use href="#i-book"/></svg></span><span><b>Fagstoff</b><small>Hva er typisk norsk?</small></span></a></li>
+   <li data-s="ov"><a href="#ov"><span class="dot"><em>3</em><svg class="ic"><use href="#i-puzzle"/></svg></span><span><b>Øving</b><small>Ordstilling og bøyning</small></span></a></li>
+   <li data-s="utforsk"><a href="#utforsk"><span class="dot"><em>4</em><svg class="ic"><use href="#i-search"/></svg></span><span><b>Utforsk</b><small>Gruppearbeid del 1</small></span></a></li>
+   <li data-s="videre"><a href="#videre"><span class="dot"><em>5</em><svg class="ic"><use href="#i-mega"/></svg></span><span><b>Lær bort</b><small>Gruppearbeid del 2</small></span></a></li>
+  </ol>
+  <div class="prog"><span id="progTxt">0 av 5 stasjoner ferdig</span><div class="bar"><i id="progBar"></i></div></div>
+ </div>
+</header>
+
+<main>
+<section class="band" id="mal" data-overskrift="Elev"><div class="wrap">
+ <h2>Slik bruker du siden</h2>
+ <div class="howto">
+  <div><svg class="ic"><use href="#i-speak"/></svg>Trykk «Les opp» for å høre teksten</div>
+  <div><svg class="ic"><use href="#i-pencil"/></svg>Skriv svarene i de hvite feltene</div>
+  <div><svg class="ic"><use href="#i-check"/></svg>Kryss av når en stasjon er ferdig</div>
+  <div><svg class="ic"><use href="#i-doc"/></svg>Last ned som Word eller PDF, og lever i Teams</div>
+ </div>
+ <div class="navnrad">
+  <label>Navn<br><input type="text" id="navn" autocomplete="name" data-sporsmal="Navn"></label>
+  <label>Klasse og gruppe<br><input type="text" id="gruppe" data-sporsmal="Klasse og gruppe"></label>
+ </div>
+ <h3 style="margin-top:34px">Dette skal du lære</h3>
+ <div class="grid">
+  <div class="card"><h3><svg class="ic"><use href="#i-target"/></svg>Forklare</h3><p>Hva som er typisk for norsk – skriftlig og muntlig.</p></div>
+  <div class="card"><h3><svg class="ic"><use href="#i-blocks"/></svg>Bruke begreper</h3><p><strong>Språkfamilie, syntaks, bøyning, tonelag, vokal, konsonant.</strong></p></div>
+  <div class="card"><h3><svg class="ic"><use href="#i-search"/></svg>Sammenligne</h3><p>Norsk med et annet språk, med egne eksempler.</p></div>
+  <div class="card"><h3><svg class="ic"><use href="#i-mega"/></svg>Lære bort</h3><p>Det dere finner ut – til resten av klassen.</p></div>
+ </div>
+ <p style="font-size:.95em"><strong>Kompetansemål:</strong> sammenligne særtrekk ved norsk med andre språk og vise hvordan språklige møter kan skape språkendringer.</p>
+</div></section>
+
+<section class="band st" id="start"><div class="wrap">
+ <div class="sthead">
+  <div class="badge"><span><svg class="ic"><use href="#i-flag"/></svg></span>Stasjon 1</div>
+  <h2>Start: Språkene våre</h2>
+  <ul class="meta"><li><svg class="ic"><use href="#i-clock"/></svg>Ca. ½ økt</li><li><svg class="ic"><use href="#i-people"/></svg>Hele klassen og par</li></ul>
+ </div>
+ <ul class="bubbles" aria-label="Hei på mange språk">
+  <li lang="nb">Hei</li><li lang="se">Buorre beaivi<span>samisk</span></li><li lang="en">Hello</li><li lang="es">Hola</li><li lang="pl">Cześć<span>polsk</span></li>
+  <li lang="tr">Merhaba<span>tyrkisk</span></li><li lang="ar">مرحبا<span>arabisk</span></li><li lang="so">Salaan<span>somali</span></li><li lang="sw">Jambo<span>swahili</span></li>
+ </ul>
+ <div class="task">
+  <h3><svg class="ic"><use href="#i-people"/></svg>Oppgave 1 – Språkene i klassen</h3>
+  <ol class="steps">
+   <li>Skriv opp alle språkene dere kan i klassen. Dialekter teller også!</li>
+   <li>Hvilket språk har flest brukere i verden?</li>
+   <li>Hvilket språk er mest ulikt norsk?</li>
+  </ol>
+  <textarea id="t1" data-sporsmal="Oppgave 1 – Språkene i klassen" aria-label="Svar på oppgave 1" placeholder="Skriv svaret ditt her …"></textarea>
+ </div>
+ <div class="task">
+  <h3><svg class="ic"><use href="#i-bolt"/></svg>Oppgave 2 – Låneord i elektrofaget</h3>
+  <p>Mange ord i elektrofaget kommer fra andre språk:</p>
+  <p><span class="ex">kabel</span> <span class="ex">volt</span> <span class="ex">sikring</span> <span class="ex">software</span> <span class="ex">switch</span></p>
+  <ol class="steps">
+   <li>Finn flere slike ord.</li>
+   <li>Hvilke ord har fått norsk skrivemåte? Hvilke er like som før?</li>
+  </ol>
+  <div class="tip"><svg class="ic"><use href="#i-bulb"/></svg><span>Når språk møtes, låner de ord av hverandre. Det er en <strong>språkendring</strong>.</span></div>
+  <textarea id="t2" data-sporsmal="Oppgave 2 – Låneord i elektrofaget" aria-label="Svar på oppgave 2" placeholder="Skriv listen din her …"></textarea>
+ </div>
+ <label class="done-row"><input type="checkbox" data-done="start"> Jeg er ferdig med stasjon 1</label>
+</div></section>
+
+<section class="band st" id="fagstoff"><div class="wrap">
+ <div class="sthead">
+  <div class="badge"><span><svg class="ic"><use href="#i-book"/></svg></span>Stasjon 2</div>
+  <h2>Fagstoff: Hva er typisk norsk?</h2>
+  <ul class="meta"><li><svg class="ic"><use href="#i-clock"/></svg>1–2 økter</li><li><svg class="ic"><use href="#i-pencil"/></svg>Noter 3 ting du ikke visste</li></ul>
+ </div>
+
+ <div class="card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+  <svg class="ic" style="width:48px;height:48px;color:var(--acc)"><use href="#i-film"/></svg>
+  <div style="flex:1"><h3 style="margin:0">Se filmen først</h3><p style="margin:0"><a href="https://ndla.no/article-iframe/nb/article/31526" target="_blank" rel="noopener">Særpreg ved norsk språk (NDLA)</a> – slå på teksting hvis du vil.</p></div>
+ </div>
+
+ <h3 style="margin-top:36px">1. Norsk i språkfamilien</h3>
+ <figure class="card tree">
+  <div class="root">Indoeuropeiske språk</div>
+  <div class="branches">
+   <div class="br"><h4>Germansk</h4><ul><li class="me">Norsk</li><li>Svensk</li><li>Dansk</li><li>Islandsk</li><li>Engelsk</li><li>Tysk</li></ul></div>
+   <div class="br"><h4>Romansk</h4><ul><li>Spansk</li><li>Fransk</li><li>Italiensk</li><li>Portugisisk</li></ul></div>
+   <div class="br"><h4>Slavisk</h4><ul><li>Polsk</li><li>Russisk</li><li>Ukrainsk</li></ul></div>
+   <div class="br"><h4>Indoiransk</h4><ul><li>Hindi</li><li>Urdu</li><li>Panjabi</li><li>Persisk</li></ul></div>
+  </div>
+  <figcaption style="text-align:left"><p>Norsk er et <strong>germansk</strong> språk. Det er i slekt med svensk, dansk, engelsk og tysk.</p><p>Samisk og finsk hører <strong>ikke</strong> til denne familien. De er uralske språk.</p></figcaption>
+ </figure>
+
+ <h3 style="margin-top:36px">2. To og to</h3>
+ <div class="duo">
+  <div class="card"><h3><svg class="ic"><use href="#i-people"/></svg>Offisielle språk i Norge</h3><div class="split"><div>Norsk</div><div>Samisk</div></div></div>
+  <div class="card"><h3><svg class="ic"><use href="#i-pencil"/></svg>Skriftspråk i norsk</h3><div class="split"><div>Bokmål</div><div>Nynorsk</div></div></div>
+ </div>
+
+ <h3 style="margin-top:36px">3. Tonelag – samme ord, ulik melodi</h3>
+ <p>Noen ord skrives likt, men betyr ulike ting. Vi hører forskjellen på <strong>tonen</strong>.</p>
+ <div class="grid tone">
+  <figure class="card">
+   <svg viewBox="0 0 300 200" role="img" aria-label="Tonelag 1: tonen stiger jevnt gjennom ordet">
+    <line x1="20" y1="160" x2="280" y2="160" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+    <path d="M30 130 C 100 140, 170 110, 270 40" fill="none" stroke="#1e5fbf" stroke-width="7" stroke-linecap="round"/>
+    <text x="80" y="190" font-size="24" font-weight="700" fill="currentColor" text-anchor="middle">bøn</text>
+    <text x="210" y="190" font-size="24" font-weight="700" fill="currentColor" text-anchor="middle">der</text>
+   </svg>
+   <figcaption><strong>Tonelag 1:</strong> bønder (de som driver gård). Tonen stiger jevnt.</figcaption>
+  </figure>
+  <figure class="card">
+   <svg viewBox="0 0 300 200" role="img" aria-label="Tonelag 2: tonen faller først og stiger så">
+    <line x1="20" y1="160" x2="280" y2="160" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+    <path d="M30 60 C 80 55, 110 140, 150 140 C 190 140, 220 90, 270 40" fill="none" stroke="#c8432a" stroke-width="7" stroke-linecap="round"/>
+    <text x="80" y="190" font-size="24" font-weight="700" fill="currentColor" text-anchor="middle">bøn</text>
+    <text x="210" y="190" font-size="24" font-weight="700" fill="currentColor" text-anchor="middle">ner</text>
+   </svg>
+   <figcaption><strong>Tonelag 2:</strong> bønner (som du spiser). Tonen faller først, så stiger den.</figcaption>
+  </figure>
+ </div>
+ <div class="tip"><svg class="ic"><use href="#i-bulb"/></svg><span>Bare noen få indoeuropeiske språk bruker tonelag slik. <strong>Norsk og svensk</strong> gjør det. Prøv selv: <span class="ex">tanken</span> (på bilen) og <span class="ex">tanken</span> (ideen).</span></div>
+
+ <h3 style="margin-top:36px">4. Mange vokaler</h3>
+ <div class="vowels" aria-label="De ni vokalene"><span>a</span><span>e</span><span>i</span><span>o</span><span>u</span><span>y</span><span>æ</span><span>ø</span><span>å</span></div>
+ <p>Hver vokal kan være <strong>kort</strong> eller <strong>lang</strong>:</p>
+ <div class="len"><span class="big">futt</span><i style="width:30%" aria-label="kort u"></i><span class="big">fut</span><i style="width:85%" aria-label="lang u"></i></div>
+ <p class="eq">9 vokaler × kort og lang = ca. 18 vokallyder</p>
+ <p>Vi uttaler også noen vokaler annerledes enn andre europeiske språk, for eksempel <strong>u</strong> og <strong>y</strong>.</p>
+
+ <h3 style="margin-top:36px">5. Sjeldne konsonanter</h3>
+ <div class="card" style="margin-bottom:16px"><h3><svg class="ic"><use href="#i-mouth"/></svg>Kj-lyden</h3><p><span class="big">kino</span> sier vi som «<strong>kj</strong>ino». Kj-lyden finnes i få andre språk.</p></div>
+ <div class="mouths">
+  <figure class="card">
+   <svg viewBox="0 0 280 190" role="img" aria-label="Tynn l: tungespissen ligger bak fortennene">
+    <path d="M58 62 C 95 22, 190 18, 262 64" fill="none" stroke="currentColor" stroke-width="4"/>
+    <rect x="44" y="58" width="16" height="24" rx="4" fill="#ffffff" stroke="currentColor" stroke-width="3"/>
+    <rect x="46" y="128" width="16" height="22" rx="4" fill="#ffffff" stroke="currentColor" stroke-width="3"/>
+    <path d="M90 175 L90 135 C 90 105, 66 98, 64 86 C 70 78, 90 86, 110 98 C 150 88, 210 92, 262 124 L262 175 Z" fill="#f08c8c" stroke="#b3261e" stroke-width="3"/>
+    <circle cx="64" cy="84" r="9" fill="none" stroke="#1e5fbf" stroke-width="4"/>
+    <text x="150" y="16" font-size="17" fill="currentColor" text-anchor="middle">gane</text>
+    <text x="54" y="172" font-size="16" fill="currentColor" text-anchor="middle">tenner</text><text x="200" y="158" font-size="17" font-weight="700" fill="#5a0f0a" text-anchor="middle">tunge</text>
+    <path d="M44 58 C 30 56, 24 70, 36 82 M46 150 C 32 152, 28 138, 38 128" fill="none" stroke="currentColor" stroke-width="3"/>
+   </svg>
+   <figcaption><strong>Tynn l:</strong> Tunga ligger bak fortennene.</figcaption>
+  </figure>
+  <figure class="card">
+   <svg viewBox="0 0 280 190" role="img" aria-label="Tjukk l: tunga bøyes bakover og slår mot ganen">
+    <path d="M58 62 C 95 22, 190 18, 262 64" fill="none" stroke="currentColor" stroke-width="4"/>
+    <rect x="44" y="58" width="16" height="24" rx="4" fill="#ffffff" stroke="currentColor" stroke-width="3"/>
+    <rect x="46" y="128" width="16" height="22" rx="4" fill="#ffffff" stroke="currentColor" stroke-width="3"/>
+    <path d="M90 175 L90 130 C 92 108, 104 86, 112 62 C 116 48, 124 40, 130 38 C 138 48, 134 72, 140 98 C 180 92, 220 98, 262 124 L262 175 Z" fill="#f08c8c" stroke="#b3261e" stroke-width="3"/>
+    <circle cx="128" cy="38" r="9" fill="none" stroke="#1e5fbf" stroke-width="4"/>
+    <text x="200" y="16" font-size="17" fill="currentColor" text-anchor="middle">gane</text>
+    <text x="54" y="172" font-size="16" fill="currentColor" text-anchor="middle">tenner</text><text x="200" y="158" font-size="17" font-weight="700" fill="#5a0f0a" text-anchor="middle">tunge</text>
+    <path d="M44 58 C 30 56, 24 70, 36 82 M46 150 C 32 152, 28 138, 38 128" fill="none" stroke="currentColor" stroke-width="3"/>
+   </svg>
+   <figcaption><strong>Tjukk l:</strong> Tunga bøyes bakover og slår mot ganen. Hindi, urdu og panjabi har en lignende lyd.</figcaption>
+  </figure>
+ </div>
+
+ <h3 style="margin-top:36px">Begrepsbank</h3>
+ <div class="grid" id="ord"></div>
+ <label class="done-row"><input type="checkbox" data-done="fagstoff"> Jeg er ferdig med stasjon 2</label>
+</div></section>
+
+<section class="band st" id="ov"><div class="wrap">
+ <div class="sthead">
+  <div class="badge"><span><svg class="ic"><use href="#i-puzzle"/></svg></span>Stasjon 3</div>
+  <h2>Øving: Ordstilling og bøyning</h2>
+  <ul class="meta"><li><svg class="ic"><use href="#i-clock"/></svg>1 økt</li><li><svg class="ic"><use href="#i-blocks"/></svg>Se på fargene: S, V og O</li></ul>
+ </div>
+
+ <h3>Fargene i setningen</h3>
+ <div class="leg"><span class="w" data-r="S">Subjekt – hvem gjør noe</span><span class="w" data-r="V">Verbal – hva gjøres</span><span class="w" data-r="O">Objekt – hva det gjøres med</span></div>
+ <div class="card">
+  <div class="srow"><span class="tag">Norsk</span><p><span class="w" data-r="S">Jeg</span> <span class="w" data-r="V">spiser</span> <span class="w" data-r="O">et eple</span></p><span class="tag">SVO</span></div>
+  <div class="srow"><span class="tag">Engelsk</span><p lang="en"><span class="w" data-r="S">I</span> <span class="w" data-r="V">eat</span> <span class="w" data-r="O">an apple</span></p><span class="tag">SVO</span></div>
+  <div class="srow"><span class="tag">Tyrkisk</span><p lang="tr"><span class="w" data-r="S">Ben</span> <span class="w" data-r="O">elma</span> <span class="w" data-r="V">yerim</span></p><span class="tag">SOV</span></div>
+  <div class="srow"><span class="tag">Walisisk</span><p lang="cy"><span class="w" data-r="V">Bwytais</span> <span class="w" data-r="S">i</span> <span class="w" data-r="O">afal</span></p><span class="tag">VSO</span></div>
+ </div>
+
+ <div class="task">
+  <h3><svg class="ic"><use href="#i-puzzle"/></svg>Oppgave 3 – Hvilken rekkefølge?</h3>
+  <p>Velg S-V-O-rekkefølge for hvert språk. Trykk så «Sjekk svarene».</p>
+  <div class="sort" id="sort"></div>
+  <button class="btn fill" id="sjekk"><svg class="ic"><use href="#i-check"/></svg>Sjekk svarene</button>
+  <p class="fb" id="sortFb" aria-live="polite"></p>
+ </div>
+
+ <h3 style="margin-top:36px">Typisk norsk: Verbet på plass 2</h3>
+ <p>I en norsk helsetning står verbet nesten alltid på <strong>plass 2</strong>.</p>
+ <div class="card">
+  <p class="tag" style="font-weight:700;margin-bottom:4px">Norsk</p>
+  <div class="pos"><div><small>1</small><span class="w" data-r="·">I dag</span></div><div class="hl"><small>2</small><span class="w" data-r="V">spiser</span></div><div><small>3</small><span class="w" data-r="S">jeg</span></div><div><small>4</small><span class="w" data-r="O">et eple</span></div></div>
+  <p class="tag" style="font-weight:700;margin-bottom:4px">Engelsk</p>
+  <div class="pos" lang="en"><div><small>1</small><span class="w" data-r="·">Today</span></div><div><small>2</small><span class="w" data-r="S">I</span></div><div class="hl"><small>3</small><span class="w" data-r="V">eat</span></div><div><small>4</small><span class="w" data-r="O">an apple</span></div></div>
+  <p style="margin:0">Dette kalles <strong>V2-regelen</strong>.</p>
+ </div>
+ <div class="task">
+  <h3><svg class="ic"><use href="#i-pencil"/></svg>Din tur</h3>
+  <ol class="steps"><li>Skriv to setninger på et språk du kan.</li><li>Vis ord for ord: hvor står S, V og O?</li><li>Er det likt eller ulikt norsk?</li></ol>
+  <textarea id="t3" data-sporsmal="Din tur – setninger på et annet språk" aria-label="Svar: setninger på et annet språk" placeholder="Skriv setningene og forklaringen her …"></textarea>
+ </div>
+
+ <h3 style="margin-top:36px">Syntetisk eller analytisk?</h3>
+ <div class="grid">
+  <div class="card"><h3><svg class="ic"><use href="#i-link"/></svg>Syntetisk</h3><p>Ordet <strong>bøyes</strong>. Biter henger fast på ordet.</p>
+   <p>Finsk:</p><div class="morph" lang="fi"><span>talo<small>hus</small></span><span>ssa<small>i</small></span><span>ni<small>mitt</small></span></div>
+   <p style="margin-top:8px">= «i huset mitt» i ett ord</p></div>
+  <div class="card"><h3><svg class="ic"><use href="#i-blocks"/></svg>Analytisk</h3><p>Ordet bøyes <strong>lite</strong>. Egne småord gjør jobben.</p>
+   <p>Kinesisk:</p><div class="sep" lang="zh"><span>sān<small>tre</small></span><span>běn<small>telleord</small></span><span>shū<small>bok</small></span></div>
+   <p style="margin-top:8px">= «tre bøker». Ordet for bok endres ikke.</p></div>
+  <div class="card"><h3><svg class="ic"><use href="#i-target"/></svg>Norsk midt imellom</h3>
+   <p>Norsk:</p><div class="morph"><span>bil<small>bil</small></span><span>en<small>bestemt</small></span></div>
+   <p style="margin-top:8px">Engelsk:</p><div class="sep" lang="en"><span>the<small>bestemt</small></span><span>car<small>bil</small></span></div>
+  </div>
+ </div>
+ <div class="task">
+  <h3><svg class="ic"><use href="#i-pencil"/></svg>Oppgave 4 – Syntetisk eller analytisk?</h3>
+  <ol class="steps"><li>Finn ett syntetisk og ett analytisk språk.</li><li>Vis hvordan de bøyer et substantiv: én – flere.</li><li>Vis hvordan de bøyer et verb: nå – før.</li><li>Sammenlign med norsk.</li></ol>
+  <textarea id="t4" data-sporsmal="Oppgave 4 – Syntetisk eller analytisk" aria-label="Svar på oppgave 4" placeholder="Skriv svaret ditt her …"></textarea>
+ </div>
+ <div class="task"><h3><svg class="ic"><use href="#i-bolt"/></svg>NDLA-oppgave</h3><p>Gjør oppgaven <a href="https://ndla.no/nb/subject:1:51a7271b-a9d5-4205-bade-1c125a8650b5/topic:79f84fe5-3f38-43dc-8bc6-442e779a355e/topic:2:1abd677a-0bbd-460c-bd3c-114432476303/resource:3ac7be37-c79b-4c3d-b12b-7536e1104844" target="_blank" rel="noopener">«Hola, compare uns, vær så snill!»</a></p></div>
+ <label class="done-row"><input type="checkbox" data-done="ov"> Jeg er ferdig med stasjon 3</label>
+</div></section>
+
+<section class="band st" id="utforsk"><div class="wrap">
+ <div class="sthead">
+  <div class="badge"><span><svg class="ic"><use href="#i-search"/></svg></span>Stasjon 4</div>
+  <h2>Utforsk: Norsk og et annet språk</h2>
+  <ul class="meta"><li><svg class="ic"><use href="#i-clock"/></svg>1–2 økter</li><li><svg class="ic"><use href="#i-people"/></svg>I gruppe</li></ul>
+ </div>
+ <p>Velg ett språk. Finn forskjeller fra norsk. Gi <strong>eksempler</strong> på hvert punkt.</p>
+ <ul class="checks" id="punkter">
+  <li><svg class="ic"><use href="#i-tree"/></svg><input type="checkbox" id="p1"><label for="p1"><strong>Språkfamilie</strong> – hvilken familie hører språket til?</label></li>
+  <li><svg class="ic"><use href="#i-abc"/></svg><input type="checkbox" id="p2"><label for="p2"><strong>Alfabet</strong> – hvilke bokstaver eller tegn?</label></li>
+  <li><svg class="ic"><use href="#i-mouth"/></svg><input type="checkbox" id="p3"><label for="p3"><strong>Uttale</strong> – vokaler, konsonanter, tonelag</label></li>
+  <li><svg class="ic"><use href="#i-blocks"/></svg><input type="checkbox" id="p4"><label for="p4"><strong>Syntaks</strong> – SVO, SOV eller VSO? Verbet på plass 2?</label></li>
+  <li><svg class="ic"><use href="#i-link"/></svg><input type="checkbox" id="p5"><label for="p5"><strong>Bøyning</strong> – syntetisk eller analytisk? Verb, adjektiv, substantiv</label></li>
+ </ul>
+ <h3 style="margin-top:32px">Velg spor sammen med læreren</h3>
+ <p>Alle spor fører til samme mål. Du kan bytte spor underveis.</p>
+ <div class="tabs" role="tablist">
+  <button class="tab" role="tab" style="--c:var(--g)" data-t="g" aria-selected="true"><i class="shape c"></i>Grønt spor</button>
+  <button class="tab" role="tab" style="--c:var(--b)" data-t="b" aria-selected="false"><i class="shape"></i>Blått spor</button>
+  <button class="tab" role="tab" style="--c:var(--r)" data-t="r" aria-selected="false"><i class="shape t"></i>Rødt spor</button>
+ </div>
+ <select id="sporvalg" data-sporsmal="Valgt spor" hidden><option value="Grønt">Grønt</option><option value="Blått">Blått</option><option value="Rødt">Rødt</option></select>
+ <div class="panel" id="panel" role="tabpanel" style="--c:var(--g)"></div>
+
+ <div class="task" style="margin-top:32px">
+  <h3><svg class="ic"><use href="#i-check"/></svg>Sjekkpunkt: Plan for å lære bort</h3>
+  <p>Fyll ut. Vis planen til læreren før dere starter.</p>
+  <div class="grid" style="margin:8px 0">
+   <label>Språk vi sammenligner med<br><input type="text" id="f1" data-sporsmal="Språk vi sammenligner med" style="width:100%"></label>
+   <label>Metode (podkast, film …)<br><input type="text" id="f2" data-sporsmal="Metode" style="width:100%"></label>
+  </div>
+  <label for="f3">Hvem gjør hva?</label><textarea id="f3" data-sporsmal="Hvem gjør hva?"></textarea>
+  <label for="f4">Hvordan gjør vi det spennende og lett å forstå for alle?</label><textarea id="f4" data-sporsmal="Hvordan gjør vi det spennende og lett å forstå for alle?"></textarea>
+  <p style="margin-top:12px"><button class="btn" id="copy"><svg class="ic"><use href="#i-doc"/></svg>Kopier planen</button> <span class="fb" id="copyMsg" aria-live="polite"></span></p>
+ </div>
+ <label class="done-row"><input type="checkbox" data-done="utforsk"> Vi er ferdige med stasjon 4</label>
+</div></section>
+
+<section class="band st" id="videre"><div class="wrap">
+ <div class="sthead">
+  <div class="badge"><span><svg class="ic"><use href="#i-mega"/></svg></span>Stasjon 5</div>
+  <h2>Lær bort det dere har funnet ut</h2>
+  <ul class="meta"><li><svg class="ic"><use href="#i-clock"/></svg>1 økt + framføring</li><li><svg class="ic"><use href="#i-people"/></svg>I gruppe</li></ul>
+ </div>
+ <p>Velg en måte å lære bort på som gjør klassen nysgjerrig:</p>
+ <div class="methods">
+  <div><svg class="ic"><use href="#i-mic"/></svg>Podkast</div>
+  <div><svg class="ic"><use href="#i-film"/></svg>Film</div>
+  <div><svg class="ic"><use href="#i-slides"/></svg>Presentasjon</div>
+  <div><svg class="ic"><use href="#i-quiz"/></svg>Quiz</div>
+  <div><svg class="ic"><use href="#i-poster"/></svg>Plakat</div>
+ </div>
+ <h3 style="margin-top:32px">Sjekk at alle kan følge med</h3>
+ <ul class="checks" id="uu">
+  <li><svg class="ic"><use href="#i-text"/></svg><input type="checkbox" id="u1"><label for="u1">Enkel skrift (Arial, Verdana). Minst 24 pt på lysbilder.</label></li>
+  <li><svg class="ic"><use href="#i-doc"/></svg><input type="checkbox" id="u2"><label for="u2">Venstrejustert tekst. Lite tekst per side.</label></li>
+  <li><svg class="ic"><use href="#i-target"/></svg><input type="checkbox" id="u3"><label for="u3">God kontrast: mørk tekst på lys bakgrunn.</label></li>
+  <li><svg class="ic"><use href="#i-pencil"/></svg><input type="checkbox" id="u4"><label for="u4">Ikke kursiv eller understreking. Bruk <strong>fet</strong> skrift.</label></li>
+  <li><svg class="ic"><use href="#i-poster"/></svg><input type="checkbox" id="u5"><label for="u5">Bilder som forklarer innholdet.</label></li>
+  <li><svg class="ic"><use href="#i-film"/></svg><input type="checkbox" id="u6"><label for="u6">Teksting på film. Manus til podkast.</label></li>
+  <li><svg class="ic"><use href="#i-book"/></svg><input type="checkbox" id="u7"><label for="u7">Fagord forklares første gang.</label></li>
+  <li><svg class="ic"><use href="#i-blocks"/></svg><input type="checkbox" id="u8"><label for="u8">Farge er aldri det eneste som viser noe.</label></li>
+ </ul>
+ <label for="t5" style="display:block;margin-top:20px">Lenke til produktet, eller kort om det dere laget</label><textarea id="t5" data-sporsmal="Produktet vårt"></textarea>
+ <label class="done-row"><input type="checkbox" data-done="videre"> Vi er ferdige med stasjon 5</label>
+</div></section>
+
+<section class="band st" id="lever"><div class="wrap">
+ <h2>Lever arbeidet ditt</h2>
+ <ol class="steps"><li>Skriv navn og klasse øverst på siden.</li><li>Last ned som Word eller PDF.</li><li>Last opp fila i Teams.</li></ol>
+ <div class="lever" id="last-ned"></div>
+</div></section>
+</main>
+
+<section class="band st" id="vurdering"><div class="wrap">
+ <h2>Slik blir dere vurdert</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Kriterium</th><th>Lav</th><th>Middels</th><th>Høy</th></tr></thead>
+  <tbody>
+   <tr><td>Fagkunnskap</td><td>Nevner noen forskjeller</td><td>Forklarer flere punkter med riktige begreper</td><td>Forklarer alle punktene presist og viser sammenhenger</td></tr>
+   <tr><td>Eksempler</td><td>Få eller utydelige</td><td>Gode eksempler fra begge språk</td><td>Egne eksempler som gjør det lett å forstå</td></tr>
+   <tr><td>Lære bort</td><td>Leser opp eller viser fram</td><td>Tydelig og engasjerende</td><td>Klassen er aktiv og lærer noe</td></tr>
+   <tr><td>Universell utforming</td><td>Følger noen punkter i sjekklisten</td><td>Følger de fleste punktene</td><td>Tilgjengelig for alle</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Svarene dine lagres bare i denne nettleseren. Last ned Word eller PDF for å ta vare på dem.</div></footer>
+
+<div class="ruler" id="ruler" aria-hidden="true"></div>
+<div class="player" id="player" role="region" aria-label="Opplesning">
+ <span id="plTxt">Leser opp …</span>
+ <button class="btn" id="plPause">Pause</button>
+ <button class="btn" id="plStop">Stopp</button>
+ <label style="font-size:16px">Fart <select id="plRate"><option value="0.8">Langsom</option><option value="1" selected>Normal</option><option value="1.2">Rask</option></select></label>
+</div>
+
+<script>
+{
+const KEY='typisknorsk-v1';
+let st={};
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+/* begrepsbank */
+const ord=[["i-tree","Språkfamilie","Språk som har samme «oldemor». Norsk er indoeuropeisk."],
+["i-blocks","Syntaks","Hvordan ord settes sammen til setninger."],
+["i-target","SVO","Rekkefølgen subjekt – verbal – objekt."],
+["i-flag","V2-regelen","Verbet står på plass 2 i norske helsetninger."],
+["i-link","Bøyning","Ord endrer form: bil – bilen, spiser – spiste."],
+["i-link","Syntetisk","Språk som bøyer ordene med endelser."],
+["i-blocks","Analytisk","Språk som bøyer lite og bruker småord i stedet."],
+["i-wave","Tonelag","Ulik tone som gir ulik betydning."],
+["i-mouth","Vokal","Lyd der lufta går fritt: a e i o u y æ ø å."],
+["i-mouth","Konsonant","Lyd der tunga eller leppene stopper lufta."]];
+$('ord').innerHTML=ord.map(([i,a,b])=>`<div class="card"><h3><svg class="ic"><use href="#${i}"/></svg>${a}</h3><p style="margin:0">${b}</p></div>`).join('');
+
+/* sortering */
+const langs=[["Norsk","SVO"],["Japansk","SOV"],["Walisisk","VSO"],["Engelsk","SVO"],["Tyrkisk","SOV"],["Irsk","VSO"],["Spansk","SVO"],["Koreansk","SOV"],["Klassisk arabisk","VSO"],["Swahili","SVO"],["Hindi","SOV"],["Kinesisk","SVO"],["Latin","SOV"],["Warao (Venezuela)","OSV"]];
+const opts=["SVO","SOV","VSO","OSV"];
+$('sort').innerHTML=langs.map(([n],i)=>`<label id="l${i}"><span>${n}</span><select id="s${i}" data-sporsmal="Rekkefølge for ${n}" aria-label="Rekkefølge for ${n}"><option value="">Velg</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select></label>`).join('');
+langs.forEach((x,i)=>{const s=$('s'+i);s.value=(st.sel&&st.sel[i])||'';s.addEventListener('change',()=>{st.sel=st.sel||{};st.sel[i]=s.value;save()})});
+$('sjekk').addEventListener('click',()=>{
+ let ok=0,blank=0;
+ langs.forEach(([n,a],i)=>{const v=$('s'+i).value,l=$('l'+i);l.className='';if(!v){blank++;return}if(v===a){ok++;l.className='ok'}else l.className='no'});
+ $('sortFb').textContent=`${ok} av ${langs.length} riktig.`+(blank?` ${blank} mangler.`:'')+(ok===langs.length?' Supert! OSV er svært sjeldent.':' ✓ = riktig, ✗ = prøv igjen.');
+});
+
+/* spor */
+const spor={
+ g:`<h3>Grønt spor – med hjelp</h3><ol class="steps"><li>Sammenlign norsk med <strong>engelsk</strong>.</li><li>Fyll ut tabellen under.</li><li>Bruk begrepsbanken og bildene i stasjon 2 og 3.</li><li>Lær bort med en plakat eller 4–6 lysbilder.</li></ol><div class="scroll"><table><thead><tr><th>Punkt</th><th>Norsk</th><th>Engelsk</th><th>Eksempel</th></tr></thead><tbody><tr><td>Språkfamilie</td><td></td><td></td><td></td></tr><tr><td>Alfabet</td><td></td><td></td><td></td></tr><tr><td>Uttale</td><td></td><td></td><td></td></tr><tr><td>Syntaks</td><td></td><td></td><td></td></tr><tr><td>Bøyning</td><td></td><td></td><td></td></tr></tbody></table></div>`,
+ b:`<h3>Blått spor – standard</h3><ol class="steps"><li>Velg språk selv: f.eks. tysk, fransk, spansk eller italiensk.</li><li>Undersøk alle fem punktene. Ett eget eksempel per punkt.</li><li>Ta med minst én ting som er <strong>typisk norsk</strong>: tonelag, V2, kj-lyd eller tjukk l.</li><li>Velg metode selv.</li></ol>`,
+ r:`<h3>Rødt spor – utfordring</h3><ol class="steps"><li>Velg et språk som <strong>ikke</strong> er germansk. Gjerne et språk noen i klassen kan: arabisk, tyrkisk, polsk, somali, tigrinja …</li><li>Undersøk alle fem punktene. Vis forskjellen på V2-regelen.</li><li>Finn et språkmøte mellom språket og norsk: låneord, uttale eller ungdomsspråk.</li><li>Lag en aktivitet der klassen prøver selv.</li></ol>`};
+const tabs=[...document.querySelectorAll('.tab')],panel=$('panel');
+const show=t=>{tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));panel.style.setProperty('--c',`var(--${t})`);panel.innerHTML=spor[t];$('sporvalg').value={g:'Grønt',b:'Blått',r:'Rødt'}[t];st.spor=t;save()};
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+show(st.spor||'g');
+
+/* felt og avkrysning */
+const fields=['t1','t2','t3','t4','t5','f1','f2','f3','f4','navn','gruppe'];
+fields.forEach(id=>{const el=$(id);el.value=(st.f&&st.f[id])||'';el.addEventListener('input',()=>{st.f=st.f||{};st.f[id]=el.value;save()})});
+document.querySelectorAll('.checks input').forEach(c=>{c.checked=!!(st.c&&st.c[c.id]);c.addEventListener('change',()=>{st.c=st.c||{};st.c[c.id]=c.checked;save()})});
+const v=id=>$(id).value.trim()||'–';
+$('copy').addEventListener('click',()=>{
+ const txt=`Plan for å lære bort – Typisk norsk\nSpråk: ${v('f1')}\nMetode: ${v('f2')}\nHvem gjør hva: ${v('f3')}\nSpennende og lett å forstå: ${v('f4')}`;
+ navigator.clipboard.writeText(txt).then(()=>{$('copyMsg').textContent='Kopiert!'}).catch(()=>{$('copyMsg').textContent='Kunne ikke kopiere.'});
+});
+const steps=['start','fagstoff','ov','utforsk','videre'];
+const paint=()=>{const d=st.d||{};let n=0;document.querySelectorAll('#path li').forEach(li=>{const on=!!d[li.dataset.s];li.classList.toggle('done',on);if(on)n++});
+ $('progTxt').textContent=`${n} av ${steps.length} stasjoner ferdig`;$('progBar').style.width=(n*20)+'%'};
+document.querySelectorAll('[data-done]').forEach(c=>{c.checked=!!(st.d&&st.d[c.dataset.done]);c.addEventListener('change',()=>{st.d=st.d||{};st.d[c.dataset.done]=c.checked;save();paint()})});
+paint();
+
+/* lesestøtte */
+const root=document.documentElement;
+const lb=$('leseBtn');
+const setLese=on=>{root.classList.toggle('lese',on);lb.setAttribute('aria-pressed',String(on));st.lese=on;save()};
+lb.addEventListener('click',()=>setLese(!root.classList.contains('lese')));
+setLese(!!st.lese);
+const sws=[...document.querySelectorAll('.sw')];
+const setBg=b=>{root.dataset.bg=b;sws.forEach(s=>s.setAttribute('aria-pressed',String(s.dataset.bg===b)));st.bg=b;save()};
+sws.forEach(s=>s.addEventListener('click',()=>setBg(s.dataset.bg)));
+setBg(st.bg||'krem');
+const ruler=$('ruler'),rb=$('rulerBtn');
+const setRuler=on=>{ruler.classList.toggle('on',on);rb.setAttribute('aria-pressed',String(on));st.ruler=on;save()};
+rb.addEventListener('click',()=>setRuler(!ruler.classList.contains('on')));
+document.addEventListener('pointermove',e=>{if(ruler.classList.contains('on'))ruler.style.top=(e.clientY-ruler.offsetHeight/2)+'px'});
+document.addEventListener('focusin',e=>{if(ruler.classList.contains('on')){const r=e.target.getBoundingClientRect();ruler.style.top=(r.top+r.height/2-ruler.offsetHeight/2)+'px'}});
+setRuler(!!st.ruler);
+
+/* opplesning med nettleserens egen stemme */
+let cur=null,paused=false;
+const player=$('player'),plTxt=$('plTxt'),plPause=$('plPause'),plRate=$('plRate');
+const synth=window.speechSynthesis;
+const BLOCKS='h2,h3,h4,p,li,tr,summary,figcaption,label.done-row,.srow,.pos,.root,.methods div,.howto div,.split div';
+const linesFrom=el=>{
+ const all=[...el.querySelectorAll(BLOCKS)].filter(b=>!b.closest('.rd,.player,.sort,.leg,.meta'));
+ const leaf=all.filter(b=>!all.some(o=>o!==b&&b.contains(o)));
+ const out=[];
+ for(const b of leaf){let t=b.tagName==='TR'?[...b.cells].map(c=>c.textContent.trim()).filter(Boolean).join('. '):b.textContent;
+  t=t.replace(/Les opp/g,'').replace(/\s+/g,' ').trim();if(t)out.push(t)}
+ return out.slice(0,100);
+};
+const clearMark=()=>{if(cur)cur.classList.remove('reading');cur=null};
+const end=()=>{clearMark();player.classList.remove('on');paused=false;plPause.textContent='Pause'};
+const readLines=(lines,mark)=>{
+ if(!lines.length)return;synth.cancel();clearMark();cur=mark;mark.classList.add('reading');player.classList.add('on');plTxt.textContent='Leser opp …';paused=false;plPause.textContent='Pause';
+ const vo=synth.getVoices().find(x=>/^(nb|no|nn)/i.test(x.lang));
+ lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l);u.lang='nb-NO';if(vo)u.voice=vo;u.rate=+plRate.value;if(i===lines.length-1)u.onend=()=>{if(cur===mark)end()};synth.speak(u)});
+};
+const addButtons=()=>{
+ const targets=[...document.querySelectorAll('#mal .wrap > h2, section .sthead > h2, #lever .wrap > h2, #vurdering .wrap > h2, .task > h3, .wrap > h3')];
+ targets.filter(h=>!h.closest('#ord,#mal .grid,.duo')).forEach(h=>{
+  let box,grp;
+  if(h.tagName==='H3'&&h.parentElement.classList.contains('wrap')){let n=h.nextElementSibling;grp=[h];while(n&&!(n.tagName==='H3'||n.classList.contains('done-row'))){grp.push(n);n=n.nextElementSibling}}
+  else box=h.closest('.card,.task')||h.closest('section');
+  const b=document.createElement('button');b.className='rd';b.type='button';
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#i-speak"/></svg><span>Les opp</span>';
+  b.setAttribute('aria-label','Les opp: '+h.textContent.trim().slice(0,60));
+  b.addEventListener('click',()=>{if(grp){const tmp=document.createElement('div');grp.forEach(x=>tmp.appendChild(x.cloneNode(true)));readLines(linesFrom(tmp),h)}else readLines(linesFrom(box),box)});
+  h.insertAdjacentElement('afterend',b)});
+};
+plPause.addEventListener('click',()=>{
+ paused?synth.resume():synth.pause();
+ paused=!paused;plPause.textContent=paused?'Fortsett':'Pause';plTxt.textContent=paused?'Pause':'Leser opp …'});
+$('plStop').addEventListener('click',()=>{synth.cancel();end()});
+if(synth&&window.SpeechSynthesisUtterance){addButtons();addEventListener('pagehide',()=>synth.cancel())}
+}
+</script>
+<script src="../felles/svar.js?v=20261130e" data-tittel="Typisk norsk – læringssti" data-fil="typisk-norsk"></script>
+</body>
+</html>

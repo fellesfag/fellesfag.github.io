@@ -18,7 +18,7 @@ const FAG = [
       { id: "retorikk", navn: "Sakprosa og retorikk", tekst: "Argumentasjon, reklame og påvirkning.", ressurser: [] },
       { id: "litteratur", navn: "Skjønnlitteratur", tekst: "Noveller, dikt, drama og film.", ressurser: [] },
       { id: "spraak", navn: "Språk og språkmangfold", tekst: "Dialekter, nynorsk, bokmål og samiske språk.", ressurser: [
-        { type: "Oppdrag", tittel: "Typisk norsk – læringssti", tekst: "Fem stasjoner om hva som gjør norsk til norsk. Norsk Vg2.", lenke: "https://claude.ai/artifact/TgjUbonVDKHXMqYfpJ2w5k" },
+        { type: "Oppdrag", tittel: "Typisk norsk – læringssti", tekst: "Fem stasjoner om hva som gjør norsk til norsk. Norsk Vg2.", lenke: "oppdrag/typisk-norsk.html" },
       ] },
     ] },
   { id: "samfunnskunnskap", navn: "Samfunnskunnskap", farge: "#1f4e8c",

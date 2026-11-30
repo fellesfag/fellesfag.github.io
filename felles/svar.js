@@ -90,16 +90,16 @@ function samle() {
   const ut = [{ t: "tittel", x: TITTEL }];
   const deler = alle("main section").length ? alle("main section") : [document.querySelector("main") || document.body];
   for (const del of deler) {
-    const felt = alle("textarea, select, input[type=checkbox], .sorter", del).filter(f => f.classList.contains("sorter") || !f.closest(".sorter"));
+    const felt = alle("textarea, select, input[type=text], input[type=checkbox], .sorter", del).filter(f => f.classList.contains("sorter") || !f.closest(".sorter"));
     if (!felt.length) continue;
     const h = del.querySelector("h2");
-    if (h && deler.length > 1) ut.push({ t: "h", x: h.textContent.trim() });
+    if (h && deler.length > 1) ut.push({ t: "h", x: del.dataset.overskrift || h.textContent.trim() });
     for (const f of felt) {
       if (f.classList.contains("sorter")) {
         for (const sak of f.children) ut.push({ t: "p", x: `${sak.querySelector("p").textContent} – ${sak.querySelector("[aria-pressed=true]")?.dataset.v || "ikke svart"}` });
       } else if (f.type === "checkbox") {
         ut.push({ t: "p", x: (f.checked ? "[X]  " : "[  ]  ") + sporsmal(f) });
-      } else if (f.tagName === "SELECT") {
+      } else if (f.tagName === "SELECT" || f.type === "text") {
         ut.push({ t: "q", x: sporsmal(f) }, { t: "p", x: f.value || "ikke svart" });
       } else {
         ut.push({ t: "q", x: sporsmal(f) });
