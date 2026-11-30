@@ -38,7 +38,7 @@ const player=$('player'),plTxt=$('plTxt'),plPause=$('plPause'),plRate=$('plRate'
 const synth=window.speechSynthesis;
 const BLOCKS='h2,h3,h4,p,li,tr,summary,figcaption,legend,label.felt,label.done-row,.howto div';
 const linesFrom=el=>{
- const all=[...el.querySelectorAll(BLOCKS)].filter(b=>!b.closest('.rd,.player,.sort,.leg,.meta'));
+ const all=[...el.querySelectorAll(BLOCKS)].filter(b=>!b.closest('.rd,.player,.sort,.leg,.meta,[hidden]'));
  const leaf=all.filter(b=>!all.some(o=>o!==b&&b.contains(o)));
  const out=[];
  for(const b of leaf){let t=b.tagName==='TR'?[...b.cells].map(c=>c.textContent.trim()).filter(Boolean).join('. '):b.textContent;
@@ -69,4 +69,41 @@ plPause.addEventListener('click',()=>{
  paused=!paused;plPause.textContent=paused?'Fortsett':'Pause';plTxt.textContent=paused?'Pause':'Leser opp …'});
 $('plStop').addEventListener('click',()=>{synth.cancel();end()});
 if(synth&&window.SpeechSynthesisUtterance){addButtons();addEventListener('pagehide',()=>synth.cancel())}
+
+/* én side om gangen: sett class="sider" på <main>. Hver .task i en stasjon blir en egen side. */
+const main=document.querySelector('main.sider');
+if(main){
+ const sider=[];
+ main.querySelectorAll(':scope > section').forEach(sec=>{
+  const oppg=[...sec.querySelectorAll('.task')];
+  (oppg.length?oppg:[null]).forEach((o,k)=>sider.push({sec,o,k,antall:oppg.length||1}));
+ });
+ const lag=(tag,attr,tekst)=>{const e=document.createElement(tag);Object.assign(e,attr);if(tekst)e.textContent=tekst;return e};
+ const nav=lag('nav',{className:'blar'});nav.setAttribute('aria-label','Bla i læringsstien');
+ const forrige=lag('button',{type:'button',className:'btn'},'← Forrige');
+ const neste=lag('button',{type:'button',className:'btn fill'},'Neste →');
+ const hvor=lag('span',{className:'hvor'});hvor.setAttribute('aria-live','polite');
+ const lever=lag('a',{href:'#lever-1'},'Lever');
+ const midt=lag('div',{className:'midt'});midt.append(hvor,lever);
+ nav.append(forrige,midt,neste);main.after(nav);
+ let nå=0;
+ const finn=h=>{const m=h.replace('#','').match(/^(.+?)(?:-(\d+))?$/);if(!m)return 0;const i=sider.findIndex(s=>s.sec.id===m[1]&&s.k===(+m[2]||1)-1);return i<0?0:i};
+ const vis=flytt=>{
+  nå=finn(location.hash);const s=sider[nå];
+  if(synth)synth.cancel();end();
+  sider.forEach(x=>{x.sec.hidden=x.sec!==s.sec;if(x.o)x.o.hidden=x!==s});
+  s.sec.classList.toggle('videre',s.k>0);
+  const kryss=s.sec.querySelector('.done-row');if(kryss)kryss.hidden=s.k!==s.antall-1;
+  document.body.classList.toggle('inne',nå>0);
+  document.querySelectorAll('#path li').forEach(li=>{const på=li.dataset.s===s.sec.id;li.classList.toggle('aktiv',på);const a=li.querySelector('a');på?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current')});
+  const stasjon=s.sec.querySelector('.badge');
+  hvor.textContent=nå===0?'Start':stasjon?stasjon.textContent.trim()+(s.antall>1?` · side ${s.k+1} av ${s.antall}`:''):'Lever arbeidet';
+  forrige.disabled=nå===0;neste.disabled=nå===sider.length-1;lever.hidden=s.sec.id==='lever';
+  if(flytt){scrollTo({top:0,behavior:'instant'});const h=s.sec.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}
+ };
+ const gå=i=>{const s=sider[i];location.hash=`${s.sec.id}-${s.k+1}`};
+ forrige.onclick=()=>gå(nå-1);neste.onclick=()=>gå(nå+1);
+ addEventListener('hashchange',()=>vis(true));
+ vis(false);
+}
 }

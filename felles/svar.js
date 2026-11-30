@@ -6,7 +6,8 @@
 // Bruk: legg disse to linjene i oppgavesiden (skriptet helt nederst i <body>):
 //   <link rel="stylesheet" href="../felles/svar.css">
 //   <script src="../felles/svar.js" data-tittel="Navn på oppgaven" data-fil="filnavn"></script>
-// Alle <textarea> med id får bildeknapp. Knappene for nedlasting havner i
+// Alle <textarea> med id får bildeknapp. Med data-bilder="valgte" på <script> gjelder
+// det bare felt med data-bilde. Knappene for nedlasting havner i
 // <div id="last-ned"></div> hvis den finnes, ellers nederst på siden.
 // Spørsmålsteksten hentes fra data-sporsmal eller fra <label for="...">.
 (() => {
@@ -232,7 +233,7 @@ window.Svar = {
   samle, word, pdf,
 };
 
-alle("textarea[id]").forEach(bildefelt);
+alle(skript.dataset.bilder === "valgte" ? "textarea[data-bilde]" : "textarea[id]").forEach(bildefelt);
 knapper();
 lager("readonly", s => s.get(SIDE)).then(v => { for (const k in v || {}) if (!(k in bilder)) bilder[k] = v[k]; Object.values(tegnere).forEach(t => t()); }).catch(() => {});
 })();

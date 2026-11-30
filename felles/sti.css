@@ -184,3 +184,65 @@ input.bred{width:100%;margin-top:6px}
 fieldset{border:2px solid var(--line);border-radius:12px;padding:10px 14px 14px;margin:14px 0}
 legend{font-weight:700;padding:0 6px}
 fieldset label{font-size:16px}
+
+/* én side om gangen */
+textarea{min-height:80px}
+.blar{position:sticky;bottom:0;z-index:16;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px max(5vw,16px);background:var(--soft);border-top:2px solid var(--line)}
+.blar .midt{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:16px;line-height:1.4}
+.blar .btn:disabled{opacity:.4;cursor:default}
+.inne .player{bottom:96px}
+.inne .hero{padding-top:14px;padding-bottom:14px}
+.inne .hero h1{font-size:26px;margin:12px 0 0}
+.inne .hero .over,.inne .hero .lead,.inne .prog,.inne .path small{display:none}
+.inne .path{margin-top:12px;grid-template-columns:repeat(var(--n,5),minmax(0,1fr))}
+.inne .path::before{display:none}
+.inne .path li{text-align:center;padding:0 2px}
+.inne .path a{display:block}
+.inne .dot{width:46px;height:46px;border-width:3px;margin:0 auto 4px}
+.inne .dot .ic{width:22px;height:22px}
+.inne .dot em{width:20px;height:20px;font-size:12px}
+.inne .done .dot::after{width:20px;height:20px;font-size:12px}
+.path .aktiv .dot{outline:4px solid #ffd36e;outline-offset:2px}
+.inne .path b{font-size:15px}
+@media(max-width:720px){.inne .path b{display:none}.inne .dot{width:34px;height:34px}.inne .dot .ic{width:16px;height:16px}.inne .dot em{display:none}}
+.inne main .band{padding-top:22px;padding-bottom:28px}
+.inne .sthead{margin-bottom:12px}
+.videre .sthead p,.videre .meta,.videre .sthead .rd,.videre .innledning{display:none}
+section h2:focus{outline:none}
+/* tekst og oppgaver side om side */
+.delt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.delt .task{margin-top:0}
+.innbygd{position:sticky;top:12px}
+.innbygd iframe{display:block;width:100%;height:calc(100vh - 150px);min-height:420px;border:2px solid var(--line);border-radius:14px;background:#fff}
+.innbygd p{font-size:15px;margin:6px 0 0}
+@media(max-width:900px){.delt{grid-template-columns:1fr}.innbygd{position:static}.innbygd iframe{height:70vh}}
+/* lavere topp og tettere oppgaver, så mer får plass på skjermen */
+.inne .hero .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
+.inne .hero h1{display:none}
+.inne .tools{margin:0}
+.inne .tb{min-height:38px;padding:3px 12px}
+.inne .sw{width:36px;height:36px}
+.inne .path{width:100%;margin-top:6px}
+.inne main .band{padding-top:16px;padding-bottom:20px}
+.inne .sthead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.inne .badge{font-size:0;gap:0}
+.inne .badge span{width:40px;height:40px;font-size:17px}
+.inne .badge .ic{width:22px;height:22px}
+.inne .sthead h2{margin:0;font-size:28px}
+.inne .sthead .rd{margin:0}
+.inne .sthead p{width:100%;max-width:none;margin:0}
+.inne .sthead p::after{content:""}
+.inne .meta{margin:0;font-size:15px}
+.inne .meta li{padding:2px 10px}
+.inne .task{margin:10px 0;padding:12px 18px}
+.inne .task>h3{float:left;margin:6px 14px 0 0}
+.inne .task>.rd{float:right;min-height:38px;margin:0}
+.inne .task>.rd+*{clear:both}
+.inne .task>h3+:not(.rd){clear:both}
+.inne label.felt{margin-top:10px;line-height:1.45}
+.inne textarea{min-height:60px;height:60px;margin-top:4px}
+.inne fieldset{margin:8px 0;padding:4px 12px 10px}
+.inne input[type=text]{min-height:42px}
+.inne .navnrad input{min-height:48px}
+.inne .done-row{margin-top:10px}
+.inne footer{display:none}
