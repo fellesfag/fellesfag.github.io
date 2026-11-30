@@ -328,6 +328,8 @@ function lagre(blob, navn) {
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
+// En side kan lage sitt eget utvalg av svar med window.egenSamle (se ovinger.js)
+const hentSvar = () => window.egenSamle ? window.egenSamle(bilder) : samle();
 function knapper() {
   let mal = document.getElementById("last-ned");
   if (!mal) {
@@ -339,10 +341,10 @@ function knapper() {
   const w = lag("button", { type: "button" }, "Last ned som Word");
   const p = lag("button", { type: "button" }, "Last ned som PDF");
   const status = lag("p", { className: "svar-status" }); status.setAttribute("role", "status");
-  w.onclick = () => { lagre(word(samle()), FIL + ".docx"); status.textContent = "Word-fila er lastet ned."; };
+  w.onclick = () => { lagre(word(hentSvar()), FIL + ".docx"); status.textContent = "Word-fila er lastet ned."; };
   p.onclick = async () => {
     p.disabled = true; status.textContent = "Lager PDF …";
-    try { lagre(await pdf(samle()), FIL + ".pdf"); status.textContent = "PDF-en er lastet ned."; }
+    try { lagre(await pdf(hentSvar()), FIL + ".pdf"); status.textContent = "PDF-en er lastet ned."; }
     catch (e) { status.textContent = "Fikk ikke laget PDF. Last ned som Word i stedet."; }
     p.disabled = false;
   };

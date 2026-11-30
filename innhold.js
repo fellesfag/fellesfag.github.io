@@ -105,6 +105,12 @@ const FAG = [
     tema: [
       { id: "bygg-og-anlegg", navn: "Bygg og anlegg", tekst: "Fagord, sikkerhet og kommunikasjon på byggeplassen.", ressurser: [] },
       { id: "elektro", navn: "Elektro", tekst: "Fagord, sikkerhet og kommunikasjon i elektrofaget.", ressurser: [] },
-      { id: "grammatikkoving", navn: "Grammatikkøving", tekst: "Øv på ordklasser, bøying og setninger.", ressurser: [] },
+      { id: "grammatikkoving", navn: "Grammatikkøving", tekst: "Øv på ordklasser, bøying og setninger.", ressurser: [
+        { type: "Øving", tittel: "Verb", tekst: "Presens, preteritum, modalverb og imperativ. Nivå 1–3, med oversettelse.", lenke: "oppdrag/grammatikk/verb.html" },
+        { type: "Øving", tittel: "Substantiver", tekst: "En, ei og et, bøying og sammensatte ord. Nivå 1–3, med oversettelse.", lenke: "oppdrag/grammatikk/substantiver.html" },
+        { type: "Øving", tittel: "Lag setninger", tekst: "Ordstilling, spørsmål og bindeord. Nivå 1–3, med oversettelse.", lenke: "oppdrag/grammatikk/lag-setninger.html" },
+        { type: "Øving", tittel: "Delta i en samtale", tekst: "Spørre om hjelp, si din mening og bli enige. Nivå 1–3, med oversettelse.", lenke: "oppdrag/grammatikk/delta-i-en-samtale.html" },
+        { type: "Øving", tittel: "På jobb", tekst: "Språk på byggeplassen, med egen del om HMS. Nivå 1–3, med oversettelse.", lenke: "oppdrag/grammatikk/pa-jobb.html" },
+      ] },
     ] },
 ];
