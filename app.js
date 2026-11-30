@@ -61,6 +61,15 @@ function kompetansemal(fag) {
   return [del];
 }
 
+// Kort innledning med illustrasjon, øverst på temasiden
+function innledning(fag, del) {
+  const n = del.innledning;
+  if (!n) return [];
+  return [el("section", { class: "innledning", style: `--farge:${fag.farge}`, "aria-labelledby": "inn-tittel" },
+    el("div", {}, el("h2", { id: "inn-tittel" }, n.tittel), ...n.avsnitt.map(a => el("p", {}, a))),
+    el("img", { src: n.bilde, alt: n.bildetekst, width: 640, height: 400 }))];
+}
+
 // Sjangerkjennetegn med eksempler, øverst på siden til et tema eller undertema
 function kjennetegn(fag, del) {
   const k = del.kjennetegn;
@@ -129,6 +138,7 @@ function vis() {
     if (under) sti.push([tema.navn, `#/${fag.id}/${tema.id}`]);
     tittel = `${del.navn} – ${fag.navn}`;
     topp = banner(fag.farge, del.navn, del.tekst, sti);
+    innhold.append(...innledning(fag, del));
     if (!under) innhold.append(...temamal(fag, tema));
     innhold.append(...kjennetegn(fag, del));
     if (del.undertema) innhold.append(el("ul", { class: "rutenett temaer" }, ...del.undertema.map(u =>

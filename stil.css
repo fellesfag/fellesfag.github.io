@@ -90,6 +90,10 @@ ul{list-style:none;margin:0;padding:0}
 .ekseliste{margin:12px 0}
 .ekseliste li{margin-top:10px;color:#3d5157}
 .ekseliste strong{color:var(--blekk)}
+.innledning{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start;margin:0 0 40px}
+.innledning h2{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.2;margin:0 0 12px;color:var(--farge)}
+.innledning p{max-width:60ch;margin:0 0 12px}
+.innledning img{display:block;width:100%;height:auto}
 footer{background:var(--dyp);color:#fff;padding:28px 0;font-size:.95rem}
 
 @media (max-width:760px){
@@ -100,5 +104,6 @@ footer{background:var(--dyp);color:#fff;padding:28px 0;font-size:.95rem}
   .banner:has(.tegn) h1,.banner:has(.tegn) p{max-width:52ch}
   .banner.forside{--bilde:220px;padding-top:32px;padding-bottom:190px}
   .liste li{flex-direction:column;gap:10px}
+  .innledning{grid-template-columns:minmax(0,1fr);gap:12px}
 }
 @media (prefers-reduced-motion:reduce){.kort{transition:none}.kort:hover{translate:none}}
