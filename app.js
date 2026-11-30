@@ -14,9 +14,6 @@ const antall = (n, en, flere) => `${n} ${n === 1 ? en : flere}`;
 const TEGN = {
   norsk: "M8 10h32v22H22l-10 8v-8H8z M16 18h16 M16 24h10",
   samfunnskunnskap: "M17 20a6 6 0 1 0 0-12 6 6 0 0 0 0 12z M33 22a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M6 40c0-8 5-13 11-13s11 5 11 13 M29 29c7-2 13 3 13 11",
-  engelsk: "M5 8h26v18H17l-7 6v-6H5z M31 18h12v18h-5v6l-7-6H19v-4",
-  geografi: "M24 43a19 19 0 1 0 0-38 19 19 0 0 0 0 38z M5 24h38 M24 5c-12 11-12 27 0 38 M24 5c12 11 12 27 0 38",
-  kroppsoving: "M3 39 17 16l8 12 6-8 14 19z M35 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z",
   norskopplaering: "M6 9h26v19H17l-8 7v-7H6z M12 23l4-9 4 9 M13.5 20h5 M23 18a3 3 0 1 1 6 0v5 M29 20h-3a3 3 0 0 0 0 6h3 M36 17h6v19h-4v6l-7-6h-9v-4",
   bok: "M24 12C18 7 10 8 6 10v28c4-2 12-3 18 2 6-5 14-4 18-2V10c-4-2-12-3-18 2z M24 12v28",
 };
