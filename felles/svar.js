@@ -97,14 +97,10 @@ const sporsmal = f => (f.dataset.sporsmal || document.querySelector(`label[for="
 };
 // Ubesvarte spørsmål utelates og telles opp nederst i hver del.
 function samle() {
-  const elev = [], ut = [];
+  const ut = [];
   const deler = alle("main section").length ? alle("main section") : [document.querySelector("main") || document.body];
   for (const del of deler) {
     let felt = alle("textarea, select, input[type=text], input[type=checkbox], .sorter", del).filter(f => f.classList.contains("sorter") || !f.closest(".sorter"));
-    felt = felt.filter(f => {
-      if (f.id !== "navn" && f.id !== "gruppe") return true;
-      elev.push(`${f.id === "navn" ? "Navn" : "Klasse og gruppe"}: ${f.value.trim() || "ikke fylt ut"}`); return false;
-    });
     if (!felt.length) continue;
     const ferdig = felt.find(f => f.dataset.done !== undefined);
     felt = felt.filter(f => f !== ferdig);
@@ -157,9 +153,8 @@ function samle() {
     ut.push(...fylte);
     if (mangler) ut.push({ t: "mangler", x: `Ikke besvart: ${mangler} spørsmål` });
   }
-  const topp = [...elev, `Lastet ned: ${new Date().toLocaleDateString("nb-NO")}`].join("   ·   ");
-  const navn = document.getElementById("navn")?.value.trim() || "";
-  return [{ t: "tittel", x: TITTEL, navn }, { t: "elev", x: topp }, ...ut];
+  const dato = `Lastet ned: ${new Date().toLocaleDateString("nb-NO")}`;
+  return [{ t: "tittel", x: TITTEL }, { t: "dato", x: dato }, ...ut];
 }
 const PEF = [["P", "p", "#2346a0"], ["E", "e", "#8a5a00"], ["F", "f", "#2e7d32"]];
 
@@ -207,7 +202,7 @@ function word(blokker) {
   let body = "";
   for (const b of blokker) {
     if (b.t === "tittel") body += p(run(b.x, { fet: true, str: 32 }), luft(0, 40));
-    else if (b.t === "elev") body += p(run(b.x, { farge: GRA, str: 19 }), '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="BFC5D2"/></w:pBdr>' + luft(0, 80));
+    else if (b.t === "dato") body += p(run(b.x, { farge: GRA, str: 19 }), '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="BFC5D2"/></w:pBdr>' + luft(0, 80));
     else if (b.t === "h") body += p(run(" " + b.x + (b.ferdig ? "   (ferdig)" : ""), { fet: true, farge: "FFFFFF", str: 23 }), `<w:keepNext/><w:shd w:val="clear" w:color="auto" w:fill="${b.farge.slice(1)}"/>` + luft(200, 80));
     else if (b.t === "qa") {
       body += p(run(b.q, { fet: true, farge: GRA, str: 18 }), "<w:keepNext/>" + luft(100, 20));
@@ -280,7 +275,7 @@ async function pdf(blokker) {
   };
   for (const b of blokker) {
     if (b.t === "tittel") linjer(del(b.x, B, 16, true), M, 16, true);
-    else if (b.t === "elev") {
+    else if (b.t === "dato") {
       linjer(del(b.x, B, 9.5), M, 9.5, false, GRA);
       y += 1; doc.setDrawColor("#bfc5d2"); doc.setLineWidth(0.4); doc.line(M, y, M + B, y); y += 1;
     } else if (b.t === "h") {
@@ -322,8 +317,8 @@ async function pdf(blokker) {
       linjer(del(b.x.join("  ·  ") || "ingen", B - 3, 10), M + 3, 10, false); y += 1.5;
     } else if (b.t === "mangler") { linjer([b.x], M, 8.5, false, SVAK); y += 1; }
   }
-  const sider = doc.getNumberOfPages(), navn = blokker[0].navn || blokker[0].x;
-  for (let i = 1; i <= sider; i++) { doc.setPage(i); stil(8, false, SVAK); doc.text(rens(`${navn}  ·  side ${i} av ${sider}`), 105, 290, { align: "center" }); }
+  const sider = doc.getNumberOfPages(), tittel = blokker[0].x;
+  for (let i = 1; i <= sider; i++) { doc.setPage(i); stil(8, false, SVAK); doc.text(rens(`${tittel}  ·  side ${i} av ${sider}`), 105, 290, { align: "center" }); }
   return doc.output("blob");
 }
 

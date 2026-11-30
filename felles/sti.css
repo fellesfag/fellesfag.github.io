@@ -155,8 +155,6 @@ textarea{width:100%;min-height:110px;resize:vertical;margin-top:8px}
 .methods div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center;font-weight:700}
 .methods .ic{width:40px;height:40px;color:var(--coText);display:block;margin:0 auto 8px}
 .lever{background:var(--soft);border-radius:16px;padding:20px 22px}
-.navnrad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:24px 0}
-.navnrad input{width:100%}
 .howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
 .howto div{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700}
 .howto .ic{width:34px;height:34px;color:var(--acc)}
@@ -243,7 +241,6 @@ section h2:focus{outline:none}
 .inne textarea{min-height:60px;height:60px;margin-top:4px}
 .inne fieldset{margin:8px 0;padding:4px 12px 10px}
 .inne input[type=text]{min-height:42px}
-.inne .navnrad input{min-height:48px}
 .inne .done-row{margin-top:10px}
 .inne footer{display:none}
 body.inne{display:flex;flex-direction:column;min-height:100vh}.inne main{flex:1}

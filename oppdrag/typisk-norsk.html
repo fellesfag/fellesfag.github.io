@@ -161,8 +161,6 @@ textarea{width:100%;min-height:110px;resize:vertical;margin-top:8px}
 .methods div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center;font-weight:700}
 .methods .ic{width:40px;height:40px;color:var(--coText);display:block;margin:0 auto 8px}
 .lever{background:var(--soft);border-radius:16px;padding:20px 22px}
-.navnrad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:24px 0}
-.navnrad input{width:100%}
 .howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
 .howto div{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700}
 .howto .ic{width:34px;height:34px;color:var(--acc)}
@@ -185,7 +183,7 @@ textarea{width:100%;min-height:110px;resize:vertical;margin-top:8px}
 footer{font-size:16px}
 @media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
 </style>
-<link rel="stylesheet" href="../felles/svar.css?v=20261130o">
+<link rel="stylesheet" href="../felles/svar.css?v=20261130p">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -247,17 +245,13 @@ footer{font-size:16px}
 </header>
 
 <main>
-<section class="band" id="mal" data-overskrift="Elev"><div class="wrap">
+<section class="band" id="mal"><div class="wrap">
  <h2>Slik bruker du siden</h2>
  <div class="howto">
   <div><svg class="ic"><use href="#i-speak"/></svg>Trykk «Les opp» for å høre teksten</div>
   <div><svg class="ic"><use href="#i-pencil"/></svg>Skriv svarene i de hvite feltene</div>
   <div><svg class="ic"><use href="#i-check"/></svg>Kryss av når en stasjon er ferdig</div>
   <div><svg class="ic"><use href="#i-doc"/></svg>Last ned som Word eller PDF, og lever i Teams</div>
- </div>
- <div class="navnrad">
-  <label>Navn<br><input type="text" id="navn" autocomplete="name" data-sporsmal="Navn"></label>
-  <label>Klasse og gruppe<br><input type="text" id="gruppe" data-sporsmal="Klasse og gruppe"></label>
  </div>
  <h3 style="margin-top:34px">Dette skal du lære</h3>
  <div class="grid">
@@ -526,7 +520,7 @@ footer{font-size:16px}
 
 <section class="band st" id="lever"><div class="wrap">
  <h2>Lever arbeidet ditt</h2>
- <ol class="steps"><li>Skriv navn og klasse øverst på siden.</li><li>Last ned som Word eller PDF.</li><li>Last opp fila i Teams.</li></ol>
+ <ol class="steps"><li>Last ned som Word eller PDF.</li><li>Last opp fila i Teams.</li></ol>
  <div class="lever" id="last-ned"></div>
 </div></section>
 </main>
@@ -596,7 +590,7 @@ tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
 show(st.spor||'g');
 
 /* felt og avkrysning */
-const fields=['t1','t2','t3','t4','t5','f1','f2','f3','f4','navn','gruppe'];
+const fields=['t1','t2','t3','t4','t5','f1','f2','f3','f4'];
 fields.forEach(id=>{const el=$(id);el.value=(st.f&&st.f[id])||'';el.addEventListener('input',()=>{st.f=st.f||{};st.f[id]=el.value;save()})});
 document.querySelectorAll('.checks input').forEach(c=>{c.checked=!!(st.c&&st.c[c.id]);c.addEventListener('change',()=>{st.c=st.c||{};st.c[c.id]=c.checked;save()})});
 const v=id=>$(id).value.trim()||'–';
@@ -666,6 +660,6 @@ $('plStop').addEventListener('click',()=>{synth.cancel();end()});
 if(synth&&window.SpeechSynthesisUtterance){addButtons();addEventListener('pagehide',()=>synth.cancel())}
 }
 </script>
-<script src="../felles/svar.js?v=20261130o" data-tittel="Typisk norsk – læringssti" data-fil="typisk-norsk"></script>
+<script src="../felles/svar.js?v=20261130p" data-tittel="Typisk norsk – læringssti" data-fil="typisk-norsk"></script>
 </body>
 </html>
