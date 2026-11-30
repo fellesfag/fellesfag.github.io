@@ -17,6 +17,9 @@ const FAG = [
       ] },
       { id: "retorikk", navn: "Sakprosa og retorikk", tekst: "Argumentasjon, reklame og påvirkning.", ressurser: [] },
       { id: "litteratur", navn: "Skjønnlitteratur", tekst: "Noveller, dikt, drama og film.", ressurser: [] },
+      { id: "kulturmoter", navn: "Kulturmøter", tekst: "Tilhørighet, språk og møter mellom kulturer.", ressurser: [
+        { type: "Læringssti", tittel: "Innenfor eller utenfor?", tekst: "Åtte stasjoner om romanen «Da vi var yngre» av Oliver Lovrenski. Norsk Vg2.", lenke: "oppdrag/innenfor-eller-utenfor.html" },
+      ] },
       { id: "spraak", navn: "Språk og språkmangfold", tekst: "Dialekter, nynorsk, bokmål og samiske språk.", ressurser: [
         { type: "Oppdrag", tittel: "Typisk norsk – læringssti", tekst: "Fem stasjoner om hva som gjør norsk til norsk. Norsk Vg2.", lenke: "oppdrag/typisk-norsk.html" },
       ] },
