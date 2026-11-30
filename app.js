@@ -68,10 +68,11 @@ function kjennetegn(fag, del) {
   return [el("section", { class: "mal mal-tema", style: `--farge:${fag.farge}`, "aria-labelledby": "kj-tittel" },
     el("h2", { id: "kj-tittel" }, k.tittel),
     el("p", { class: "plan" }, k.merk),
-    el("ol", { class: "maliste kjennetegn" }, ...k.punkter.map(([navn, forklaring, novelle, eksempel], i) => el("li", {},
+    el("ol", { class: "maliste kjennetegn" }, ...k.punkter.map(([navn, forklaring, verk, eksempel, sitat], i) => el("li", {},
       el("h3", {}, `${i + 1}. ${navn}`),
       el("p", {}, forklaring),
-      el("p", { class: "eks" }, el("strong", {}, "Eksempel: " + novelle), el("br"), eksempel)))))];
+      el("div", { class: "eks" }, el("p", {}, el("strong", {}, "Eksempel: " + verk)),
+        ...(sitat ? [el("blockquote", {}, ...sitat.split("\n").map(linje => el("span", {}, linje)))] : []), el("p", {}, eksempel))))))];
 }
 
 // Kompetansemål med praktiske eksempler, øverst på temasiden

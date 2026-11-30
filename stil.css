@@ -83,6 +83,9 @@ ul{list-style:none;margin:0;padding:0}
 .kjennetegn p{margin:0}
 .kjennetegn .eks{margin:12px 0 0;padding-top:12px;border-top:1px solid #dbe5e5}
 .kjennetegn .eks strong{color:var(--blekk)}
+.kjennetegn blockquote{margin:10px 0;font-style:italic;color:var(--blekk)}
+.kjennetegn blockquote span{display:block;padding-left:1.4em;text-indent:-1.4em}
+.kjennetegn:has(blockquote){grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr))}
 .mal-tema .plan{margin:0 0 16px}
 .ekseliste{margin:12px 0}
 .ekseliste li{margin-top:10px;color:#3d5157}
