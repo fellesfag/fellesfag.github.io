@@ -79,7 +79,7 @@ const FAG = [
         bildetekst: "To personer møtes på en bro over en åpen bok. Den ene sier «Hei!», og den andre sier «Salam!».",
         avsnitt: [
           "Et kulturmøte skjer når mennesker med ulik bakgrunn møtes. De kan ha ulike språk, vaner, verdier eller måter å leve på.",
-          "Når vi leser om slike møter, får vi se verden gjennom øynene til en annen. Vi kan bli kjent med hva en person tenker og føler, og hvorfor han eller hun handler som den gjør. Det gjør det lettere å sette seg inn i andres situasjon.",
+          "Når vi leser om slike møter, får vi se verden gjennom øynene til en annen. Vi kan bli kjent med hva en person tenker og føler, og hvorfor han eller hun handler slik. Det gjør det lettere å sette seg inn i andres situasjon.",
           "Tekstene viser også at misforståelser lett kan oppstå. Noe som er helt vanlig for deg, kan virke fremmed for andre. Samtidig oppdager vi ofte at vi har mye til felles, som ønsket om å høre til, bli respektert og ha det bra.",
           "Å lese om kulturmøter kan også få oss til å tenke over vår egen kultur og våre egne fordommer. Vi trenger ikke å være enige om alt, men det er lettere å vise respekt når vi forstår mer.",
           "Dette er nyttig i klasserommet, på byggeplassen og ellers i livet, der du møter mange forskjellige mennesker.",
