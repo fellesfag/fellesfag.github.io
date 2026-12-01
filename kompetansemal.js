@@ -74,6 +74,21 @@ const KOMPETANSEMAL = {
 // "mal" er ordrett fra læreplanen, "jeg" er elevforklaringen, "eks" er praktiske eksempler.
 const TEMAMAL = {
   "norsk/robust-til-eksamen": [
+    { mal: "bruke ulike kilder på en kritisk, selvstendig og etterrettelig måte",
+      jeg: "Å kunne vurdere om en kilde er til å stole på, og vise hvor jeg har hentet informasjonen",
+      eks: [
+        ["Oppgavetype 2", "Sammenligne et reklameinnlegg og en fagartikkel og begrunne hvem som er mest troverdig."],
+      ] },
+    { mal: "bruke relevant fagspråk til å presentere, gjøre rede for og dokumentere faglige emner og arbeidsprosesser fra eget utdanningsprogram",
+      jeg: "Å kunne bruke fagord når jeg forklarer og dokumenterer arbeid i yrket mitt",
+      eks: [
+        ["Oppgavetype 3", "Forklare hvorfor fagbegreper er viktige, eller skrive et møtereferat."],
+      ] },
+    { mal: "sammenligne særtrekk ved norsk med andre språk og vise hvordan språklige møter kan skape språkendringer",
+      jeg: "Å kunne forklare hvordan norsk endrer seg når det møter andre språk",
+      eks: [
+        ["Oppgavetype 2", "Gjøre rede for en debatt om engelske ord i norsk."],
+      ] },
     { mal: "lese, analysere og tolke nyere skjønnlitteratur på bokmål og nynorsk og i oversettelse fra samiske og andre språk",
       jeg: "Å kunne lese en ukjent tekst og forklare hva den handler om og hva den betyr",
       eks: [

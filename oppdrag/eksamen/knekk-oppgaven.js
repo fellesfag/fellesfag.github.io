@@ -7,7 +7,8 @@ deler: [
   { type: "husk", tittel: "Slik er prøven bygd opp", punkter: [
     "Oppgavetype 1: En kort, ukjent tekst og tre spørsmål. Til sammen 150–300 ord, omtrent 50–100 ord per svar. Teller om lag 20 %.",
     "Oppgavetype 2: Velg a eller b. En lengre tekst med utgangspunkt i vedlegg. Omtrent 600 ord. Teller om lag 45 %.",
-    "Oppgavetype 3: Velg a eller b. En lengre tekst uten vedlegg, om egne erfaringer og meninger. Omtrent 400 ord. Teller om lag 35 %."] },
+    "Oppgavetype 3: Velg a eller b. En lengre tekst uten vedlegg, om egne erfaringer og meninger. Omtrent 400 ord. Teller om lag 35 %.",
+    "Les nøye hvor du skal skrive. Skriver du i et eget dokument, merker du svarene tydelig, for eksempel 1a, 1b og 1c."] },
   { type: "sorter", id: "s1", q: "Hvilken oppgavetype er dette?", kategorier: ["Type 1", "Type 2", "Type 3"], saker: [
     ["«Forklar kort hva diktet handler om. Bruk to til tre setninger.»", 0, "Kort svar til en kort tekst."],
     ["«Gjør rede for hovedsynet i leserinnlegget, og forklar bruken av appellformer.»", 1, "En lengre tekst som bygger på et vedlegg."],
@@ -22,7 +23,12 @@ deler: [
     ["Si hva du mener, og gi gode grunner som skal overbevise.", 2],
     ["Finn likheter og forskjeller.", 3],
     ["Forklar hva teksten kan bety, og vis hva i teksten som gjør at du mener det.", 4]] },
-  { type: "kryss", id: "k2", q: "Oppgaven sier: «Gi eksempler på to virkemidler. Forklar hvilken funksjon de har.» Hva må svaret ha?", valg: ["Navnet på mange virkemidler", "To virkemidler, et eksempel på hvert og hva de gjør i teksten", "Et sammendrag av hele teksten"], riktig: [1], hvorfor: "Svar på det oppgaven spør om, og bare det." }] },
+  { type: "kryss", id: "k2", q: "Oppgaven sier: «Gi eksempler på to virkemidler. Forklar hvilken funksjon de har.» Hva må svaret ha?", valg: ["Navnet på mange virkemidler", "To virkemidler, et eksempel på hvert og hva de gjør i teksten", "Et sammendrag av hele teksten"], riktig: [1], hvorfor: "Svar på det oppgaven spør om, og bare det." },
+  { type: "sorter", id: "s3", q: "Flere ord du kan møte. Hva ber de deg om?", kategorier: ["Diskuter", "Pek på", "Begrunn", "Forklar"], saker: [
+    ["Vei flere sider av saken mot hverandre.", 0],
+    ["Finn fram og nevn noe konkret i teksten.", 1],
+    ["Si hvorfor du mener det, gjerne med et eksempel.", 2],
+    ["Gjør noe forståelig ved å vise hvordan eller hvorfor.", 3]] }] },
 { tittel: "Fargekod oppgaven", blokker: [
   { type: "husk", tittel: "Eksamenstriks", tekst: "Kopier oppgaveteksten inn i dokumentet ditt. Gi verbene én farge, temaet en annen og vedlegg eller eksempler en tredje. Slett oppgaveteksten før du leverer." },
   { type: "farge", id: "f1", q: "Oppgave A", kategorier: ["Verb", "Tema", "Vedlegg"], deler: [
