@@ -99,6 +99,20 @@ function temamal(fag, tema) {
       el("details", {}, el("summary", {}, "Slik står det i læreplanen"), el("p", {}, "Eleven skal kunne " + m.mal + ".")))))) ];
 }
 
+// Lista over ressurser. Har ressursene feltet "gruppe", får hver gruppe sin egen overskrift.
+function ressursliste(fag, ressurser) {
+  const grupper = [...new Set(ressurser.map(r => r.gruppe || ""))];
+  return grupper.flatMap(g => {
+    const liste = el("ul", { class: "liste" }, ...ressurser.filter(r => (r.gruppe || "") === g).map(r => {
+      const a = el("a", { href: r.lenke }, r.tittel);
+      if (/^https?:/.test(r.lenke)) { a.target = "_blank"; a.rel = "noopener"; a.append(" ↗"); }
+      return el("li", { style: `--farge:${fag.farge}` },
+        el("span", { class: "merke" }, r.type), el("div", {}, el(g ? "h3" : "h2", {}, a), el("p", {}, r.tekst)));
+    }));
+    return g ? [el("h2", { class: "gruppe", style: `--farge:${fag.farge}` }, g), liste] : [liste];
+  });
+}
+
 function vis() {
   const [fagId, temaId, underId, ekstra] = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const fag = FAG.find(f => f.id === fagId);
@@ -146,12 +160,7 @@ function vis() {
       kort(`#/${fag.id}/${tema.id}/${u.id}`, fag.farge, u.navn, u.tekst, antall(u.ressurser.length, "ressurs", "ressurser")))));
     if (!del.ressurser.length) {
       if (!del.undertema) innhold.append(el("p", { class: "tom" }, "Det er ikke lagt ut ressurser i dette temaet ennå."));
-    } else innhold.append(el("ul", { class: "liste" }, ...del.ressurser.map(r => {
-      const a = el("a", { href: r.lenke }, r.tittel);
-      if (/^https?:/.test(r.lenke)) { a.target = "_blank"; a.rel = "noopener"; a.append(" ↗"); }
-      return el("li", { style: `--farge:${fag.farge}` },
-        el("span", { class: "merke" }, r.type), el("div", {}, el("h2", {}, a), el("p", {}, r.tekst)));
-    })));
+    } else innhold.append(...ressursliste(fag, del.ressurser));
   }
   document.title = tittel;
   main.replaceChildren(topp, innhold);
