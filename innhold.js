@@ -119,7 +119,6 @@ const FAG = [
       { id: "demokrati", navn: "Demokrati og medborgerskap", tekst: "Politikk, rettigheter og deltakelse.", ressurser: [] },
       { id: "arbeidsliv", navn: "Arbeidsliv og økonomi", tekst: "Rettigheter på jobb, privatøkonomi og skatt.", ressurser: [
         { type: "Læringssti", tittel: "Sosial likhet og ulikhet", tekst: "Ni stasjoner om fattigdom, likestilling, sosial arv og befolkning.", lenke: "oppdrag/sosial-ulikhet.html" },
-        { type: "Læringssti", tittel: "Mange land – én byggeplass", tekst: "Det flerkulturelle Norge, rettigheter og samarbeid på byggeplassen.", lenke: "oppdrag/mange-land-en-byggeplass.html" },
       ] },
       { id: "globalt", navn: "Verden og bærekraft", tekst: "Globale utfordringer og samarbeid.", ressurser: [] },
     ] },
