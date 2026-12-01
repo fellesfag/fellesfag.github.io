@@ -89,6 +89,15 @@ const FAG = [
       { id: "spraak", navn: "Språk og språkmangfold", tekst: "Dialekter, nynorsk, bokmål og samiske språk.", ressurser: [
         { type: "Oppdrag", tittel: "Typisk norsk – læringssti", tekst: "Fem stasjoner om hva som gjør norsk til norsk. Norsk Vg2.", lenke: "oppdrag/typisk-norsk.html" },
       ] },
+      { id: "robust-til-eksamen", navn: "Robust til eksamen", tekst: "Øv på oppgavetypene til skriftlig eksamen.", ressurser: [
+        { type: "Øving", tittel: "Knekk oppgaveteksten", tekst: "De tre oppgavetypene, instruksjonsverbene og fargekoding. Start her.", lenke: "oppdrag/eksamen/knekk-oppgaven.html" },
+        { type: "Øving", tittel: "Oppgavetype 1: Les og svar", tekst: "Dikt, reklame og romanutdrag. Vær sensor og bygg PEF-svar.", lenke: "oppdrag/eksamen/les-og-svar.html" },
+        { type: "Oppgave", tittel: "Oppgavetype 2: Hovedsyn og appellformer", tekst: "Avslør etos, patos og logos i et leserinnlegg på nynorsk.", lenke: "oppdrag/eksamen/paavirkning.html" },
+        { type: "Oppgave", tittel: "Oppgavetype 2: Tolk et kulturmøte", tekst: "En fortelling om språk og skole, koblet til fornorskingspolitikken.", lenke: "oppdrag/eksamen/kulturmote.html" },
+        { type: "Oppgave", tittel: "Oppgavetype 3: Mene og forklare", tekst: "Overbevis rektor, og skriv om fagtekstene i yrket ditt.", lenke: "oppdrag/eksamen/skriv-selv.html" },
+        { type: "Øving", tittel: "Språkverkstedet", tekst: "Sitater, kilder, bindeord, og/å, da/når, komma og orddeling.", lenke: "oppdrag/eksamen/spraakverkstedet.html" },
+        { type: "Prøve", tittel: "Øvingssett: hele prøven", tekst: "Nye tekster og oppgaver, bygd opp som skriftlig eksamen.", lenke: "oppdrag/eksamen/ovingssett.html" },
+      ] },
     ] },
   { id: "samfunnskunnskap", navn: "Samfunnskunnskap", farge: "#1f4e8c",
     tekst: "Mennesker, samfunn, demokrati og økonomi.",

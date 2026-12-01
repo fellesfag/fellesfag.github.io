@@ -73,6 +73,28 @@ const KOMPETANSEMAL = {
 // KOMPETANSEMÅL ØVERST PÅ EN TEMASIDE. Nøkkelen er "fag-id/tema-id" fra innhold.js.
 // "mal" er ordrett fra læreplanen, "jeg" er elevforklaringen, "eks" er praktiske eksempler.
 const TEMAMAL = {
+  "norsk/robust-til-eksamen": [
+    { mal: "lese, analysere og tolke nyere skjønnlitteratur på bokmål og nynorsk og i oversettelse fra samiske og andre språk",
+      jeg: "Å kunne lese en ukjent tekst og forklare hva den handler om og hva den betyr",
+      eks: [
+        ["Oppgavetype 1", "Forklare hvordan hovedpersonen blir skildret, og vise det med et sitat."],
+      ] },
+    { mal: "gjøre rede for og reflektere over bruken av retoriske appellformer og språklige virkemidler i sakprosatekster",
+      jeg: "Å kunne forklare hvordan en tekst prøver å påvirke leseren",
+      eks: [
+        ["Oppgavetype 2", "Finne etos, patos og logos i et leserinnlegg og forklare virkningen."],
+      ] },
+    { mal: "reflektere over hvordan tekster framstiller møter mellom ulike kulturer",
+      jeg: "Å kunne tolke et møte mellom kulturer i en tekst og tenke videre om det",
+      eks: [
+        ["Oppgavetype 2", "Koble en fortelling om en skoledag til fornorskingspolitikken."],
+      ] },
+    { mal: "skrive tekster med god struktur og tekstbinding og mestre tegnsetting og rettskriving på hovedmål",
+      jeg: "Å kunne skrive en ryddig tekst med avsnitt, sammenheng og riktig tegnsetting",
+      eks: [
+        ["Oppgavetype 3", "Skrive en e-post til rektor med innledning, argumenter og avslutning."],
+      ] },
+  ],
   "norsk/muntlig": [
     { mal: "lytte til andre, bygge opp saklig argumentasjon og bruke retoriske appellformer i diskusjoner",
       jeg: "Jeg kan lytte til andre, argumentere saklig og bruke etos, logos og patos når vi diskuterer.",
