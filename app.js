@@ -107,7 +107,8 @@ function ressursliste(fag, ressurser) {
       const a = el("a", { href: r.lenke }, r.tittel);
       if (/^https?:/.test(r.lenke)) { a.target = "_blank"; a.rel = "noopener"; a.append(" ↗"); }
       return el("li", { style: `--farge:${fag.farge}` },
-        el("span", { class: "merke" }, r.type), el("div", {}, el(g ? "h3" : "h2", {}, a), el("p", {}, r.tekst)));
+        // FFsamarbeid finner opplegg med «.liste h2 a», så taggen må være h2. aria-level gir riktig nivå under en gruppe.
+        el("span", { class: "merke" }, r.type), el("div", {}, el("h2", g ? { "aria-level": "3" } : {}, a), el("p", {}, r.tekst)));
     }));
     return g ? [el("h2", { class: "gruppe", style: `--farge:${fag.farge}` }, g), liste] : [liste];
   });
