@@ -88,12 +88,14 @@ function kjennetegn(fag, del) {
 function temamal(fag, tema) {
   const mal = typeof TEMAMAL !== "undefined" && TEMAMAL[`${fag.id}/${tema.id}`];
   if (!mal) return [];
-  const sett = KOMPETANSEMAL[fag.id][0];
+  // Et tema kan ha egen læreplan. Da er TEMAMAL-oppføringen {plan, trinn, lenke, mal} i stedet for bare en liste med mål.
+  const liste = Array.isArray(mal) ? mal : mal.mal;
+  const sett = Array.isArray(mal) ? KOMPETANSEMAL[fag.id][0] : mal;
   const lenke = el("a", { href: sett.lenke, target: "_blank", rel: "noopener" }, sett.plan + " ↗");
   return [el("section", { class: "mal mal-tema", style: `--farge:${fag.farge}`, "aria-labelledby": "mal-tittel" },
     el("h2", { id: "mal-tittel" }, "Dette skal du lære"),
     el("p", { class: "plan" }, sett.trinn + " · ", lenke),
-    el("ul", { class: "maliste" }, ...mal.map(m => el("li", {},
+    el("ul", { class: "maliste" }, ...liste.map(m => el("li", {},
       el("p", { class: "jeg" }, m.jeg),
       el("ul", { class: "ekseliste" }, ...m.eks.map(([navn, tekst]) => el("li", {}, el("strong", {}, navn + ": "), tekst))),
       el("details", {}, el("summary", {}, "Slik står det i læreplanen"), el("p", {}, "Eleven skal kunne " + m.mal + ".")))))) ];

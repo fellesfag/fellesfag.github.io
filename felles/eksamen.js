@@ -27,8 +27,10 @@ const bilde = (b, klasse) => lag("figure", { class: "bilde " + klasse },
 
 const main = document.getElementById("side");
 const harFoto = JSON.stringify(E).includes(".jpg");
+// E.tilbake = {href, tekst} for sider som hører til et annet tema
+const TILBAKE = E.tilbake || { href: "../../index.html#/norsk/robust-til-eksamen", tekst: "Robust til eksamen" };
 const toppramme = lag("div", { class: "ramme toppramme" }, lag("div", { class: "topptekst" },
-  lag("a", { href: "../../index.html#/norsk/robust-til-eksamen" }, "← Robust til eksamen"),
+  lag("a", { href: TILBAKE.href }, "← " + TILBAKE.tekst),
   lag("h1", {}, E.tittel), lag("p", {}, E.intro),
   lag("p", { class: "grunnlag" }, "Treningen er laget ut fra tidligere gitte eksamensoppgaver. De nye tekstene du øver på, og tegningene, er laget med kunstig intelligens (AI)."
     + (harFoto ? " Fotografiene er hentet fra Wikimedia Commons. Fotograf og lisens står under hvert foto." : ""))));

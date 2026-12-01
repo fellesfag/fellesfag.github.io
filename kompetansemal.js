@@ -133,4 +133,47 @@ const TEMAMAL = {
         ["Dokumentasjon", "Film eller ta opp at du forklarer hva du gjorde, hvilket verktøy og materiale du brukte, og hvorfor."],
       ] },
   ],
+  "norsk/kort-botid": {
+    plan: "Læreplan i norsk for språklige minoriteter med kort botid i Norge (NOR09-05)",
+    trinn: "Etter Vg2 yrkesfag",
+    lenke: "https://www.udir.no/lk20/nor09-05/kompetansemaal-og-vurdering/kv912",
+    mal: [
+      { mal: "lese nyere egnet norsk og oversatt skjønnlitteratur, samtale om innhold, tema og språklige virkemidler og vurdere tekstene ut fra egne erfaringer og referanserammer",
+        jeg: "Å kunne lese et tekstutdrag, forklare hva det handler om og se det i lys av egne erfaringer",
+        eks: [
+          ["Oppgave 1", "Lese et utdrag om å være tolk i familien og svare på tre spørsmål med hele setninger."],
+        ] },
+      { mal: "reflektere over hvordan tekster framstiller møter mellom ulike kulturer",
+        jeg: "Å kunne tenke videre om hvordan tekster viser møter mellom mennesker fra ulike kulturer",
+        eks: [
+          ["Oppgave 1", "Forklare hva et utdrag forteller om det å dele noe fra sin egen kultur."],
+        ] },
+      { mal: "uttrykke seg med forståelig uttale, forstå vanlige idiomer og ha et stort nok ordforråd til å forstå hovedinnholdet i undervisningen",
+        jeg: "Å kunne forstå vanlige uttrykk på norsk og be om hjelp når jeg ikke forstår",
+        eks: [
+          ["Ord og uttrykk", "Forklare hva «å gi en hånd» og «på sparket» betyr."],
+          ["Oppgave 2b", "Bruke setninger som «Kan du si det en gang til?» når noe er uklart."],
+        ] },
+      { mal: "sammenstille informasjon fra ulike tekster, markere sitater og vise til kilder i egne tekster",
+        jeg: "Å kunne bruke det jeg har lest i min egen tekst, og vise hvor det kommer fra",
+        eks: [
+          ["Oppgave 2a", "Velge punkter fra en artikkel og vise til teksten når jeg begrunner valget."],
+        ] },
+      { mal: "skrive enkle tekster i ulike sjangre tilpasset mottaker, formål og medium for hånd og på tastatur, og bearbeide egne tekster ut fra tilbakemeldinger og faglige kriterier",
+        jeg: "Å kunne skrive en tekst som passer til den som skal lese den, og gjøre teksten bedre etterpå",
+        eks: [
+          ["Oppgave 3a", "Skrive en e-post til rektor med argumenter og høflig språk."],
+        ] },
+      { mal: "kjenne til og bruke sentrale regler om rettskriving, formverk, setningsbygning og tekstbinding og variere ordvalg og setningsbygning i egen skriving",
+        jeg: "Å kunne binde sammen setningene mine og sjekke rettskriving og tegnsetting",
+        eks: [
+          ["Ord og uttrykk", "Bytte ut «og så» med «deretter», «fordi» eller «men»."],
+        ] },
+      { mal: "bruke relevant fagspråk til å presentere, gjøre rede for og dokumentere faglige emner og arbeidsprosesser fra eget yrkesfaglig område",
+        jeg: "Å kunne bruke fagord fra yrket mitt når jeg skriver",
+        eks: [
+          ["Oppgave 3b", "Skrive om arbeidsmiljø og samarbeid med ord som «kollega», «pålitelig» og «samarbeid»."],
+        ] },
+    ],
+  },
 };

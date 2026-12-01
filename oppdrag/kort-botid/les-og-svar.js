@@ -1,0 +1,43 @@
+window.EKSAMEN = { id: "kb-les",
+tittel: "Oppgave 1: Les og svar",
+intro: "Et kort utdrag og tre spørsmål. Du skal svare med hele setninger.",
+bilde: { fil: "bilder/lupe-tekst.svg", alt: "Tegning: et ark med tekst og en lupe over." },
+tilbake: { href: "../../index.html#/norsk/kort-botid", tekst: "Robust til eksamen: kort botid" },
+mal: ["Å kunne lese et kort tekstutdrag og forklare hva det handler om", "Å kunne svare med hele setninger på norsk", "Å kunne forklare hva en person mener med det hun sier"],
+deler: [
+{ tittel: "Les utdraget", blokker: [
+  { type: "vedlegg", id: "v1", sjanger: "Utdrag fra roman", tittel: "Tolken i familien",
+    bilde: { fil: "bilder/klasserom.svg", alt: "Tegning: et klasserom med tavle, vindu og to pulter." },
+    avsnitt: [
+      "Kontaktlæreren smiler og legger et ark på bordet. «Det er fint at du kunne komme», sier hun til mamma.",
+      "Mamma ser på meg. Jeg er sytten år, og jeg er tolken i familien. Jeg oversetter brev fra skolen, meldinger fra legen og nå dette møtet.",
+      "«Hun sier at det er fint at du kom», sier jeg på vårt språk.",
+      "Mamma nikker og retter på skjerfet sitt. Hun har pyntet seg. Hun vil at læreren skal se at hun bryr seg.",
+      "«Vi tenker at sønnen din bør søke læreplass til våren», sier læreren.",
+      "Jeg oversetter. Mamma sier noe fort og lavt. Hun spør om det er trygt, om de kommer til å velge en som oss.",
+      "Læreren venter. Hun ser på meg, ikke på mamma.",
+      "«Hun lurer på hvordan søknaden fungerer», sier jeg.",
+      "Det er ikke det mamma sa. Men det er lettere.",
+      "På vei hjem går vi ved siden av hverandre uten å snakke. Så sier mamma: «Du er stor nå. Men du skal ikke måtte være voksen for meg.»",
+      "Jeg svarer ikke. Jeg tenker at jeg har vært voksen for henne siden jeg var ti."],
+    ord: [["tolk", "en som oversetter mellom to språk"], ["kontaktlærer", "læreren som har ansvaret for klassen din"], ["læreplass", "plass i en bedrift der du lærer yrket og får lønn"], ["å rette på", "å ordne, gjøre pent"], ["skjerf", "et plagg du har rundt halsen"]],
+    kilde: "Øvingstekst generert av AI for Fellesfag. Personer og hendelser er oppdiktet." },
+  { type: "husk", tittel: "Slik svarer du", tekst: "Svar med hele setninger. Begynn gjerne med ordene fra spørsmålet: «Utdraget handler om …». Vis med et eksempel fra teksten, og sett sitatet i « »." }] },
+{ tittel: "Øv først", blokker: [
+  { type: "sorter", id: "s1", q: "Står svaret i teksten, eller må du tolke?", kategorier: ["Står i teksten", "Må tolkes"], saker: [
+    ["Jeg-personen er sytten år.", 0],
+    ["Jeg-personen oversetter for moren sin.", 0],
+    ["Jeg-personen synes det er tungt å være tolk.", 1],
+    ["Moren har pyntet seg til møtet.", 0],
+    ["Moren er usikker på om sønnen blir valgt fordi familien er ny i landet.", 1]] },
+  { type: "kryss", id: "k1", q: "«Det er ikke det mamma sa. Men det er lettere.» Hva gjør jeg-personen her?", valg: ["Oversetter alt nøyaktig", "Gjør om det moren sa, så det blir mindre vanskelig", "Sier ingenting til læreren"], riktig: [1], hvorfor: "Hun velger bort det vanskelige spørsmålet, og spør om noe enklere i stedet." },
+  { type: "fyll", id: "f1", q: "Hva betyr «læreplass»? Skriv ett ord eller en kort forklaring.", svar: ["plass i en bedrift der du lærer yrket", "plass i en bedrift", "lærlingplass", "plass der du lærer yrket og får lønn"], hint: "Se i ordforklaringene over teksten.", lang: true },
+  { type: "pef", id: "p1", q: "Øv på å svare med påstand, eksempel og forklaring: Hvordan har jeg-personen det?", eksempel: "En setning fra teksten, med « » rundt." }] },
+{ tittel: "Skriv svarene", blokker: [
+  { type: "oppgave", tittel: "Oppgave 1", tekst: ["Les utdraget over og svar på oppgave 1a, 1b og 1c.", "Du skal svare med hele setninger."],
+    vurdering: ["om du viser at du forstår innholdet i tekstutdraget", "om du bruker sentrale regler i norsk språk"] },
+  { type: "skriv", id: "t1", q: "1a) Hva handler utdraget om?", rader: 5, bilde: true, startere: ["Utdraget handler om", "Jeg-personen er", "Det skjer på"] },
+  { type: "skriv", id: "t2", q: "1b) Hva mener moren når hun sier «du skal ikke måtte være voksen for meg»?", rader: 5, startere: ["Moren mener at", "Hun sier dette fordi", "Et eksempel fra teksten er"] },
+  { type: "skriv", id: "t3", q: "1c) Hva forteller utdraget om det å være ung i en familie som er ny i Norge?", rader: 6, startere: ["Utdraget forteller at", "I teksten ser vi at", "Det kan være vanskelig fordi"] },
+  { type: "sjekk", id: "c1", punkter: ["Jeg har svart på alle tre spørsmålene", "Jeg har brukt hele setninger", "Jeg har vist til teksten i minst ett av svarene", "Jeg har lest gjennom og sjekket store bokstaver og punktum"] }] },
+] };

@@ -11,7 +11,7 @@
 .vedlegg{margin:0 0 14px;background:#fffdf6;border:2px solid #d9c8a9;border-radius:14px;padding:6px 22px 14px}
 .vedlegg figcaption span{display:block;margin-top:10px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--farge)}
 .vedlegg h3{margin:4px 0 0}
-.vedlegg.dikt p{white-space:pre-line}
+.vedlegg p{white-space:pre-line}
 .vedlegg .kilde{font-size:.82rem;color:#566a70;border-top:1px solid #d9c8a9;padding-top:8px}
 .vedlegg dt{font-weight:700}.vedlegg dd{margin:0 0 6px}
 .eksamensoppgave{background:#fff;border:3px solid var(--farge);border-radius:14px;padding:4px 20px 8px;margin:0 0 12px}
