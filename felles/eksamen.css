@@ -39,3 +39,17 @@ textarea{resize:vertical}
 .pefboks .p{background:#2346a0}.pefboks .e{background:#8a5a00}.pefboks .f{background:#2e7d32}
 .pefboks textarea{margin-top:4px}
 .topp p.grunnlag{font-size:.9rem;border-top:1px solid #ffffff66;padding-top:8px;margin-top:14px}
+
+/* Reklamekampanje */
+.kampanje{margin:1.2rem 0}
+.kampanje h3{margin:0 0 .6rem}
+.plakater{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.plakat{margin:0;padding:0 0 .8rem;background:#f4ead9;color:#2b1d10;border:1px solid #c9b595;border-radius:6px;overflow:hidden;text-align:center;display:flex;flex-direction:column}
+.plakat p{margin:.25rem .9rem}
+.plakat .plakatbilde svg{display:block;width:100%;height:auto}
+.plakat .stor{font-family:Georgia,serif;font-size:1.5rem;font-weight:700;line-height:1.2;margin-top:.7rem}
+.plakat .hvem{font-size:.85rem;font-style:italic}
+.plakat .logo{margin:auto auto .3rem;border:2px solid currentColor;border-radius:2rem;padding:.2rem .8rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.plakat details{text-align:left;font-size:.85rem;margin:.3rem .9rem 0}
+.plakat details p{margin:.3rem 0}
+.kampanje .kilde{font-size:.85rem;opacity:.8}

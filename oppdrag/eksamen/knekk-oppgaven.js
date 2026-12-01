@@ -5,7 +5,7 @@ mal: ["Å kunne skille mellom de tre oppgavetypene på skriftlig eksamen", "Å k
 deler: [
 { tittel: "De tre oppgavetypene", blokker: [
   { type: "husk", tittel: "Slik er prøven bygd opp", punkter: [
-    "Oppgavetype 1: En kort, ukjent tekst og tre spørsmål. Til sammen 150–300 ord. Teller om lag 20 %.",
+    "Oppgavetype 1: En kort, ukjent tekst og tre spørsmål. Til sammen 150–300 ord, omtrent 50–100 ord per svar. Teller om lag 20 %.",
     "Oppgavetype 2: Velg a eller b. En lengre tekst med utgangspunkt i vedlegg. Omtrent 600 ord. Teller om lag 45 %.",
     "Oppgavetype 3: Velg a eller b. En lengre tekst uten vedlegg, om egne erfaringer og meninger. Omtrent 400 ord. Teller om lag 35 %."] },
   { type: "sorter", id: "s1", q: "Hvilken oppgavetype er dette?", kategorier: ["Type 1", "Type 2", "Type 3"], saker: [

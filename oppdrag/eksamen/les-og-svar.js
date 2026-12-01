@@ -8,7 +8,8 @@ deler: [
     "Les vedlegget nøye, gjerne to ganger.",
     "Les spørsmålene og strek under verbene.",
     "Svar i hele setninger, og bare på det du blir spurt om.",
-    "Står det hvor mange setninger du skal skrive, følger du det. Til sammen 150–300 ord.",
+    "Til sammen skal 1a, 1b og 1c være på 150–300 ord. Det er omtrent 50–100 ord på hvert svar.",
+    "Ber en deloppgave om et bestemt antall setninger, følger du det og skriver mer i de andre svarene.",
     "Vis det med et eksempel fra teksten. Sett sitatet i « »."] }] },
 { tittel: "Dikt", blokker: [
   { type: "vedlegg", id: "v1", dikt: true, sjanger: "Dikt", tittel: "Morgenskift", avsnitt: [

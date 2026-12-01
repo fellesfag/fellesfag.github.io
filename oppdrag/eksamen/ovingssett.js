@@ -1,5 +1,5 @@
 window.EKSAMEN = { id: "ovingssett",
-tittel: "Øvingssett: hele prøven",
+tittel: "Øvingssett 1: hele prøven",
 intro: "Et helt sett med nye tekster, bygd opp som eksamen. Svar på oppgave 1, velg 2a eller 2b, og velg 3a eller 3b.",
 mal: ["Å kunne løse alle tre oppgavetypene på egen hånd", "Å kunne velge oppgave og planlegge svaret før du skriver", "Å kunne forbedre teksten ut fra vurderingspunktene"],
 deler: [

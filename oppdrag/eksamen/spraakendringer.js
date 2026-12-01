@@ -1,0 +1,60 @@
+window.EKSAMEN = { id: "spraakendringer",
+tittel: "Oppgavetype 2: Engelsk i norsk",
+intro: "Deadline eller frist? Les om en uenighet på en arbeidsplass, og øv på å gjøre rede for en debatt og veie fordeler mot ulemper.",
+mal: ["Å kunne gjøre rede for ulike syn i en språkdebatt", "Å kunne bruke fagbegreper om språkendring", "Å kunne reflektere over fordeler og ulemper med eksempler og kilder"],
+deler: [
+{ tittel: "Les artikkelen", blokker: [
+  { type: "vedlegg", id: "v1", sjanger: "Nyhetsartikkel", tittel: "– Hva skjedde med ordet «frist»?", avsnitt: [
+    "På Bjørkli Mek går praten like gjerne på engelsk som på norsk. Faglæreren synes det har gått for langt. Lærlingen mener hun overdriver.",
+    "– Når jeg hører at noe må fikses «asap før deadline», lurer jeg på hva som skjedde med ordet «frist», sier faglærer Liv Aasen.",
+    "Aasen er ikke imot engelsk. Elevene trenger språket når de leser bruksanvisninger og samarbeider med folk fra andre land. Det hun reagerer på, er engelske ord som skyver ut norske ord vi allerede har.",
+    "– Bruker vi aldri de norske fagordene, glemmer vi dem. Da blir det vanskeligere å forklare noe presist til en kunde, mener hun.",
+    "Uenig lærling",
+    "Jonas Berg, lærling i anleggsfaget, er ikke bekymret.",
+    "– Norsk har alltid lånt ord. «Sjåfør» kommer fra fransk, og ingen klager på det i dag, sier han.",
+    "Berg synes de engelske ordene ofte er de korteste og tydeligste.",
+    "– Sier jeg «backup», skjønner alle på laget hva jeg mener.",
+    "Aasen svarer at det er nettopp der problemet ligger.",
+    "– Alle på laget, ja. Men kunden på 80 år kan falle av.",
+    "På ett punkt er de enige: Det viktigste er å kunne velge.",
+    "– Jeg snakker annerledes med sjefen enn med kompisene, sier Berg."],
+    kilde: "Øvingstekst skrevet for Fellesfag. Bedriften og personene er oppdiktet.",
+    ord: [["asap", "forkortelse for «as soon as possible», så snart som mulig"], ["deadline", "frist"], ["backup", "reserve eller sikkerhetskopi"]] },
+  { type: "sorter", id: "s1", q: "Hvem står for synet?", kategorier: ["Aasen", "Berg", "Begge"], saker: [
+    ["Norske fagord kan bli glemt.", 0],
+    ["Norsk har alltid lånt ord fra andre språk.", 1],
+    ["Man bør kunne velge språk etter hvem man snakker med.", 2],
+    ["Engelske ord er ofte kortest og tydeligst.", 1],
+    ["Noen mottakere forstår ikke de engelske ordene.", 0]] },
+  { type: "skriv", id: "t1", q: "Gjør rede for uenigheten med egne ord. Bruk tre til fem setninger.", rader: 5, startere: ["Artikkelen handler om", "Aasen mener at", "Berg mener derimot at", "De er likevel enige om at"] }] },
+{ tittel: "Fagbegreper", blokker: [
+  { type: "husk", tittel: "Ord om språkendring", punkter: [
+    "Anglisisme: et ord eller uttrykk vi har fra engelsk.",
+    "Direkte lån: ordet brukes slik det skrives på engelsk.",
+    "Tilpasset skrivemåte: ordet skrives mer slik vi uttaler det på norsk.",
+    "Oversettelseslån: delene i ordet er oversatt til norsk.",
+    "Domenetap: norsk blir brukt mindre og mindre på et helt område, for eksempel i et fag."] },
+  { type: "sorter", id: "s2", q: "Hva slags lånord er dette?", kategorier: ["Direkte lån", "Tilpasset skrivemåte", "Oversettelseslån"], saker: [
+    ["deadline", 0], ["teip (fra «tape»)", 1], ["skyskraper (fra «skyscraper»)", 2], ["random", 0], ["streit (fra «straight»)", 1], ["hjemmeside (fra «home page»)", 2]] },
+  { type: "kryss", id: "k1", q: "Hva er et eksempel på domenetap?", valg: ["Nesten all opplæring og alle fagord i et yrke går over til engelsk", "En nettside blir slettet", "En elev sier «nice» en gang"], riktig: [0], hvorfor: "Domenetap gjelder et helt område, ikke enkeltord." },
+  { type: "fyll", id: "f1", q: "Skriv et norsk ord for «meeting».", svar: ["møte", "et møte"], hvorfor: "Det norske ordet er like kort." },
+  { type: "fyll", id: "f2", q: "Skriv et norsk ord for «random».", svar: ["tilfeldig"], hint: "Noe som skjer uten plan." },
+  { type: "fyll", id: "f3", q: "Skriv et norsk ord for «deadline».", svar: ["frist", "tidsfrist", "en frist", "en tidsfrist", "leveringsfrist"] }] },
+{ tittel: "Fordeler, ulemper og kilder", blokker: [
+  { type: "sorter", id: "s3", q: "Fordel eller ulempe med mer engelsk i norsk?", kategorier: ["Fordel", "Ulempe"], saker: [
+    ["Felles fagord kan gjøre det lettere å samarbeide med folk fra andre land.", 0],
+    ["Noen kunder og kolleger kan falle utenfor samtalen.", 1],
+    ["Norske ord kan gå ut av bruk.", 1],
+    ["Vi kan få ord for nye ting raskt.", 0],
+    ["Språket kan bli upresist når vi bruker ord vi bare halvveis forstår.", 1]] },
+  { type: "kryss", id: "k2", q: "Hvilken setning viser til artikkelen på en god måte?", valg: ["Alle vet jo at engelsk tar over.", "Ifølge faglærer Liv Aasen kan norske fagord bli glemt hvis vi aldri bruker dem.", "Det står et sted at noen mener noe om ord."], riktig: [1], hvorfor: "Leseren får vite hvem som mener det, og hva personen mener." },
+  { type: "husk", tittel: "En annen kilde du kan bruke", tekst: "Språklova trådte i kraft 1. januar 2022. Den slår fast at norsk er det nasjonale hovedspråket i Norge, og at offentlige organer har ansvar for å bruke, utvikle og styrke norsk. Skriver du om loven, kan du vise til «språklova § 1 og § 4» eller til Store norske leksikon (snl.no/språklova)." },
+  { type: "pef", id: "p1", q: "Velg en fordel eller en ulempe.", eksempel: "Et eksempel fra artikkelen, yrket ditt eller en annen kilde." }] },
+{ tittel: "Skriv svaret", blokker: [
+  { type: "oppgave", tittel: "Oppgave", tekst: ["Gjør rede for uenigheten i artikkelen. Reflekter over fordeler og ulemper ved at engelske ord får større plass i norsk. Bruk eksempler fra artikkelen og gjerne fra andre kilder eller eget yrke.", "Skriv omtrent 600 ord."],
+    vurdering: ["hvordan du gjør rede for de ulike sidene i debatten", "hvordan du reflekterer over både fordeler og ulemper", "relevante eksempler og fagbegreper", "avsnitt og klar struktur", "variert språk og sammenheng", "rettskriving og tegnsetting"] },
+  { type: "skriv", id: "t2", q: "Disposisjon i stikkord", rader: 6 },
+  { type: "skriv", id: "t3", q: "Skriv teksten din", rader: 24, ord: "omtrent 600 ord", bilde: true, startere: ["I artikkelen møter vi to syn på", "En fordel er at", "På den andre siden", "Et eksempel på dette er", "Etter mitt syn"] },
+  { type: "skriv", id: "t4", q: "Kildene du har brukt", rader: 3 },
+  { type: "sjekk", id: "c1", punkter: ["Begge synene i artikkelen kommer fram", "Jeg har både fordeler og ulemper", "Jeg har brukt minst to fagbegreper", "Jeg viser hvem som mener hva", "Teksten har innledning, avsnitt og avslutning", "Jeg har ført opp kildene"] }] },
+] };

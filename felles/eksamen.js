@@ -1,7 +1,7 @@
 // ØVINGER TIL SKRIFTLIG EKSAMEN («Robust til eksamen»)
 // Innholdet ligger i en egen fil per side (window.EKSAMEN) i oppdrag/eksamen/.
 // En side har "deler". Hver del har en liste med "blokker" av typene:
-//   husk, vedlegg, oppgave, kryss, sorter, farge, fyll, skriv, pef, sjekk
+//   husk, vedlegg, plakater, oppgave, kryss, sorter, farge, fyll, skriv, pef, sjekk
 // Alle blokker som lagrer svar, må ha en unik "id". Ikke endre id etter at elever har begynt.
 (() => {
 const E = window.EKSAMEN;
@@ -42,6 +42,16 @@ const TYPER = {
       ...b.avsnitt.map(a => lag("p", b.nynorsk ? { lang: "nn" } : {}, a)), lag("p", { class: "kilde" }, b.kilde || "Øvingstekst skrevet for Fellesfag. Personer og hendelser er oppdiktet."));
     if (b.ord) f.append(lag("details", {}, lag("summary", {}, "Ordforklaringer"), lag("dl", {}, ...b.ord.flatMap(([o, t]) => [lag("dt", {}, o), lag("dd", {}, t)]))));
     boks.append(f);
+  },
+  plakater(b, boks) { // kampanje med egne tegninger (svg skrevet i innholdsfila)
+    const rad = lag("div", { class: "plakater" });
+    for (const p of b.plakater) {
+      const bilde = lag("div", { class: "plakatbilde", role: "img", "aria-label": p.alt });
+      bilde.innerHTML = p.svg;
+      rad.append(lag("figure", { class: "plakat" }, bilde, lag("p", { class: "stor" }, p.stor), ...(p.hvem ? [lag("p", { class: "hvem" }, p.hvem)] : []),
+        lag("p", {}, p.tekst), lag("p", { class: "logo" }, b.logo), lag("details", {}, lag("summary", {}, "Bildebeskrivelse"), lag("p", {}, p.alt))));
+    }
+    boks.append(lag("div", { class: "kampanje" }, lag("h3", {}, b.tittel), rad, lag("p", { class: "kilde" }, b.kilde)));
   },
   oppgave(b, boks) {
     boks.append(lag("div", { class: "eksamensoppgave" }, lag("h3", {}, b.tittel), ...b.tekst.map(t => lag("p", {}, t)),
