@@ -2,7 +2,7 @@ window.EKSAMEN = { id: "kb-ord",
 tittel: "Ord og uttrykk du trenger",
 intro: "Faste uttrykk, oppgaveord og bindeord. Dette er ordene som går igjen på eksamen og på jobb.",
 bilde: { fil: "bilder/blyant-nokkel.svg", alt: "Tegning: en blyant og en skiftenøkkel, med bokstavene Aa og tegnene punktum, komma og spørsmålstegn." },
-tilbake: { href: "../../index.html#/norsk/kort-botid", tekst: "Robust til eksamen: kort botid" },
+tilbake: { href: "../../index.html#/norskopplaering/kort-botid", tekst: "Robust til eksamen: kort botid" },
 mal: ["Å kunne forstå vanlige uttrykk som blir brukt på norsk arbeidsplass", "Å kunne bruke bindeord som viser rekkefølge, årsak og motsetning", "Å kunne variere ordvalget mitt i egne tekster"],
 deler: [
 { tittel: "Faste uttrykk", blokker: [

@@ -2,7 +2,7 @@ window.EKSAMEN = { id: "kb-artikkel",
 tittel: "Oppgave 2a: Artikkel og mening",
 intro: "Les en artikkel, velg noen punkter du mener er viktigst, og begrunn valget ditt.",
 bilde: { fil: "bilder/avis.svg", alt: "Tegning: en avisforside med overskrift og spalter." },
-tilbake: { href: "../../index.html#/norsk/kort-botid", tekst: "Robust til eksamen: kort botid" },
+tilbake: { href: "../../index.html#/norskopplaering/kort-botid", tekst: "Robust til eksamen: kort botid" },
 mal: ["Å kunne finne hovedpunktene i en artikkel", "Å kunne begrunne meningene mine med eksempler", "Å kunne skrive en sammenhengende tekst med avsnitt"],
 deler: [
 { tittel: "Les artikkelen", blokker: [

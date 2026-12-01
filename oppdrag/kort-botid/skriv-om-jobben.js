@@ -2,7 +2,7 @@ window.EKSAMEN = { id: "kb-jobb",
 tittel: "Oppgave 3b: Skriv om jobben",
 intro: "Du skal reflektere over noe du kjenner fra yrket ditt, og vise til egne erfaringer. Her øver du på å tenke videre og å gi eksempler.",
 bilde: { fil: "bilder/mote.svg", alt: "Tegning: tre personer rundt et bord med papir, blyant og kaffekopper." },
-tilbake: { href: "../../index.html#/norsk/kort-botid", tekst: "Robust til eksamen: kort botid" },
+tilbake: { href: "../../index.html#/norskopplaering/kort-botid", tekst: "Robust til eksamen: kort botid" },
 mal: ["Å kunne reflektere skriftlig over erfaringer fra yrket mitt", "Å kunne bruke eksempler til å vise hva jeg mener", "Å kunne bruke fagord fra yrket mitt i en tekst"],
 deler: [
 { tittel: "Fortelle, forklare, reflektere", blokker: [

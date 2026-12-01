@@ -123,6 +123,8 @@ function ressursliste(fag, ressurser) {
 function vis() {
   const [fagId, temaId, underId, ekstra] = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const fag = FAG.find(f => f.id === fagId);
+  // Gammel adresse til oppgavene for elever med kort botid
+  if (fagId === "norsk" && temaId === "kort-botid") return location.replace("#/norskopplaering/kort-botid");
   const tema = fag?.tema.find(t => t.id === temaId);
   const under = tema?.undertema?.find(u => u.id === underId);
   const ukjent = (fagId && !fag) || (temaId && !tema) || (underId && !under) || ekstra;

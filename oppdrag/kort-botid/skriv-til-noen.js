@@ -2,7 +2,7 @@ window.EKSAMEN = { id: "kb-skriv",
 tittel: "Oppgave 3a: Skriv til noen",
 intro: "Du skal skrive til en bestemt mottaker og argumentere for det du mener. Her øver du på tiltale, argumenter og høflig språk.",
 bilde: { fil: "bilder/epost.svg", alt: "Tegning: en pc-skjerm med en tekst og en e-postkonvolutt." },
-tilbake: { href: "../../index.html#/norsk/kort-botid", tekst: "Robust til eksamen: kort botid" },
+tilbake: { href: "../../index.html#/norskopplaering/kort-botid", tekst: "Robust til eksamen: kort botid" },
 mal: ["Å kunne skrive en tekst som passer til mottakeren og formålet", "Å kunne begrunne meningene mine", "Å kunne bygge en tekst med innledning, hoveddel og avslutning"],
 deler: [
 { tittel: "Mottaker og språk", blokker: [

@@ -2,7 +2,7 @@ window.EKSAMEN = { id: "kb-forsta",
 tittel: "Oppgave 2b: Når du ikke forstår",
 intro: "En sammensatt tekst med bilde og snakkebobler. Du skal forklare hva som skjer, og tenke videre om hva vi kan gjøre når vi ikke forstår.",
 bilde: { fil: "bilder/samtale.svg", alt: "Tegning: to personer i et pauserom. Den ene snakker, og ordene i snakkeboblen mangler biter." },
-tilbake: { href: "../../index.html#/norsk/kort-botid", tekst: "Robust til eksamen: kort botid" },
+tilbake: { href: "../../index.html#/norskopplaering/kort-botid", tekst: "Robust til eksamen: kort botid" },
 mal: ["Å kunne lese en tekst der bilde og ord hører sammen", "Å kunne reflektere over hva jeg kan gjøre når jeg ikke forstår", "Å kunne bruke faste uttrykk for å be om hjelp på norsk"],
 deler: [
 { tittel: "Les teksten", blokker: [

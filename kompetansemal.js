@@ -133,7 +133,7 @@ const TEMAMAL = {
         ["Dokumentasjon", "Film eller ta opp at du forklarer hva du gjorde, hvilket verktøy og materiale du brukte, og hvorfor."],
       ] },
   ],
-  "norsk/kort-botid": {
+  "norskopplaering/kort-botid": {
     plan: "Læreplan i norsk for språklige minoriteter med kort botid i Norge (NOR09-05)",
     trinn: "Etter Vg2 yrkesfag",
     lenke: "https://www.udir.no/lk20/nor09-05/kompetansemaal-og-vurdering/kv912",

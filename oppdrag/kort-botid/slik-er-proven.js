@@ -2,7 +2,7 @@ window.EKSAMEN = { id: "kb-slik",
 tittel: "Slik er prøven",
 intro: "Eksamen har tre oppgaver. Her blir du kjent med dem, og med ordene som sier hva du skal gjøre.",
 bilde: { fil: "bilder/oppgaveark.svg", alt: "Tegning: et oppgaveark med understreket tekst, blyant og tre fargeprikker." },
-tilbake: { href: "../../index.html#/norsk/kort-botid", tekst: "Robust til eksamen: kort botid" },
+tilbake: { href: "../../index.html#/norskopplaering/kort-botid", tekst: "Robust til eksamen: kort botid" },
 mal: ["Å kunne vite hvordan skriftlig eksamen er bygd opp", "Å kunne forstå hva oppgaveordene ber meg om å gjøre", "Å kunne planlegge svaret mitt før jeg skriver"],
 deler: [
 { tittel: "De tre oppgavene", blokker: [

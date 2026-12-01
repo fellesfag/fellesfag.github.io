@@ -2,7 +2,7 @@ window.EKSAMEN = { id: "kb-les",
 tittel: "Oppgave 1: Les og svar",
 intro: "Et kort utdrag og tre spørsmål. Du skal svare med hele setninger.",
 bilde: { fil: "bilder/lupe-tekst.svg", alt: "Tegning: et ark med tekst og en lupe over." },
-tilbake: { href: "../../index.html#/norsk/kort-botid", tekst: "Robust til eksamen: kort botid" },
+tilbake: { href: "../../index.html#/norskopplaering/kort-botid", tekst: "Robust til eksamen: kort botid" },
 mal: ["Å kunne lese et kort tekstutdrag og forklare hva det handler om", "Å kunne svare med hele setninger på norsk", "Å kunne forklare hva en person mener med det hun sier"],
 deler: [
 { tittel: "Les utdraget", blokker: [

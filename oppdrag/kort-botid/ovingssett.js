@@ -2,7 +2,7 @@ window.EKSAMEN = { id: "kb-ovingssett",
 tittel: "Øvingssett: hele prøven",
 intro: "Hele prøven på én side: oppgave 1, oppgave 2 og oppgave 3. Her øver du på å fordele tiden.",
 bilde: { fil: "bilder/kalender.svg", alt: "Tegning: en kalender med en dato ringet rundt og ordet frist under." },
-tilbake: { href: "../../index.html#/norsk/kort-botid", tekst: "Robust til eksamen: kort botid" },
+tilbake: { href: "../../index.html#/norskopplaering/kort-botid", tekst: "Robust til eksamen: kort botid" },
 mal: ["Å kunne svare på alle tre oppgavene på en skriftlig prøve", "Å kunne velge mellom a og b og holde meg til det jeg har valgt", "Å kunne lese gjennom og rette teksten min før jeg leverer"],
 deler: [
 { tittel: "Oppgave 1", blokker: [
