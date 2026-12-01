@@ -18,7 +18,7 @@ deler: [
     { stor: "Tålmodighet", hvem: "Nadia, snekkerlærling", tekst: "Vi lar planken tørke ferdig før vi rører den. Et godt bord kan ikke hastes fram.", svg: PLANKER, alt: "Fire brune planker ligger stablet med små klosser mellom, på lys brun bakgrunn." },
     { stor: "Naboskap", hvem: "Egil, møbelsnekker i 31 år", tekst: "Tømmeret hentes under tre mil fra verkstedet. Jeg vet hvem som har hogd det.", svg: SNEKKER, alt: "En tegnet person med rødt hørselvern og grønn arbeidsjakke smiler og ser rett på betrakteren." },
     { stor: "Laget for å vare", tekst: "Heltre furu. Kan slipes og oljes om igjen. Ti års garanti.", svg: BORD, alt: "Et solid trebord med en stor stol på den ene siden og en liten barnestol på den andre. En tallerken står på bordet." }],
-    kilde: "Øvingstekst og tegninger laget for Fellesfag. Bedriften og personene er oppdiktet." },
+    kilde: "Øvingstekst og tegninger generert av AI for Fellesfag. Bedriften og personene er oppdiktet." },
   { type: "skriv", id: "t1", q: "Velg én plakat. Beskriv hva du ser, før du tolker.", rader: 4, startere: ["Øverst ser jeg", "Bildet viser", "Fargene er", "Den største skriften sier"] },
   { type: "kryss", id: "k1", q: "Hva ønsker Granli Trevare mest å oppnå med kampanjen?", valg: ["At mottakeren skal se møblene som kvalitet det er verdt å betale for", "At mottakeren skal lære å snekre selv", "At mottakeren skal få vite åpningstidene"], riktig: [0], hvorfor: "Alle plakatene viser grunner til at møblene holder høy kvalitet." }] },
 { tittel: "Finn virkemidlene", blokker: [

@@ -11,7 +11,7 @@ deler: [
     "Tenk deg å ha gått to år på skule, og så stå utan ein stad å lære resten. Nokre gir opp heilt. Det er vondt for den det gjeld, og det er dumt for samfunnet, som kjem til å mangle fagfolk.",
     "Løysinga er klar: Kommunen må krevje fleire lærlingar i alle store byggjeprosjekt. Firma som vil ha oppdraga, må ta ansvar for å lære opp dei som kjem etter.",
     "Politikarar, de har makta til å gjere dette. Og til dykk andre unge: Møt opp, skriv innlegg og still spørsmål. Framtidige fagfolk veks ikkje på tre. Vi må få sleppe til."],
-    kilde: "Øvingstekst skrevet for Fellesfag. Avsenderen, kommunen og tallene er oppdiktet.",
+    kilde: "Øvingstekst generert av AI for Fellesfag. Avsenderen, kommunen og tallene er oppdiktet.",
     ord: [["kvar", "hver"], ["søkje", "søke"], ["vaken", "våken"], ["herifrå", "herfra"], ["reknestykket", "regnestykket"], ["òg", "også"], ["utan", "uten"], ["gjeld", "gjelder"], ["løysinga", "løsningen"], ["krevje", "kreve"], ["de, dykk", "dere"], ["veks", "vokser"], ["sleppe til", "slippe til"]] }] },
 { tittel: "Forstå", blokker: [
   { type: "kryss", id: "k1", q: "Hva er hovedsynet?", valg: ["Elever på yrkesfag bør studere lenger", "Kommunen må kreve flere lærlinger i store byggeprosjekter", "Det bygges for mye i kommunen"], riktig: [1], hvorfor: "Resten av teksten støtter dette synet." },

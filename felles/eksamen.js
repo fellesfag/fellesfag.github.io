@@ -22,7 +22,7 @@ const main = document.getElementById("side");
 main.append(lag("div", { class: "topp" }, lag("div", { class: "ramme" },
   lag("a", { href: "../../index.html#/norsk/robust-til-eksamen" }, "← Robust til eksamen"),
   lag("h1", {}, E.tittel), lag("p", {}, E.intro),
-  lag("p", { class: "grunnlag" }, "Treningen er laget ut fra tidligere gitte eksamensoppgaver. Tekstene du øver på, er nye."))));
+  lag("p", { class: "grunnlag" }, "Treningen er laget ut fra tidligere gitte eksamensoppgaver. De nye tekstene du øver på, er generert av kunstig intelligens (AI)."))));
 const ramme = lag("div", { class: "ramme" });
 main.append(ramme);
 ramme.append(lag("section", { class: "mal-boks", "aria-label": "Mål" }, lag("h2", {}, "Mål"),
@@ -39,7 +39,7 @@ const TYPER = {
   },
   vedlegg(b, boks) {
     const f = lag("figure", { class: "vedlegg" + (b.dikt ? " dikt" : "") }, lag("figcaption", {}, lag("span", {}, b.sjanger), lag("h3", {}, b.tittel)),
-      ...b.avsnitt.map(a => lag("p", b.nynorsk ? { lang: "nn" } : {}, a)), lag("p", { class: "kilde" }, b.kilde || "Øvingstekst skrevet for Fellesfag. Personer og hendelser er oppdiktet."));
+      ...b.avsnitt.map(a => lag("p", b.nynorsk ? { lang: "nn" } : {}, a)), lag("p", { class: "kilde" }, b.kilde || "Øvingstekst generert av AI for Fellesfag. Personer og hendelser er oppdiktet."));
     if (b.ord) f.append(lag("details", {}, lag("summary", {}, "Ordforklaringer"), lag("dl", {}, ...b.ord.flatMap(([o, t]) => [lag("dt", {}, o), lag("dd", {}, t)]))));
     boks.append(f);
   },

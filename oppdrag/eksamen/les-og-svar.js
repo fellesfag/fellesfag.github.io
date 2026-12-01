@@ -26,7 +26,7 @@ deler: [
     "Nordvott arbeidshansker har fôr i tre lag og forsterket grep.",
     "«Jeg har brukt dem på stillaset hele vinteren», sier Jonas, forskalingssnekker i 14 år.",
     "Du bygger landet. Vi holder hendene dine varme.",
-    "Nordvott – godt grep om vinteren."], kilde: "Øvingstekst skrevet for Fellesfag. Merkevaren og personen er oppdiktet." },
+    "Nordvott – godt grep om vinteren."], kilde: "Øvingstekst generert av AI for Fellesfag. Merkevaren og personen er oppdiktet." },
   { type: "sorter", id: "s1", q: "Hvilken appellform bruker reklamen her?", kategorier: ["Etos", "Patos", "Logos"], saker: [
     ["«fôr i tre lag og forsterket grep»", 2, "Konkrete fakta om produktet."],
     ["«sier Jonas, forskalingssnekker i 14 år»", 0, "En erfaren fagperson gir troverdighet."],

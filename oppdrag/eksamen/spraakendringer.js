@@ -18,7 +18,7 @@ deler: [
     "– Alle på laget, ja. Men kunden på 80 år kan falle av.",
     "På ett punkt er de enige: Det viktigste er å kunne velge.",
     "– Jeg snakker annerledes med sjefen enn med kompisene, sier Berg."],
-    kilde: "Øvingstekst skrevet for Fellesfag. Bedriften og personene er oppdiktet.",
+    kilde: "Øvingstekst generert av AI for Fellesfag. Bedriften og personene er oppdiktet.",
     ord: [["asap", "forkortelse for «as soon as possible», så snart som mulig"], ["deadline", "frist"], ["backup", "reserve eller sikkerhetskopi"]] },
   { type: "sorter", id: "s1", q: "Hvem står for synet?", kategorier: ["Aasen", "Berg", "Begge"], saker: [
     ["Norske fagord kan bli glemt.", 0],

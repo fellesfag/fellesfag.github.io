@@ -21,7 +21,7 @@ deler: [
     "Fylket vil ha fleire unge til å velje yrkesfag. Men kva hjelper det når vi ikkje kjem oss på jobb? Ein arbeidsdag på byggjeplassen startar ofte tidlegare enn ein skuledag. Likevel er rutetabellen laga for skulen.",
     "Tenk deg å vere atten år, utan førarkort, og måtte seie nei til draumelæreplassen fordi bussen ikkje går. Det er bittert.",
     "Éin tidleg avgang kvar morgon vil hjelpe lærlingar, sjukepleiarar og andre som startar tidleg. Fylkespolitikarar, set opp bussen! Ungdommen vil arbeide. La oss få kome fram."],
-    kilde: "Øvingstekst skrevet for Fellesfag. Avsenderen og forholdene er oppdiktet.",
+    kilde: "Øvingstekst generert av AI for Fellesfag. Avsenderen og forholdene er oppdiktet.",
     ord: [["køyrer", "kjører"], ["tidlegare", "tidligere"], ["draumelæreplassen", "drømmelæreplassen"], ["sjukepleiarar", "sykepleiere"]] },
   { type: "oppgave", tittel: "Oppgave 2a", tekst: ["Gjør rede for hovedsynet i leserinnlegget. Forklar hvordan avsenderen bruker etos, patos og logos for å påvirke mottakeren. Reflekter over hva som skal til for at flere unge velger og fullfører yrkesfag."],
     vurdering: ["hovedsynet", "bruken av appellformene", "refleksjonen", "eksempler og fagbegreper", "avsnitt og struktur", "variert språk og sammenheng", "rettskriving og tegnsetting"] },
