@@ -89,7 +89,7 @@ const FAG = [
       { id: "spraak", navn: "Språk og språkmangfold", tekst: "Dialekter, nynorsk, bokmål og samiske språk.", ressurser: [
         { type: "Oppdrag", tittel: "Typisk norsk – læringssti", tekst: "Fem stasjoner om hva som gjør norsk til norsk. Norsk Vg2.", lenke: "oppdrag/typisk-norsk.html" },
       ] },
-      { id: "robust-til-eksamen", navn: "Robust til eksamen", tekst: "Øv på oppgavetypene til skriftlig eksamen.", ressurser: [
+      { id: "robust-til-eksamen", navn: "Robust til eksamen", tekst: "Treningen er laget ut fra tidligere gitte eksamensoppgaver til skriftlig eksamen. Tekstene du øver på, er nye.", ressurser: [
         { type: "Øving", tittel: "Knekk oppgaveteksten", tekst: "De tre oppgavetypene, instruksjonsverbene og fargekoding. Start her.", lenke: "oppdrag/eksamen/knekk-oppgaven.html" },
         { type: "Øving", tittel: "Oppgavetype 1: Les og svar", tekst: "Dikt, reklame og romanutdrag. Vær sensor og bygg PEF-svar.", lenke: "oppdrag/eksamen/les-og-svar.html" },
         { type: "Oppgave", tittel: "Oppgavetype 2: Hovedsyn og appellformer", tekst: "Avslør etos, patos og logos i et leserinnlegg på nynorsk.", lenke: "oppdrag/eksamen/paavirkning.html" },

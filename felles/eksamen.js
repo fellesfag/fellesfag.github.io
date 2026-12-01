@@ -21,7 +21,8 @@ let kryssNr = 0; // roterer svaralternativene, så riktig svar ikke alltid står
 const main = document.getElementById("side");
 main.append(lag("div", { class: "topp" }, lag("div", { class: "ramme" },
   lag("a", { href: "../../index.html#/norsk/robust-til-eksamen" }, "← Robust til eksamen"),
-  lag("h1", {}, E.tittel), lag("p", {}, E.intro))));
+  lag("h1", {}, E.tittel), lag("p", {}, E.intro),
+  lag("p", { class: "grunnlag" }, "Treningen er laget ut fra tidligere gitte eksamensoppgaver. Tekstene du øver på, er nye."))));
 const ramme = lag("div", { class: "ramme" });
 main.append(ramme);
 ramme.append(lag("section", { class: "mal-boks", "aria-label": "Mål" }, lag("h2", {}, "Mål"),
