@@ -106,9 +106,13 @@ function ressursliste(fag, ressurser) {
     const liste = el("ul", { class: "liste" }, ...ressurser.filter(r => (r.gruppe || "") === g).map(r => {
       const a = el("a", { href: r.lenke }, r.tittel);
       if (/^https?:/.test(r.lenke)) { a.target = "_blank"; a.rel = "noopener"; a.append(" ↗"); }
+      // "miniatyr" er et bilde som ligger ved siden av opplegget. Stien bygges ut fra lenka, så den virker også i FFsamarbeid.
+      const rute = el("div", { class: "minirute" });
+      if (r.miniatyr) rute.append(el("img", { class: "mini", src: r.lenke.replace(/[^/]*$/, "") + r.miniatyr, alt: "", loading: "lazy" }));
+      rute.append(el("span", { class: "merke" }, r.type));
       return el("li", { style: `--farge:${fag.farge}` },
         // FFsamarbeid finner opplegg med «.liste h2 a», så taggen må være h2. aria-level gir riktig nivå under en gruppe.
-        el("span", { class: "merke" }, r.type), el("div", {}, el("h2", g ? { "aria-level": "3" } : {}, a), el("p", {}, r.tekst)));
+        rute, el("div", {}, el("h2", g ? { "aria-level": "3" } : {}, a), el("p", {}, r.tekst)));
     }));
     return g ? [el("h2", { class: "gruppe", style: `--farge:${fag.farge}` }, g), liste] : [liste];
   });

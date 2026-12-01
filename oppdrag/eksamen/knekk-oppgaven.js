@@ -1,14 +1,15 @@
 window.EKSAMEN = { id: "knekk",
 tittel: "Knekk oppgaveteksten",
 intro: "Den som forstår spørsmålet, har allerede kommet langt. Bli kjent med de tre oppgavetypene og ordene som styrer svaret.",
+bilde: { fil: "bilder/oppgaveark.svg", alt: "Tegning: et oppgaveark med understreket tekst, blyant og tre fargeprikker." },
 mal: ["Å kunne skille mellom de tre oppgavetypene på skriftlig eksamen", "Å kunne finne instruksjonsverbet, temaet og vedlegget i en oppgave", "Å kunne bruke oppgaveteksten til å bestemme rekkefølgen i svaret"],
 deler: [
 { tittel: "De tre oppgavetypene", blokker: [
-  { type: "husk", tittel: "Slik er prøven bygd opp", punkter: [
-    "Oppgavetype 1: En kort, ukjent tekst og tre spørsmål. Til sammen 150–300 ord, omtrent 50–100 ord per svar. Teller om lag 20 %.",
-    "Oppgavetype 2: Velg a eller b. En lengre tekst med utgangspunkt i vedlegg. Omtrent 600 ord. Teller om lag 45 %.",
-    "Oppgavetype 3: Velg a eller b. En lengre tekst uten vedlegg, om egne erfaringer og meninger. Omtrent 400 ord. Teller om lag 35 %.",
-    "Les nøye hvor du skal skrive. Skriver du i et eget dokument, merker du svarene tydelig, for eksempel 1a, 1b og 1c."] },
+  { type: "kort", tittel: "Slik er prøven bygd opp", kort: [
+    { ikon: "bilder/ikon/type1.svg", tittel: "Oppgavetype 1", tekst: "En kort, ukjent tekst og tre spørsmål. 150–300 ord til sammen.", merke: "om lag 20 %" },
+    { ikon: "bilder/ikon/type2.svg", tittel: "Oppgavetype 2", tekst: "Velg a eller b. Lengre tekst med utgangspunkt i vedlegg. Omtrent 600 ord.", merke: "om lag 45 %" },
+    { ikon: "bilder/ikon/type3.svg", tittel: "Oppgavetype 3", tekst: "Velg a eller b. Lengre tekst uten vedlegg, om egne erfaringer og meninger. Omtrent 400 ord.", merke: "om lag 35 %" }],
+    tekst: "Les nøye hvor du skal skrive. Skriver du i et eget dokument, merker du svarene tydelig, for eksempel 1a, 1b og 1c." },
   { type: "sorter", id: "s1", q: "Hvilken oppgavetype er dette?", kategorier: ["Type 1", "Type 2", "Type 3"], saker: [
     ["«Forklar kort hva diktet handler om. Bruk to til tre setninger.»", 0, "Kort svar til en kort tekst."],
     ["«Gjør rede for hovedsynet i leserinnlegget, og forklar bruken av appellformer.»", 1, "En lengre tekst som bygger på et vedlegg."],

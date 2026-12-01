@@ -1,6 +1,7 @@
 window.EKSAMEN = { id: "skrivselv",
 tittel: "Oppgavetype 3: Mene og forklare",
 intro: "Her er det ingen vedlegg. Du bruker egne meninger og erfaringer. Øv på å overbevise en rektor og på å forklare yrket ditt.",
+bilde: { fil: "bilder/epost.svg", alt: "Tegning: en pc-skjerm med en tekst og en e-postkonvolutt." },
 mal: ["Å kunne bygge opp saklige argumenter og møte et motargument", "Å kunne tilpasse språket til mottakeren", "Å kunne forklare hvordan du bruker fagtekster i yrket"],
 deler: [
 { tittel: "Saken", blokker: [

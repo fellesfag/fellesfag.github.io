@@ -1,13 +1,14 @@
 window.EKSAMEN = { id: "motivtema",
 tittel: "Oppgavetype 1: Motiv, tema og virkemidler",
 intro: "Hva skjer i diktet, hva handler det egentlig om, og hvordan virker språket? Øv på et nytt dikt på nynorsk.",
+bilde: { fil: "bilder/oye-tanke.svg", alt: "Tegning: et øye med pil til en lyspære, merket motiv og tema." },
 mal: ["Å kunne skille mellom motiv og tema i en tekst", "Å kunne forklare hvilken virkning et virkemiddel har", "Å kunne begrunne en tolkning med eksempler fra diktet"],
 deler: [
 { tittel: "Motiv eller tema?", blokker: [
-  { type: "husk", tittel: "Forskjellen", punkter: [
-    "Motiv er det konkrete du leser om: hvem, hva og hvor.",
-    "Tema er det teksten egentlig handler om, ofte sagt med få ord: savn, vennskap, å bli voksen.",
-    "Motivet finner du rett i teksten. Temaet må du tolke og begrunne."] },
+  { type: "kort", tittel: "Forskjellen", kort: [
+    { ikon: "bilder/ikon/oye.svg", tittel: "Motiv", tekst: "Det konkrete du leser om: hvem, hva og hvor." },
+    { ikon: "bilder/ikon/paere.svg", tittel: "Tema", tekst: "Det teksten egentlig handler om, sagt med få ord: savn, vennskap, å bli voksen." }],
+    tekst: "Motivet finner du rett i teksten. Temaet må du tolke og begrunne." },
   { type: "sorter", id: "s1", q: "Er dette et motiv eller et tema?", kategorier: ["Motiv", "Tema"], saker: [
     ["To venner sitter på en brygge og fisker", 0, "Dette kan du se for deg."],
     ["Vennskap", 1],
@@ -16,7 +17,8 @@ deler: [
     ["En gutt står alene i et busskur en tidlig morgen", 0],
     ["Å våge å være seg selv", 1]] }] },
 { tittel: "Les diktet", blokker: [
-  { type: "vedlegg", id: "v1", dikt: true, nynorsk: true, sjanger: "Dikt", tittel: "Tommestokken", avsnitt: [
+  { type: "vedlegg", id: "v1", dikt: true, nynorsk: true, sjanger: "Dikt", tittel: "Tommestokken", bilde: { fil: "bilder/tommestokk.svg", alt: "Tegning: en gul tommestokk brettet ut i sikksakk." },
+    avsnitt: [
     "tommestokken til morfar\nligg i lomma mi",
     "gul som gammalt smør\nstiv i det tredje leddet",
     "han målte to gonger\nsaga ein gong\nsa lite",

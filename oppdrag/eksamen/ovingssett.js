@@ -1,10 +1,12 @@
 window.EKSAMEN = { id: "ovingssett",
 tittel: "Øvingssett 1: hele prøven",
 intro: "Et helt sett med nye tekster, bygd opp som eksamen. Svar på oppgave 1, velg 2a eller 2b, og velg 3a eller 3b.",
+bilde: { fil: "bilder/kalender.svg", alt: "Tegning: en kalender med en dato ringet rundt og ordet frist under." },
 mal: ["Å kunne løse alle tre oppgavetypene på egen hånd", "Å kunne velge oppgave og planlegge svaret før du skriver", "Å kunne forbedre teksten ut fra vurderingspunktene"],
 deler: [
 { tittel: "Oppgave 1", blokker: [
-  { type: "vedlegg", id: "v1", sjanger: "Romanutdrag", tittel: "Siste ferge", avsnitt: [
+  { type: "vedlegg", id: "v1", sjanger: "Romanutdrag", tittel: "Siste ferge", bilde: { fil: "bilder/ferge.svg", alt: "Tegning: en ferge ved kai i regn og mørke." },
+    avsnitt: [
     "Sanne løp. Sekken slo mot ryggen, og vernestøvlene var tunge som to sementsekker. Nede på kaia blinket det gule lyset.",
     "Hun hadde blitt igjen for å feie. Ingen hadde bedt henne om det. Men det var tredje dagen, og hun ville så gjerne at Reidar skulle se det.",
     "Fergelemmen begynte å heve seg. Vinden rev i henne, regnet kom sidelengs, og fjorden lå svart og taus.",
@@ -16,7 +18,8 @@ deler: [
   { type: "skriv", id: "a3", q: "1c) Gi eksempler på to virkemidler som blir brukt for å skildre miljøet. Forklar hvilken funksjon de har.", rader: 5, hjelp: "Til sammen bør 1a, 1b og 1c være på 150–300 ord." }] },
 { tittel: "Oppgave 2", blokker: [
   { type: "husk", tittel: "Velg én", tekst: "Svar på enten 2a eller 2b. Skriv omtrent 600 ord." },
-  { type: "vedlegg", id: "v2", nynorsk: true, sjanger: "Vedlegg til 2a: leserinnlegg", tittel: "Bussen må gå før arbeidsdagen startar", avsnitt: [
+  { type: "vedlegg", id: "v2", nynorsk: true, sjanger: "Vedlegg til 2a: leserinnlegg", tittel: "Bussen må gå før arbeidsdagen startar", bilde: { fil: "bilder/bygdebuss.svg", alt: "Tegning: en buss på en veg i et landskap, ved et busstopp." },
+    avsnitt: [
     "Klokka sju skal eg stå klar på byggjeplassen. Den første bussen frå bygda kjem fram kvart over åtte. Eg heiter Sindre og er lærling i tømrarfaget, og eg er heilt avhengig av at mor mi køyrer meg.",
     "Fylket vil ha fleire unge til å velje yrkesfag. Men kva hjelper det når vi ikkje kjem oss på jobb? Ein arbeidsdag på byggjeplassen startar ofte tidlegare enn ein skuledag. Likevel er rutetabellen laga for skulen.",
     "Tenk deg å vere atten år, utan førarkort, og måtte seie nei til draumelæreplassen fordi bussen ikkje går. Det er bittert.",
@@ -25,7 +28,8 @@ deler: [
     ord: [["køyrer", "kjører"], ["tidlegare", "tidligere"], ["draumelæreplassen", "drømmelæreplassen"], ["sjukepleiarar", "sykepleiere"]] },
   { type: "oppgave", tittel: "Oppgave 2a", tekst: ["Gjør rede for hovedsynet i leserinnlegget. Forklar hvordan avsenderen bruker etos, patos og logos for å påvirke mottakeren. Reflekter over hva som skal til for at flere unge velger og fullfører yrkesfag."],
     vurdering: ["hovedsynet", "bruken av appellformene", "refleksjonen", "eksempler og fagbegreper", "avsnitt og struktur", "variert språk og sammenheng", "rettskriving og tegnsetting"] },
-  { type: "vedlegg", id: "v3", sjanger: "Vedlegg til 2b: fortelling", tittel: "Matpakka", avsnitt: [
+  { type: "vedlegg", id: "v3", sjanger: "Vedlegg til 2b: fortelling", tittel: "Matpakka", bilde: { fil: "bilder/matboks.svg", alt: "Tegning: en matboks med brødskiver og en termos." },
+    avsnitt: [
     "Første dagen i brakka åpnet Yonas boksen sin. Lukten av krydret linsegryte fylte rommet. Fire brødskiver med brunost snudde seg mot ham, eller det var i hvert fall slik det kjentes.",
     "«Hva er det der?» spurte Terje.",
     "Yonas lukket lokket halvveis. «Bare mat.»",

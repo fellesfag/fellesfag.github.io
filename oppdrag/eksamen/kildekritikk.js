@@ -1,33 +1,37 @@
 window.EKSAMEN = { id: "kildekritikk",
 tittel: "Oppgavetype 2: Hvor troverdig er kilden?",
 intro: "Tre tekster om innleggssåler, med tre ulike avsendere. Hvem kan du stole på, og hvorfor?",
+bilde: { fil: "bilder/kildesjekk.svg", alt: "Tegning: en mobilskjerm med et innlegg, og en lupe med spørsmålstegn." },
 mal: ["Å kunne vurdere hvor troverdig en kilde er", "Å kunne sammenligne kilder og bruke eksempler fra dem", "Å kunne diskutere og begrunne vurderingene mine"],
 deler: [
 { tittel: "TONE", blokker: [
-  { type: "husk", tittel: "Fire spørsmål til hver kilde", punkter: [
-    "Troverdighet: Hvem står bak, og hva kan avsenderen om saken?",
-    "Objektivitet: Er avsenderen nøytral, eller vil noen tjene på at du tror det?",
-    "Nøyaktighet: Kan opplysningene kontrolleres? Står det hvor de kommer fra?",
-    "Egnethet: Svarer teksten på det du lurer på, og er den oppdatert?"] },
+  { type: "kort", tittel: "Fire spørsmål til hver kilde", kort: [
+    { ikon: "bilder/ikon/hvem.svg", tittel: "Troverdighet", tekst: "Hvem står bak, og hva kan avsenderen om saken?" },
+    { ikon: "bilder/ikon/vekt.svg", tittel: "Objektivitet", tekst: "Er avsenderen nøytral, eller vil noen tjene på at du tror det?" },
+    { ikon: "bilder/ikon/lupe.svg", tittel: "Nøyaktighet", tekst: "Kan opplysningene kontrolleres? Står det hvor de kommer fra?" },
+    { ikon: "bilder/ikon/blink.svg", tittel: "Egnethet", tekst: "Svarer teksten på det du lurer på, og er den oppdatert?" }] },
   { type: "sorter", id: "s1", q: "Hvilket kriterium handler spørsmålet om?", kategorier: ["Troverdighet", "Objektivitet", "Nøyaktighet", "Egnethet"], saker: [
     ["Hvem har skrevet teksten, og hva kan personen om saken?", 0],
     ["Tjener avsenderen penger på at du tror på innholdet?", 1],
     ["Kan påstandene kontrolleres, og er det oppgitt kilder?", 2],
     ["Svarer teksten på det du lurer på?", 3]] }] },
 { tittel: "Tre kilder", blokker: [
-  { type: "vedlegg", id: "v1", sjanger: "Vedlegg 1: innlegg i sosiale medier", tittel: "@verkstedvilde", avsnitt: [
+  { type: "vedlegg", id: "v1", sjanger: "Vedlegg 1: innlegg i sosiale medier", tittel: "@verkstedvilde", bilde: { fil: "bilder/innlegg.svg", alt: "Tegning: en mobilskjerm med et produktinnlegg, et hjerte og et prosenttegn." },
+    avsnitt: [
     "reklame | Ti timer på betonggulv, og beina mine kjennes helt nye!",
     "Gelsprett-sålen er den beste jeg har prøvd. Jeg går aldri på jobb uten. Alle bør ha den.",
     "30 % rabatt med koden VILDE30. Lenke i profilen."],
     kilde: "Øvingstekst generert av AI for Fellesfag. Konto, person og produkt er oppdiktet." },
-  { type: "vedlegg", id: "v2", sjanger: "Vedlegg 2: fagartikkel på nett", tittel: "Såler i vernesko: Dette bør du vite", avsnitt: [
+  { type: "vedlegg", id: "v2", sjanger: "Vedlegg 2: fagartikkel på nett", tittel: "Såler i vernesko: Dette bør du vite", bilde: { fil: "bilder/saale.svg", alt: "Tegning: en innleggssåle ved siden av en vernesko." },
+    avsnitt: [
     "Av Hanne Vik, fysioterapeut. Kunnskapsbanken for arbeidshelse. Oppdatert i mars 2026.",
     "En innleggssåle kan gjøre skoen mer behagelig, men virkningen varierer fra person til person.",
     "Bruker du vernesko, bør du velge en såle som produsenten har godkjent sammen med skoen. En annen såle kan påvirke beskyttelsen. Spør derfor produsenten eller forhandleren.",
     "Har du smerter som ikke går over, bør du snakke med lege eller fysioterapeut.",
     "Artikkelen bygger på to oversiktsartikler som er oppført nederst på siden."],
     kilde: "Øvingstekst generert av AI for Fellesfag. Organisasjonen og personen er oppdiktet." },
-  { type: "vedlegg", id: "v3", sjanger: "Vedlegg 3: testside på nett", tittel: "De 3 beste sålene for deg som står hele dagen", avsnitt: [
+  { type: "vedlegg", id: "v3", sjanger: "Vedlegg 3: testside på nett", tittel: "De 3 beste sålene for deg som står hele dagen", bilde: { fil: "bilder/toppliste.svg", alt: "Tegning: en seierspall med plassene 1, 2 og 3, og en stjerne over." },
+    avsnitt: [
     "Vi i SåleTesten har prøvd massevis av såler. Her er vinnerne!",
     "1. Gelsprett Pro fjerner all trøtthet i beina. Studier viser at 9 av 10 får det bedre.",
     "2. SkyStep Komfort er et godt kjøp for de fleste.",

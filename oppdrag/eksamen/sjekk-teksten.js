@@ -1,6 +1,7 @@
 window.EKSAMEN = { id: "sjekkteksten",
 tittel: "Sjekk teksten før du leverer",
 intro: "Struktur, språk og rettskriving teller i skriveoppgavene. Øv på å finne det du kan gjøre bedre, og bruk sjekklistene på egne tekster.",
+bilde: { fil: "bilder/sjekkliste.svg", alt: "Tegning: en sjekkliste der tre av fire punkter er krysset av." },
 mal: ["Å kunne dele en tekst i avsnitt med innledning, hoveddel og avslutning", "Å kunne variere språket og binde setningene sammen", "Å kunne rette egne feil i rettskriving og tegnsetting"],
 deler: [
 { tittel: "Avsnitt og struktur", blokker: [
@@ -11,7 +12,10 @@ deler: [
     ["«Alt i alt mener jeg at trygghet er et felles ansvar.»", 2]] },
   { type: "kryss", id: "k1", q: "Avsnittet handler om hørselvern, støy fra kappsaga og skader som ikke går over. Hvilken temasetning passer best?", valg: ["Hørselvern er viktig fordi støyen på jobb kan gi varige skader.", "Nå kommer et avsnitt.", "Kappsaga vår er blå og ganske ny."], riktig: [0], hvorfor: "Setningen sier hva hele avsnittet handler om." }] },
 { tittel: "Variert språk og sammenheng", blokker: [
-  { type: "husk", tittel: "Bytt ut «så» og «og så»", punkter: ["Rekkefølge: først, deretter, til slutt", "Årsak: fordi, derfor, dermed", "Motsetning: men, likevel, på den andre siden"] },
+  { type: "kort", tittel: "Bytt ut «så» og «og så»", kort: [
+    { ikon: "bilder/ikon/piler.svg", tittel: "Rekkefølge", tekst: "først, deretter, til slutt" },
+    { ikon: "bilder/ikon/fordi.svg", tittel: "Årsak", tekst: "fordi, derfor, dermed" },
+    { ikon: "bilder/ikon/mot.svg", tittel: "Motsetning", tekst: "men, likevel, på den andre siden" }] },
   { type: "kryss", id: "k2", q: "Hvilken versjon har best sammenheng?", valg: [
     "Vi målte opp veggen. Så kappet vi stenderne. Så var to for korte. Så måtte vi kappe nye.",
     "Først målte vi opp veggen, og deretter kappet vi stenderne. Fordi to ble for korte, måtte vi kappe nye.",

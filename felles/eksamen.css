@@ -40,6 +40,33 @@ textarea{resize:vertical}
 .pefboks textarea{margin-top:4px}
 .topp p.grunnlag{font-size:.9rem;border-top:1px solid #ffffff66;padding-top:8px;margin-top:14px}
 
+/* Bilder */
+.toppramme{display:flex;gap:24px;align-items:center}
+.topptekst{flex:1 1 320px;min-width:0}
+.bilde{margin:0}
+.bilde img{display:block;width:100%;height:auto;border-radius:14px}
+.bilde figcaption{font-size:.78rem;line-height:1.35;margin-top:6px;opacity:.85}
+.toppbilde{flex:0 1 290px}
+.toppbilde img{aspect-ratio:4/3;object-fit:cover;box-shadow:0 6px 18px #0003}
+@media(max-width:720px){.toppramme{display:block}.toppbilde{margin-top:18px}.toppbilde img{aspect-ratio:16/9}}
+.vedlegg .vedleggbilde{margin:12px 0 4px}
+.vedlegg .vedleggbilde img{aspect-ratio:16/9;object-fit:cover}
+.vedlegg .vedleggbilde figcaption{color:#566a70}
+.figurboks{margin:0 0 14px;background:#fff;border-radius:14px;padding:14px 16px}
+.figurboks img{border-radius:8px;max-height:430px;object-fit:contain}
+.figurboks figcaption{font-size:.92rem;margin-top:8px}
+.figurboks details{margin-top:8px;font-size:.95rem}
+.figurboks summary{cursor:pointer;color:#12525c;text-decoration:underline}
+.kortboks{margin:0 0 14px}
+.kortboks h3{margin:0 0 10px}
+.bildekort{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+.bildekort .kort{background:#fdf0d0;border-radius:14px;padding:14px 14px 16px;text-align:center}
+.bildekort .kort img{display:block;width:64px;height:64px;margin:0 auto 8px}
+.bildekort .kort strong{display:block;color:var(--farge);font-size:1.05rem}
+.bildekort .kort p{margin:5px 0 0;font-size:.95rem;line-height:1.4}
+.merkelapp{display:inline-block;margin-top:9px;background:var(--farge);color:#fff;border-radius:99px;padding:2px 12px;font-size:.82rem;font-weight:700}
+.kortbunn{margin:10px 0 0;font-size:.95rem}
+
 /* Reklamekampanje */
 .kampanje{margin:1.2rem 0}
 .kampanje h3{margin:0 0 .6rem}

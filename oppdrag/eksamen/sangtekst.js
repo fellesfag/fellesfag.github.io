@@ -1,15 +1,17 @@
 window.EKSAMEN = { id: "sangtekst",
 tittel: "Oppgavetype 1: Sangtekst og stemning",
 intro: "På eksamen kan den korte teksten være en sangtekst. Øv på å finne ut hva jeg-personen forteller, hvordan stemningen skapes, og hvordan en verselinje henger sammen med temaet.",
+bilde: { fil: "bilder/hodetelefoner.svg", alt: "Tegning: hodetelefoner omgitt av noter." },
 mal: ["Å kunne forklare hva jeg-personen i en sangtekst forteller om", "Å kunne vise hvordan et virkemiddel påvirker stemningen", "Å kunne knytte et tema til en bestemt verselinje"],
 deler: [
 { tittel: "Les sangteksten", blokker: [
-  { type: "husk", tittel: "Dette kan du se etter", punkter: [
-    "Vers og refreng: Hva gjentas, og hva forandrer seg?",
-    "Jeg-personen: Hvem snakker, og til hvem?",
-    "Stemning: Hvilken følelse sitter du igjen med?",
-    "Muntlig språk og dialekt: Hva gjør det med teksten?"] },
-  { type: "vedlegg", id: "v1", dikt: true, sjanger: "Sangtekst", tittel: "Lyset i gangen", avsnitt: [
+  { type: "kort", tittel: "Dette kan du se etter", kort: [
+    { ikon: "bilder/ikon/note.svg", tittel: "Vers og refreng", tekst: "Hva gjentas, og hva forandrer seg?" },
+    { ikon: "bilder/ikon/mikrofon.svg", tittel: "Jeg-personen", tekst: "Hvem snakker, og til hvem?" },
+    { ikon: "bilder/ikon/vaer.svg", tittel: "Stemning", tekst: "Hvilken følelse sitter du igjen med?" },
+    { ikon: "bilder/ikon/bobler.svg", tittel: "Muntlig språk", tekst: "Hva gjør dialekt og muntlige ord med teksten?" }] },
+  { type: "vedlegg", id: "v1", dikt: true, sjanger: "Sangtekst", tittel: "Lyset i gangen", bilde: { fil: "bilder/lys-i-gangen.svg", alt: "Tegning: en halvåpen dør med lys som faller ut i et mørkt rom." },
+    avsnitt: [
     "klokka mase sju over sju\næ slår ho av igjen\ndagen ligg som ei våt jakke\nover stolen ved senga",
     "dæm spør kordan det går\næ sir det går så bra\næ har øvd så lenge på det\nat æ nesten trur det sjøl",
     "men lyset står på i gangen\ndu har latt det stå\nlyset står på i gangen\nså æ finn veien når æ må",

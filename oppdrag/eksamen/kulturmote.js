@@ -1,10 +1,12 @@
 window.EKSAMEN = { id: "kulturmote",
 tittel: "Oppgavetype 2: Tolk et kulturmøte",
 intro: "En jente møter en skole som ikke har plass til språket hennes. Les, tolk og koble teksten til fornorskingspolitikken.",
+bilde: { fil: "bilder/to-bobler.svg", alt: "Tegning: to snakkebobler med hilsener på samisk og norsk." },
 mal: ["Å kunne beskrive et møte mellom kulturer i en skjønnlitterær tekst", "Å kunne tolke det møtet sier om holdninger, og vise det med sitater", "Å kunne reflektere over følger av fornorskingspolitikken"],
 deler: [
 { tittel: "Teksten", blokker: [
-  { type: "vedlegg", id: "v1", sjanger: "Fortelling", tittel: "Navnet", avsnitt: [
+  { type: "vedlegg", id: "v1", sjanger: "Fortelling", tittel: "Navnet", bilde: { fil: "bilder/klasserom.svg", alt: "Tegning: et klasserom med tavle, vindu og to pulter." },
+    avsnitt: [
     "Det luktet våt ull i klasserommet. Máret satt helt stille ytterst på benken. Hun hadde nye sko, og eadni hadde flettet håret hennes så stramt at det verket litt.",
     "Læreren leste navn fra en lang liste. «Marit», sa han. Ingen svarte. «Marit!» Nå så han rett på henne.",
     "Máret snudde seg for å se etter Marit. Bak henne var det bare veggen.",
@@ -24,7 +26,11 @@ deler: [
     ["«Ingen svarte.» «En gutt lo.»", 3, "Det skaper stillhet og spenning."]] },
   { type: "pef", id: "p1", q: "Hvilken holdning til samisk språk viser læreren?" }] },
 { tittel: "Fakta du kan bruke", blokker: [
-  { type: "husk", tittel: "Fire holdepunkter", punkter: ["1898: Wexelsenplakaten skjerpet kravet om norsk i skolen.", "1989: Sametinget åpnet.", "2023: Sannhets- og forsoningskommisjonen la fram rapporten sin.", "2024: Stortinget ba om unnskyldning for fornorskingspolitikken."] },
+  { type: "kort", tittel: "Fire holdepunkter", kort: [
+    { ikon: "bilder/ikon/lov.svg", tittel: "Wexelsenplakaten", tekst: "Kravet om norsk i skolen ble skjerpet.", merke: "1898" },
+    { ikon: "bilder/ikon/person.svg", tittel: "Sametinget", tekst: "Sametinget åpnet.", merke: "1989" },
+    { ikon: "bilder/ikon/bok.svg", tittel: "Kommisjonen", tekst: "Sannhets- og forsoningskommisjonen la fram rapporten sin.", merke: "2023" },
+    { ikon: "bilder/ikon/bobler.svg", tittel: "Unnskyldning", tekst: "Stortinget ba om unnskyldning for fornorskingspolitikken.", merke: "2024" }] },
   { type: "sorter", id: "s2", q: "Når skjedde det?", kategorier: ["1898", "1989", "2023", "2024"], saker: [
     ["Stortinget ba om unnskyldning.", 3], ["Wexelsenplakaten kom.", 0], ["Kommisjonen la fram rapporten.", 2], ["Sametinget åpnet.", 1]] },
   { type: "husk", tittel: "Pass på", tekst: "En skjønnlitterær tekst er diktet. Den kan vise hvordan noe kan ha opplevdes, men den er ikke bevis alene. Koble den til fakta." },

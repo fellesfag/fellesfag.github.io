@@ -1,14 +1,16 @@
 window.EKSAMEN = { id: "novelle",
 tittel: "Oppgavetype 2: Personer, miljø og generasjoner",
 intro: "Les en novelle på nynorsk. Finn ut hvordan personene og miljøet blir skildret, og tenk videre om møtet mellom to generasjoner.",
+bilde: { fil: "bilder/aapen-bok.svg", alt: "Tegning: en åpen bok." },
 mal: ["Å kunne forklare hvordan personer og miljø blir skildret i en novelle", "Å kunne tolke det som ikke blir sagt rett ut", "Å kunne reflektere over møter mellom generasjoner"],
 deler: [
 { tittel: "Les novellen", blokker: [
-  { type: "husk", tittel: "To måter å skildre på", punkter: [
-    "Direkte skildring: Fortelleren sier hvordan noen er.",
-    "Indirekte skildring: Vi må tolke det ut fra handlinger, replikker og ting.",
-    "Miljøskildring: Hvor og når det skjer, og hva vi kan se, høre og lukte."] },
-  { type: "vedlegg", id: "v1", nynorsk: true, sjanger: "Novelle", tittel: "Gjerdet", avsnitt: [
+  { type: "kort", tittel: "Tre måter å skildre på", kort: [
+    { ikon: "bilder/ikon/sitat.svg", tittel: "Direkte", tekst: "Fortelleren sier rett ut hvordan noen er." },
+    { ikon: "bilder/ikon/fot.svg", tittel: "Indirekte", tekst: "Vi må tolke det ut fra handlinger, replikker og ting." },
+    { ikon: "bilder/ikon/hus.svg", tittel: "Miljø", tekst: "Hvor og når det skjer, og hva vi kan se, høre og lukte." }] },
+  { type: "vedlegg", id: "v1", nynorsk: true, sjanger: "Novelle", tittel: "Gjerdet", bilde: { fil: "bilder/gjerde.svg", alt: "Tegning: et gjerde under bygging, med stolper, bord og et vater." },
+    avsnitt: [
     "Gunnar stod ved grensa då Mina kom med materiala. Han hadde på seg den brune strikkejakka, endå det var midt i juni.",
     "«Skal du setje det opp slik?» sa han.",
     "Mina svara ikkje. Ho la stolpane i graset, tre og tre, og tok fram vateret. Ho hadde sett ein film om korleis ein gjer det, to gonger.",

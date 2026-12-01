@@ -1,10 +1,12 @@
 window.EKSAMEN = { id: "ovingssett3",
 tittel: "Øvingssett 3: hele prøven",
 intro: "Sangtekst, tre kilder, en novelle og et møtereferat. Svar på oppgave 1, velg 2a eller 2b, og velg 3a eller 3b.",
+bilde: { fil: "bilder/kalender.svg", alt: "Tegning: en kalender med en dato ringet rundt og ordet frist under." },
 mal: ["Å kunne løse alle tre oppgavetypene på egen hånd", "Å kunne velge oppgave og planlegge svaret før du skriver", "Å kunne forbedre teksten ut fra vurderingspunktene"],
 deler: [
 { tittel: "Oppgave 1", blokker: [
-  { type: "vedlegg", id: "v1", dikt: true, nynorsk: true, sjanger: "Sangtekst", tittel: "Siste buss", avsnitt: [
+  { type: "vedlegg", id: "v1", dikt: true, nynorsk: true, sjanger: "Sangtekst", tittel: "Siste buss", bilde: { fil: "bilder/buss-vindu.svg", alt: "Tegning: et bussvindu med regndråper og gule lys fra byen utenfor." },
+    avsnitt: [
     "bakarste sete, siste buss\nruta mi er våt av regn\nbyen glir forbi i gult\nog ingen veit eg er på veg",
     "køyr ikkje forbi\nkøyr ikkje forbi\ndet lyser frå eit vindauge\nder nokon ventar enno",
     "eg har skrive hundre meldingar\nog sletta alle saman\ntommelen er modigast\nnår han ikkje trykkjer send",
@@ -17,25 +19,29 @@ deler: [
   { type: "skriv", id: "a3", q: "1c)", rader: 5, ord: "omtrent 50–100 ord" }] },
 { tittel: "Oppgave 2", blokker: [
   { type: "husk", tittel: "Velg én", tekst: "Svar på enten 2a eller 2b. Skriv omtrent 600 ord." },
-  { type: "vedlegg", id: "v2", sjanger: "Til 2a, vedlegg 1: innlegg i sosiale medier", tittel: "@snekker_sander", avsnitt: [
+  { type: "vedlegg", id: "v2", sjanger: "Til 2a, vedlegg 1: innlegg i sosiale medier", tittel: "@snekker_sander", bilde: { fil: "bilder/innlegg.svg", alt: "Tegning: en mobilskjerm med et produktinnlegg, et hjerte og et prosenttegn." },
+    avsnitt: [
     "annonse | Byttet til VoltMax i høst, og jeg ser meg ikke tilbake!",
     "Batteriet varer evig. Kaste bort penger på noe annet? Ikke jeg.",
     "Følg lenken og få en ekstra lader på kjøpet."],
     kilde: "Øvingstekst generert av AI for Fellesfag. Konto, person og merke er oppdiktet." },
-  { type: "vedlegg", id: "v3", sjanger: "Til 2a, vedlegg 2: forbrukerartikkel", tittel: "Slik får batteriene lengre levetid", avsnitt: [
+  { type: "vedlegg", id: "v3", sjanger: "Til 2a, vedlegg 2: forbrukerartikkel", tittel: "Slik får batteriene lengre levetid", bilde: { fil: "bilder/batteri.svg", alt: "Tegning: en batteridrill med batteripakke og et lynsymbol." },
+    avsnitt: [
     "Av Jon Eide, rådgiver. Forbrukerhjørnet for verktøy. Oppdatert i januar 2026.",
     "Hvor lenge et batteri varer, kommer an på verktøyet, jobben, temperaturen og hvor gammelt batteriet er.",
     "Følg bruksanvisningen, bruk laderen produsenten anbefaler, og slutt å bruke et batteri som er skadet.",
     "Vi har ikke testet merkene mot hverandre. Rådene bygger på bruksanvisninger fra flere produsenter."],
     kilde: "Øvingstekst generert av AI for Fellesfag. Nettstedet og personen er oppdiktet." },
-  { type: "vedlegg", id: "v4", sjanger: "Til 2a, vedlegg 3: butikkside", tittel: "Topplisten: Markedets beste batteri", avsnitt: [
+  { type: "vedlegg", id: "v4", sjanger: "Til 2a, vedlegg 3: butikkside", tittel: "Topplisten: Markedets beste batteri", bilde: { fil: "bilder/toppliste.svg", alt: "Tegning: en seierspall med plassene 1, 2 og 3, og en stjerne over." },
+    avsnitt: [
     "VoltMax 5.0 er best i alle tester. Dobbelt så sterkt som konkurrentene!",
     "Over 10 000 fornøyde håndverkere kan ikke ta feil.",
     "Legg i handlekurven nå. Begrenset antall."],
     kilde: "Øvingstekst generert av AI for Fellesfag. Butikken, merket og tallene er oppdiktet." },
   { type: "oppgave", tittel: "Oppgave 2a", tekst: ["De tre vedleggene handler om batteriverktøy. Skriv en tekst der du diskuterer hvor troverdige de tre kildene er, og begrunn vurderingene dine."],
     vurdering: ["om du viser at du kan vurdere troverdigheten til kilder", "relevante eksempler fra vedleggene", "fagbegreper og fagspråk", "avsnitt og klar struktur", "variert språk og sammenheng", "rettskriving og tegnsetting"] },
-  { type: "vedlegg", id: "v5", sjanger: "Vedlegg til 2b: novelle", tittel: "Termosen", avsnitt: [
+  { type: "vedlegg", id: "v5", sjanger: "Vedlegg til 2b: novelle", tittel: "Termosen", bilde: { fil: "bilder/termos.svg", alt: "Tegning: en grønn termos på en benk, med en kopp ved siden av." },
+    avsnitt: [
     "Arne satt alltid på den samme stolen, den med gaffateip over revnen i setet. Han hadde en grønn termos som var eldre enn meg. Hver dag klokka halv tolv skrudde han av korken og sa:",
     "«Kaffe?»",
     "Hver dag sa jeg nei takk og satte proppene i ørene.",

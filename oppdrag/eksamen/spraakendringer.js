@@ -1,10 +1,12 @@
 window.EKSAMEN = { id: "spraakendringer",
 tittel: "Oppgavetype 2: Engelsk i norsk",
 intro: "Deadline eller frist? Les om en uenighet på en arbeidsplass, og øv på å gjøre rede for en debatt og veie fordeler mot ulemper.",
+bilde: { fil: "bilder/frist-deadline.svg", alt: "Tegning: to snakkebobler med ordene frist og deadline." },
 mal: ["Å kunne gjøre rede for ulike syn i en språkdebatt", "Å kunne bruke fagbegreper om språkendring", "Å kunne reflektere over fordeler og ulemper med eksempler og kilder"],
 deler: [
 { tittel: "Les artikkelen", blokker: [
-  { type: "vedlegg", id: "v1", sjanger: "Nyhetsartikkel", tittel: "– Hva skjedde med ordet «frist»?", avsnitt: [
+  { type: "vedlegg", id: "v1", sjanger: "Nyhetsartikkel", tittel: "– Hva skjedde med ordet «frist»?", bilde: { fil: "bilder/avis.svg", alt: "Tegning: en avisforside med overskrift og spalter." },
+    avsnitt: [
     "På Bjørkli Mek går praten like gjerne på engelsk som på norsk. Faglæreren synes det har gått for langt. Lærlingen mener hun overdriver.",
     "– Når jeg hører at noe må fikses «asap før deadline», lurer jeg på hva som skjedde med ordet «frist», sier faglærer Liv Aasen.",
     "Aasen er ikke imot engelsk. Elevene trenger språket når de leser bruksanvisninger og samarbeider med folk fra andre land. Det hun reagerer på, er engelske ord som skyver ut norske ord vi allerede har.",

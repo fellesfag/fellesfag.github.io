@@ -7,6 +7,7 @@ const BORD = tegning('<g fill="#8a5a2b"><rect x="55" y="78" width="130" height="
 window.EKSAMEN = { id: "reklamekampanje",
 tittel: "Oppgavetype 2: Reklamekampanje",
 intro: "En kampanje snakker med bilder, farger og ord på én gang. Finn ut hva bedriften vil, og hvordan den prøver å få deg med.",
+bilde: { fil: "bilder/reklametavle.svg", alt: "Tegning: en stor reklametavle ved en veg." },
 mal: ["Å kunne forklare formålet med en kampanje", "Å kunne vise hvordan bilde og tekst bruker etos, patos og logos", "Å kunne reflektere over hvordan appellformene kan påvirke mottakeren"],
 deler: [
 { tittel: "Se på kampanjen", blokker: [

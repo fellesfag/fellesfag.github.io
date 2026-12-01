@@ -1,6 +1,7 @@
 window.EKSAMEN = { id: "spraakverksted",
 tittel: "Språkverkstedet",
 intro: "Rettskriving, tegnsetting, sitater og sammenheng teller i de lange svarene. Her skrur du språket sammen.",
+bilde: { fil: "bilder/blyant-nokkel.svg", alt: "Tegning: en blyant og en skiftenøkkel, med bokstavene Aa og tegnene punktum, komma og spørsmålstegn." },
 mal: ["Å kunne sitere ryddig og skrive en enkel kildeliste", "Å kunne binde sammen setninger med passende bindeord", "Å kunne rette vanlige feil med komma, og/å, da/når og orddeling"],
 deler: [
 { tittel: "Sitater og kilder", blokker: [

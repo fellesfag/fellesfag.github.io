@@ -1,6 +1,7 @@
 window.EKSAMEN = { id: "referat",
 tittel: "Oppgavetype 3: Møtereferat",
 intro: "Et referat forteller kort og saklig hva et møte handlet om, og hva som ble bestemt. Øv på sjangeren før du skriver et helt referat.",
+bilde: { fil: "bilder/mote.svg", alt: "Tegning: tre personer rundt et bord med papir, blyant og kaffekopper." },
 mal: ["Å kunne sette opp et referat med de faste opplysningene", "Å kunne skrive saklig, uten egne meninger", "Å kunne gjengi hva som ble sagt og bestemt i hver sak"],
 deler: [
 { tittel: "Sjangerkravene", blokker: [
@@ -22,7 +23,8 @@ deler: [
     ["Hva som ble sagt og bestemt om verktøyet", 1],
     ["Tidspunkt for neste møte og navn på rollen til referenten", 2]] }] },
 { tittel: "Møtet du skal skrive fra", blokker: [
-  { type: "vedlegg", id: "v1", sjanger: "Møteinnkalling", tittel: "Oppstartsmøte på ny byggeplass", avsnitt: [
+  { type: "vedlegg", id: "v1", sjanger: "Møteinnkalling", tittel: "Oppstartsmøte på ny byggeplass", bilde: { fil: "bilder/kalender.svg", alt: "Tegning: en kalender med en dato ringet rundt." },
+    avsnitt: [
     "Dato: mandag 11. januar. Sted: brakke 2. Klokka: 07.00.",
     "1. Basen ønsker velkommen",
     "2. Framdriften den første uka",

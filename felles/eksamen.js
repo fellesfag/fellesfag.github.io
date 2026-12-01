@@ -1,7 +1,9 @@
 // ØVINGER TIL SKRIFTLIG EKSAMEN («Robust til eksamen»)
 // Innholdet ligger i en egen fil per side (window.EKSAMEN) i oppdrag/eksamen/.
 // En side har "deler". Hver del har en liste med "blokker" av typene:
-//   husk, vedlegg, plakater, oppgave, kryss, sorter, farge, fyll, skriv, pef, sjekk
+//   husk, kort, figur, vedlegg, plakater, oppgave, kryss, sorter, farge, fyll, skriv, pef, sjekk
+// Bilder: E.bilde gir toppbilde, og vedlegg kan ha "bilde". Begge er {fil, alt, kilde}.
+// Foto er hentet fra Wikimedia Commons. Da MÅ "kilde" ha fotograf og lisens.
 // Alle blokker som lagrer svar, må ha en unik "id". Ikke endre id etter at elever har begynt.
 (() => {
 const E = window.EKSAMEN;
@@ -18,11 +20,20 @@ const antallOrd = s => (s.trim().match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/g
 const norm = s => s.toLowerCase().replace(/[.!?;:«»"]/g, " ").replace(/\s+/g, " ").trim();
 
 let kryssNr = 0; // roterer svaralternativene, så riktig svar ikke alltid står på samme plass
+// Bilde med alt-tekst og en kildelinje under. b = {fil, alt, kilde}
+const bilde = (b, klasse) => lag("figure", { class: "bilde " + klasse },
+  lag("img", { src: b.fil, alt: b.alt, loading: "lazy" }),
+  ...(b.kilde ? [lag("figcaption", {}, b.kilde)] : []));
+
 const main = document.getElementById("side");
-main.append(lag("div", { class: "topp" }, lag("div", { class: "ramme" },
+const harFoto = JSON.stringify(E).includes(".jpg");
+const toppramme = lag("div", { class: "ramme toppramme" }, lag("div", { class: "topptekst" },
   lag("a", { href: "../../index.html#/norsk/robust-til-eksamen" }, "← Robust til eksamen"),
   lag("h1", {}, E.tittel), lag("p", {}, E.intro),
-  lag("p", { class: "grunnlag" }, "Treningen er laget ut fra tidligere gitte eksamensoppgaver. De nye tekstene du øver på, er generert av kunstig intelligens (AI)."))));
+  lag("p", { class: "grunnlag" }, "Treningen er laget ut fra tidligere gitte eksamensoppgaver. De nye tekstene du øver på, og tegningene, er laget med kunstig intelligens (AI)."
+    + (harFoto ? " Fotografiene er hentet fra Wikimedia Commons. Fotograf og lisens står under hvert foto." : ""))));
+if (E.bilde) toppramme.append(bilde(E.bilde, "toppbilde"));
+main.append(lag("div", { class: "topp" }, toppramme));
 const ramme = lag("div", { class: "ramme" });
 main.append(ramme);
 ramme.append(lag("section", { class: "mal-boks", "aria-label": "Mål" }, lag("h2", {}, "Mål"),
@@ -37,8 +48,24 @@ const TYPER = {
     boks.append(lag("div", { class: "husk" }, lag("strong", {}, b.tittel || "Husk"),
       ...(b.tekst ? [lag("p", {}, b.tekst)] : []), ...(b.punkter ? [lag("ul", {}, ...b.punkter.map(x => lag("li", {}, x)))] : [])));
   },
+  kort(b, boks) { // korte kort med ikon, i stedet for en lang punktliste
+    boks.append(lag("div", { class: "kortboks" }, ...(b.tittel ? [lag("h3", {}, b.tittel)] : []),
+      lag("div", { class: "bildekort" }, ...b.kort.map(k => lag("div", { class: "kort" },
+        lag("img", { src: k.ikon, alt: "", "aria-hidden": "true", loading: "lazy" }),
+        lag("strong", {}, k.tittel), ...(k.tekst ? [lag("p", {}, k.tekst)] : []),
+        ...(k.merke ? [lag("span", { class: "merkelapp" }, k.merke)] : [])))),
+      ...(b.tekst ? [lag("p", { class: "kortbunn" }, b.tekst)] : [])));
+  },
+  figur(b, boks) { // fagtegning. "navn" er fasiten til tallene i tegningen
+    const f = lag("figure", { class: "figurboks" }, bilde(b, "figurbilde"));
+    if (b.navn) f.append(lag("details", {}, lag("summary", {}, "Vis hva tallene i tegningen er"),
+      lag("ol", {}, ...b.navn.map(n => lag("li", {}, n)))));
+    if (b.tekst) f.append(lag("figcaption", {}, b.tekst));
+    boks.append(f);
+  },
   vedlegg(b, boks) {
     const f = lag("figure", { class: "vedlegg" + (b.dikt ? " dikt" : "") }, lag("figcaption", {}, lag("span", {}, b.sjanger), lag("h3", {}, b.tittel)),
+      ...(b.bilde ? [bilde(b.bilde, "vedleggbilde")] : []),
       ...b.avsnitt.map(a => lag("p", b.nynorsk ? { lang: "nn" } : {}, a)), lag("p", { class: "kilde" }, b.kilde || "Øvingstekst generert av AI for Fellesfag. Personer og hendelser er oppdiktet."));
     if (b.ord) f.append(lag("details", {}, lag("summary", {}, "Ordforklaringer"), lag("dl", {}, ...b.ord.flatMap(([o, t]) => [lag("dt", {}, o), lag("dd", {}, t)]))));
     boks.append(f);

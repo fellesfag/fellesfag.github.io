@@ -1,6 +1,7 @@
 window.EKSAMEN = { id: "reflekter",
 tittel: "Oppgavetype 3: Reflekter ut fra erfaringer",
 intro: "Her får du ingen vedlegg. Bruk det du har opplevd i verksted og praksis, og vis at du kan tenke videre om det.",
+bilde: { fil: "bilder/tenke.svg", alt: "Tegning: en person med hjelm og en tankeboble med spørsmålene Hva skjedde? og Hvorfor?" },
 mal: ["Å kunne skille mellom å fortelle, forklare og reflektere", "Å kunne bruke egne erfaringer som eksempler i en tekst", "Å kunne veie fordeler og ulemper mot hverandre"],
 deler: [
 { tittel: "God fagarbeider", blokker: [
@@ -14,10 +15,10 @@ deler: [
     ["Møte presis", 2]] },
   { type: "skriv", id: "t1", q: "Skriv ned to kunnskaper og to ferdigheter du trenger i yrket ditt.", rader: 5 }] },
 { tittel: "Fortelle, forklare, reflektere", blokker: [
-  { type: "husk", tittel: "Tre trinn", punkter: [
-    "Fortelle: Hva skjedde?",
-    "Forklare: Hvorfor skjedde det?",
-    "Reflektere: Hva betyr det? Kan det ses fra flere sider? Hva har du kommet fram til?"] },
+  { type: "kort", tittel: "Tre trinn", kort: [
+    { ikon: "bilder/ikon/bok.svg", tittel: "Fortelle", tekst: "Hva skjedde?", merke: "1" },
+    { ikon: "bilder/ikon/tannhjul.svg", tittel: "Forklare", tekst: "Hvorfor skjedde det?", merke: "2" },
+    { ikon: "bilder/ikon/hode.svg", tittel: "Reflektere", tekst: "Hva betyr det? Kan det ses fra flere sider? Hva har du kommet fram til?", merke: "3" }] },
   { type: "sorter", id: "s2", q: "Hvilket trinn er dette?", kategorier: ["Forteller", "Forklarer", "Reflekterer"], saker: [
     ["«Jeg kappet fire bord for korte.»", 0],
     ["«Det skjedde fordi jeg leste av feil mål på tegningen.»", 1],

@@ -1,18 +1,19 @@
 window.EKSAMEN = { id: "lesogsvar",
 tittel: "Oppgavetype 1: Les og svar",
 intro: "Tre korte tekster: et dikt, en reklame og et romanutdrag. Les nøye, svar presist og bevis det med teksten.",
+bilde: { fil: "bilder/lupe-tekst.svg", alt: "Tegning: et ark med tekst og en lupe over." },
 mal: ["Å kunne forklare kort hva en ukjent tekst handler om", "Å kunne finne virkemidler og forklare hva de gjør i teksten", "Å kunne bruke korte sitater med anførselstegn i hele setninger"],
 deler: [
 { tittel: "Oppskriften", blokker: [
-  { type: "husk", tittel: "Slik løser du oppgavetype 1", punkter: [
-    "Les vedlegget nøye, gjerne to ganger.",
-    "Les spørsmålene og strek under verbene.",
-    "Svar i hele setninger, og bare på det du blir spurt om.",
-    "Til sammen skal 1a, 1b og 1c være på 150–300 ord. Det er omtrent 50–100 ord på hvert svar.",
-    "Ber en deloppgave om et bestemt antall setninger, følger du det og skriver mer i de andre svarene.",
-    "Vis det med et eksempel fra teksten. Sett sitatet i « »."] }] },
+  { type: "kort", tittel: "Slik løser du oppgavetype 1", kort: [
+    { ikon: "bilder/ikon/lupe.svg", tittel: "Les to ganger", tekst: "Les vedlegget nøye før du ser på spørsmålene." },
+    { ikon: "bilder/ikon/avsnitt.svg", tittel: "Strek under verbene", tekst: "Verbet sier hva du skal gjøre: gjøre rede for, forklare, vise." },
+    { ikon: "bilder/ikon/sitat.svg", tittel: "Vis med eksempel", tekst: "Svar i hele setninger, og sett sitatet i « »." },
+    { ikon: "bilder/ikon/klokke.svg", tittel: "150–300 ord", tekst: "Omtrent 50–100 ord på hvert av svarene 1a, 1b og 1c." }],
+    tekst: "Ber en deloppgave om et bestemt antall setninger, følger du det og skriver mer i de andre svarene." }] },
 { tittel: "Dikt", blokker: [
-  { type: "vedlegg", id: "v1", dikt: true, sjanger: "Dikt", tittel: "Morgenskift", avsnitt: [
+  { type: "vedlegg", id: "v1", dikt: true, sjanger: "Dikt", tittel: "Morgenskift", bilde: { fil: "bilder/brakke-morgen.svg", alt: "Tegning: en brakke og en gravemaskin i morgenlys." },
+    avsnitt: [
     "Brakka sover.\nVinduene har ikke åpnet øynene.\nKaffetrakteren hoster dagen i gang.",
     "Ute står gravemaskinen\nmed bøyd nakke\nog venter.",
     "Første uka.\nHjelmen er for stor.\nHanskene er for stive.",
@@ -22,7 +23,8 @@ deler: [
   { type: "skriv", id: "t1", q: "1a) Forklar kort hva diktet handler om. Bruk to til tre setninger.", rader: 3, startere: ["Diktet handler om", "Jeg-personen"] },
   { type: "pef", id: "p1", q: "1b) Hvordan blir jeg-personen skildret?" }] },
 { tittel: "Reklame", blokker: [
-  { type: "vedlegg", id: "v2", sjanger: "Reklame", tittel: "Kalde fingre? Ikke med Nordvott.", avsnitt: [
+  { type: "vedlegg", id: "v2", sjanger: "Reklame", tittel: "Kalde fingre? Ikke med Nordvott.", bilde: { fil: "bilder/hanske.svg", alt: "Tegning: en arbeidshanske omgitt av snøfnugg." },
+    avsnitt: [
     "Nordvott arbeidshansker har fôr i tre lag og forsterket grep.",
     "«Jeg har brukt dem på stillaset hele vinteren», sier Jonas, forskalingssnekker i 14 år.",
     "Du bygger landet. Vi holder hendene dine varme.",
@@ -33,7 +35,8 @@ deler: [
     ["«Du bygger landet.»", 1, "Spiller på stolthet."]] },
   { type: "pef", id: "p2", q: "Velg ett virkemiddel i reklamen. Hvordan skal det få deg til å kjøpe?" }] },
 { tittel: "Romanutdrag", blokker: [
-  { type: "vedlegg", id: "v3", sjanger: "Romanutdrag", tittel: "Skuffen", avsnitt: [
+  { type: "vedlegg", id: "v3", sjanger: "Romanutdrag", tittel: "Skuffen", bilde: { fil: "bilder/skuffe.svg", alt: "Tegning: en skuff av tre på en høvelbenk, med en klokke på veggen." },
+    avsnitt: [
     "Amir ble stående i døråpningen. Det var ingen andre i verkstedet ennå. Høvelbenkene sto på rekke, og sagflisen lå som et tynt teppe over gulvet. Han kjente lukten av furu og trakk den langt ned i lungene.",
     "På benk nummer fire lå skuffen han hadde laget i går. Hjørnet gapte. Han hadde sagt til læreren at den var ferdig.",
     "Han tok den opp. Veide den i hånda. Klokka over døra tikket høyt, nesten sint. Tjue minutter til de andre kom.",

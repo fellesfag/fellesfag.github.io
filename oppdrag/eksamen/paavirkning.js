@@ -1,10 +1,12 @@
 window.EKSAMEN = { id: "paavirkning",
 tittel: "Oppgavetype 2: Hovedsyn og appellformer",
 intro: "Les et leserinnlegg på nynorsk. Finn hva avsenderen vil, avslør hvordan hun overbeviser, og skriv din egen analyse.",
+bilde: { fil: "bilder/megafon.svg", alt: "Tegning: en megafon med lydbølger." },
 mal: ["Å kunne forklare hovedsynet i et leserinnlegg med egne ord", "Å kunne vise etos, patos og logos med sitater", "Å kunne skrive en tekst med innledning, hoveddel og avslutning"],
 deler: [
 { tittel: "Teksten", blokker: [
-  { type: "vedlegg", id: "v1", nynorsk: true, sjanger: "Leserinnlegg", tittel: "Vi treng meir enn gode ord", avsnitt: [
+  { type: "vedlegg", id: "v1", nynorsk: true, sjanger: "Leserinnlegg", tittel: "Vi treng meir enn gode ord", bilde: { fil: "bilder/avis.svg", alt: "Tegning: en avisforside med overskrift og spalter." },
+    avsnitt: [
     "Kvar haust spør elevar på yrkesfag om det same: Får eg læreplass? Eg heiter Ada, eg er 17 år og går Vg2 anleggsteknikk. Til våren skal eg søkje, og eg er ikkje den einaste i klassen som ligg vaken om natta.",
     "Kommunen vår seier at han satsar på ungdom. Då må han vise det i handling. I år byggjer kommunen ny skule, ny gang- og sykkelveg og nytt vassverk. Berre i klassen min er vi tolv herifrå, men det finst berre tre lærlingar på desse prosjekta. Reknestykket går ikkje opp.",
     "Eg har vore utplassert hos ein entreprenør i seks veker. Der lærte eg meir om grøfter og maskinar enn eg kunne ha lese meg til. Eg lærte òg at ein god instruktør kan få ein usikker sekstenåring til å tru på seg sjølv.",
@@ -17,7 +19,10 @@ deler: [
   { type: "kryss", id: "k1", q: "Hva er hovedsynet?", valg: ["Elever på yrkesfag bør studere lenger", "Kommunen må kreve flere lærlinger i store byggeprosjekter", "Det bygges for mye i kommunen"], riktig: [1], hvorfor: "Resten av teksten støtter dette synet." },
   { type: "skriv", id: "t1", q: "Gjør rede for hovedsynet med egne ord, og nevn tittel, avsender og sjanger.", rader: 4, startere: ["I leserinnlegget «", "Avsenderen mener at", "Hun begrunner dette med at"] }] },
 { tittel: "Avslør grepene", blokker: [
-  { type: "husk", tittel: "Appellformene", punkter: ["Etos: Hvorfor skal vi stole på avsenderen?", "Patos: Hvilke følelser vekker teksten?", "Logos: Hvilke fakta, tall og grunner appellerer til fornuften?"] },
+  { type: "kort", tittel: "Appellformene", kort: [
+    { ikon: "bilder/ikon/etos.svg", tittel: "Etos", tekst: "Hvorfor skal vi stole på avsenderen?" },
+    { ikon: "bilder/ikon/patos.svg", tittel: "Patos", tekst: "Hvilke følelser vekker teksten?" },
+    { ikon: "bilder/ikon/logos.svg", tittel: "Logos", tekst: "Hvilke fakta, tall og grunner appellerer til fornuften?" }] },
   { type: "sorter", id: "s1", q: "Etos, patos eller logos?", kategorier: ["Etos", "Patos", "Logos"], saker: [
     ["«Eg heiter Ada, eg er 17 år og går Vg2 anleggsteknikk.»", 0, "Hun viser at saken angår henne selv."],
     ["«ikkje den einaste i klassen som ligg vaken om natta»", 1, "Vi kjenner uroen."],

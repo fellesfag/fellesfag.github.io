@@ -64,6 +64,8 @@ ul{list-style:none;margin:0;padding:0}
 .liste li{position:relative;display:flex;gap:20px;align-items:flex-start;background:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px}
 .liste li:hover{box-shadow:0 0 0 2px var(--farge)}
 .liste h2{margin:0;font-size:1.3rem}.liste p{margin:4px 0 0}
+.minirute{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}
+.liste img.mini{display:block;width:120px;height:80px;object-fit:cover;border-radius:12px;background:#f4ead9}
 .liste h2 a{color:var(--farge)}
 .gruppe{margin:36px 0 12px;font-size:1.45rem;line-height:1.25;color:var(--farge)}
 .liste h2 a::after{content:"";position:absolute;inset:0;border-radius:16px}
@@ -107,6 +109,8 @@ footer{background:var(--dyp);color:#fff;padding:28px 0;font-size:.95rem}
   .banner:has(.tegn) h1,.banner:has(.tegn) p{max-width:52ch}
   .banner.forside{--bilde:220px;padding-top:32px;padding-bottom:190px}
   .liste li{flex-direction:column;gap:10px}
+  .minirute{flex-direction:row;align-items:center;gap:12px;align-self:stretch}
+  .liste img.mini{width:96px;height:64px}
   .innledning{grid-template-columns:minmax(0,1fr);gap:12px}
 }
 @media (prefers-reduced-motion:reduce){.kort{transition:none}.kort:hover{translate:none}}

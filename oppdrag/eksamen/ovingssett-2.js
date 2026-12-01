@@ -9,10 +9,12 @@ const SYKKELEN = rute(sykkel(55, 125, 34));
 window.EKSAMEN = { id: "ovingssett2",
 tittel: "Øvingssett 2: hele prøven",
 intro: "Et nytt helt sett, bygd opp som eksamen. Svar på oppgave 1, velg 2a eller 2b, og velg 3a eller 3b.",
+bilde: { fil: "bilder/kalender.svg", alt: "Tegning: en kalender med en dato ringet rundt og ordet frist under." },
 mal: ["Å kunne løse alle tre oppgavetypene på egen hånd", "Å kunne velge oppgave og planlegge svaret før du skriver", "Å kunne forbedre teksten ut fra vurderingspunktene"],
 deler: [
 { tittel: "Oppgave 1", blokker: [
-  { type: "vedlegg", id: "v1", dikt: true, nynorsk: true, sjanger: "Dikt", tittel: "Etter skiftet", avsnitt: [
+  { type: "vedlegg", id: "v1", dikt: true, nynorsk: true, sjanger: "Dikt", tittel: "Etter skiftet", bilde: { fil: "bilder/lasteplan.svg", alt: "Tegning: to kaffekopper på lasteplanet til en bil." },
+    avsnitt: [
     "du spør ikkje\nkorleis det går",
     "du set to koppar\npå lasteplanet\nog dyttar den eine\nmot meg",
     "dei andre ringjer\nsnakkar fort\nlovar mykje",
@@ -27,7 +29,8 @@ deler: [
   { type: "skriv", id: "a3", q: "1c) To virkemidler og virkningen av dem", rader: 6, ord: "omtrent 50–100 ord" }] },
 { tittel: "Oppgave 2", blokker: [
   { type: "husk", tittel: "Velg én", tekst: "Svar på enten 2a eller 2b. Skriv omtrent 600 ord." },
-  { type: "vedlegg", id: "v2", sjanger: "Vedlegg til 2a: nyhetsartikkel", tittel: "– Jeg sier «jeg» på jobb og «æ» hjemme", avsnitt: [
+  { type: "vedlegg", id: "v2", sjanger: "Vedlegg til 2a: nyhetsartikkel", tittel: "– Jeg sier «jeg» på jobb og «æ» hjemme", bilde: { fil: "bilder/dialekt.svg", alt: "Tegning: en byggekran med to snakkebobler, en med ordet jeg og en med ordet æ." },
+    avsnitt: [
     "Da Sondre flyttet sørover for å få læreplass, tok det bare noen uker før han begynte å snakke annerledes på byggeplassen.",
     "– Jeg ble lei av å gjenta meg selv. Når kranføreren ikke forstår deg på radioen, kan det bli farlig, sier lærlingen.",
     "Hjemme slår han over til dialekten igjen. Han mener at han ikke har mistet noe, men fått en ekstra måte å snakke på.",
