@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museumsskilt – til håndskrift</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+</style>
+
+<style>@page{size:794px 1123px;margin:0}html,body{margin:0}@media screen{body{background:#d9d6cf;padding:24px;display:flex;justify-content:center}#root>div{box-shadow:0 2px 12px rgba(0,0,0,.25)}}@media print{body{padding:0;background:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+</head>
+<body>
+<template id="tpl">
+
+<div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 40px; display: flex; flex-direction: column; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif">
+  <template data-sc-for list="{{ signs }}" as="s" hint-placeholder-count="2">
+    <div style="flex: 1 1 0; min-height: 0; box-sizing: border-box; padding: 20px 4px; border-bottom: {{ s.cut }}; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; gap: 16px; border-bottom: 2px solid #1a1a1a; padding-bottom: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #444444">
+        <div>Språkmuseet 2127 · Rom ____</div>
+        <div>Gjenstand nr. ____</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #555555">Navn på gjenstanden</div>
+        <div style="height: 40px; border-bottom: 1.5px solid #1a1a1a"></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #555555">Opphav</div><div style="height: 26px; border-bottom: 1px solid #555555"></div></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #555555">Periode</div><div style="height: 26px; border-bottom: 1px solid #555555"></div></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #555555">Kurator</div><div style="height: 26px; border-bottom: 1px solid #555555"></div></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1; min-height: 0">
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #555555">Tekst (maks 60 ord)</div>
+        <template data-sc-for list="{{ lines }}" as="l" hint-placeholder-count="6">
+          <div style="height: 30px; border-bottom: 1px solid #8a8a8a; flex-shrink: 0"></div>
+        </template>
+      </div>
+      <div style="font-size: 12px; color: #444444">Kilde: ______________________________________________</div>
+    </div>
+  </template>
+</div>
+</template>
+<div id="root"></div>
+<script>
+class DCLogic{constructor(){this.props={};this.state={}}setState(s){Object.assign(this.state,s)}forceUpdate(){}}
+
+class Component extends DCLogic {
+renderVals() {
+return {
+  signs: [{ cut: '1.5px dashed #777777' }, { cut: 'none' }],
+  lines: [1,2,3,4,5,6]
+};
+}
+}
+
+(function(){
+ const vals=new Component().renderVals?.()||{};
+ const get=(sc,p)=>p.trim().split('.').reduce((o,k)=>o==null?undefined:o[k],sc);
+ const sub=(s,sc)=>s.replace(/\{\{\s*([\w.$]+)\s*\}\}/g,(_,p)=>{const v=get(sc,p);return v==null?'':String(v)});
+ const whole=(s,sc)=>{const m=s&&s.match(/^\s*\{\{\s*([\w.$]+)\s*\}\}\s*$/);return m?get(sc,m[1]):s};
+ function walk(node,sc){
+  for(const ch of [...node.childNodes]){
+   if(ch.nodeType===3){ch.nodeValue=sub(ch.nodeValue,sc);continue}
+   if(ch.nodeType!==1)continue;
+   if(ch.tagName==='TEMPLATE'&&ch.hasAttribute('data-sc-for')){
+    const list=whole(ch.getAttribute('list'),sc)||[];const as=ch.getAttribute('as')||'item';
+    const frag=document.createDocumentFragment();
+    list.forEach((it,i)=>{const c=ch.content.cloneNode(true);const box=document.createElement('div');box.appendChild(c);walk(box,{...sc,[as]:it,$index:i});while(box.firstChild)frag.appendChild(box.firstChild)});
+    ch.replaceWith(frag);continue}
+   if(ch.tagName==='TEMPLATE'&&ch.hasAttribute('data-sc-if')){
+    const v=whole(ch.getAttribute('value'),sc);const frag=document.createDocumentFragment();
+    if(v){const box=document.createElement('div');box.appendChild(ch.content.cloneNode(true));walk(box,sc);while(box.firstChild)frag.appendChild(box.firstChild)}
+    ch.replaceWith(frag);continue}
+   for(const a of [...ch.attributes])if(a.value.includes('{{'))ch.setAttribute(a.name,sub(a.value,sc));
+   if(ch.tagName==='TEMPLATE')walk(ch.content,sc);else walk(ch,sc);
+  }
+ }
+ const root=document.getElementById('root');root.appendChild(document.getElementById('tpl').content.cloneNode(true));walk(root,vals);
+})();
+</script>
+</body>
+</html>

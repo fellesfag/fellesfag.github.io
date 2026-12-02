@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Språkmuseet 2127</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and playful, easy to read
+   IDEA a museum floor plan: six coloured rooms you walk through, with a passport you stamp
+   PICTURE the floor plan itself, big coloured rooms with stamps, entrance at the bottom
+   COLOUR white walls, ink, one strong colour per room (orange, yellow, blue, purple, green, red)
+   TYPE Lexend display + Atkinson Hyperlegible text (dyslexia friendly)
+   LAYOUT title and passport on top, floor plan full width, chosen room below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161b);--ink:light-dark(#1b1e27,#f1efe9);--soft:light-dark(#4a4f5c,#c3c6cf);--line:light-dark(#1b1e27,#f1efe9);--panel:light-dark(#f6f4ef,#1f2128);
+--r1:#f08a3c;--r2:#f4c430;--r3:#3d8fe0;--r4:#8d6ee8;--r5:#3fb36b;--r6:#e5534b;
+--t1:light-dark(#fde6d4,#4a2c17);--t2:light-dark(#fdf1c7,#4a3d10);--t3:light-dark(#dcebfb,#14304d);--t4:light-dark(#e8e1fc,#2e2452);--t5:light-dark(#d9f2e2,#143b23);--t6:light-dark(#fbdedc,#4d1b18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.top h1{font-size:clamp(36px,6vw,58px);font-weight:800}
+.lead{font-size:19px;margin:12px 0 0;max-width:36em}
+.letter{margin-top:18px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px 20px}
+.letter p{margin:0 0 8px}.letter p:last-child{margin:0}
+.pass{border:2px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--panel)}
+.pass h2{font-size:22px}
+.stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 10px}
+.stamp{aspect-ratio:1;border:2px dashed var(--soft);border-radius:50%;display:grid;place-items:center;font:700 15px Lexend,sans-serif;color:var(--soft);text-align:center;line-height:1.1}
+.stamp.on{border:3px solid var(--line);color:#1b1e27;transform:rotate(-8deg)}
+.small{font-size:15px;color:var(--soft);margin:0}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:4px solid var(--line);border-radius:20px;overflow:hidden;background:var(--line)}
+.room{all:unset;box-sizing:border-box;cursor:pointer;min-height:170px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#1b1e27;outline-offset:-6px;position:relative;margin:2px}
+.room:focus-visible{outline:4px solid var(--line)}
+.room:hover .go,.room[aria-current=true] .go{text-decoration:underline}
+.room .no{font:800 15px Lexend,sans-serif}
+.room h3{font-size:clamp(20px,2.4vw,27px);font-weight:700}
+.room .go{font-weight:700;font-size:16px}
+.room .done{position:absolute;top:14px;right:16px;width:54px;height:54px;border:3px solid #1b1e27;border-radius:50%;display:grid;place-items:center;font:800 12px Lexend,sans-serif;transform:rotate(-12deg);background:rgba(255,255,255,.55)}
+.room[aria-current=true]{box-shadow:inset 0 0 0 5px #1b1e27}
+.entry{display:flex;justify-content:center;margin-top:10px;font:700 15px Lexend,sans-serif;color:var(--soft)}
+.detail{border-top:8px solid var(--c)}
+.dhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.dhead h2{font-size:clamp(30px,4.5vw,46px);font-weight:800}
+.tag{display:inline-block;font:700 15px Lexend,sans-serif;background:var(--c);color:#1b1e27;border-radius:999px;padding:4px 14px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.task{border:2px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden;background:var(--bg)}
+.task h3{font-size:21px;background:var(--t);padding:12px 18px;border-bottom:2px solid var(--line)}
+.task .in{padding:12px 18px 14px}
+.task ol{margin:0;padding-left:1.3em}.task li{margin:4px 0}
+.note{margin-top:10px;display:flex;gap:10px;align-items:flex-start;background:var(--panel);border-radius:10px;padding:8px 12px;font-size:16px}
+.note b{white-space:nowrap}
+.side{display:flex;flex-direction:column;gap:16px}
+.box{border:2px solid var(--line);border-radius:16px;padding:14px 18px;background:var(--panel)}
+.box h3{font-size:19px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em}.box li{margin:4px 0}
+.ticket{background:var(--t);border:2px dashed var(--line)}
+.btn{font:700 17px Lexend,sans-serif;min-height:48px;padding:10px 18px;border:2px solid var(--line);border-radius:12px;background:var(--c);color:#1b1e27;cursor:pointer;width:100%}
+.btn:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.nav .btn{width:auto}
+footer{font-size:15px;color:var(--soft)}
+@media(max-width:860px){.top,.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.room{min-height:140px;padding:14px}.room .done{width:44px;height:44px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.stamp.on{transform:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1>Språkmuseet 2127</h1>
+      <p class="lead">Du er kurator. Gå gjennom de seks rommene, samle stempler i museumspasset og lag ditt eget utstillingsrom til slutt.</p>
+      <div class="letter">
+        <p><b>Kjære kurator!</b> Besøkende i 2127 forstår knapt hvordan folk snakket rundt 2027. Hva betydde «wallah»? Hvorfor hadde Norge to skriftspråk? Hjelp oss å forklare det.</p>
+        <p><b>Slik jobber du:</b> Velg et rom i kartet. Gjør oppgavene. Noter i <b>kuratorheftet</b> ditt. Lever utgangsbilletten, og stemple passet.</p>
+      </div>
+    </div>
+    <aside class="pass" aria-label="Museumspass">
+      <h2>Museumspasset ditt</h2>
+      <div class="stamps" id="stamps"></div>
+      <p class="small" id="passtext"></p>
+      <p class="small">Stemplene lagres bare i denne nettleseren.</p>
+    </aside>
+  </div>
+</header>
+
+<main>
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2 style="font-size:24px;margin-bottom:14px">Velg et rom</h2>
+      <div class="map" id="map"></div>
+      <div class="entry">Inngang ↑ Start i rom 1</div>
+    </div>
+  </section>
+  <section class="band detail" id="detail" aria-live="polite"></section>
+</main>
+
+<footer class="band"><div class="wrap">Spørsmål underveis? Spør læreren. Alt du noterer i kuratorheftet, kan du bruke i ditt eget utstillingsrom.</div></footer>
+
+<script>
+{
+const NDLA='https://ndla.no/nb/subject:1:51a7271b-a9d5-4205-bade-1c125a8650b5/topic:2:fa404de7-b027-4a38-8d23-33493a3a9a69/topic:2:eaecc92b-3930-45ae-a32c-8f1ba0627320/';
+const rooms=[
+ {n:1,name:'Inngangshallen',sub:'Ordarkeologi',c:'var(--r1)',t:'var(--t1)',goal:'Oppdag at hverdagsordene våre har lange reiser bak seg.',
+  tasks:[
+   {h:'Utgravingen',steps:['Gruppa får en konvolutt med ordkort.','Gjett hvor hvert ord kommer fra, og når det kom til norsk.','Sjekk svarene på ordbokene.no.','Sorter ordene på sorteringsarket: arvet fra norrønt, lånt gjennom språkmøter eller nye i dag.'],note:'Sorteringsarket (gruppa) og Kuratorheftet, Rom 1'}],
+  res:[['ordbokene.no','https://ordbokene.no']],
+  ticket:'Skriv museumsskiltet til ett ord: opphav, når det kom, og hvem som tok det med til Norge.',where:'Kuratorheftet, Rom 1'},
+ {n:2,name:'Dialektsalen',sub:'Dialekter, slang og emojier',c:'var(--r2)',t:'var(--t2)',goal:'Finn ut hvordan norsk snakkes i dag, og om dialektene er i fare.',
+  tasks:[
+   {h:'A: Hvor kommer stemmen fra?',steps:['Les «Dialekter i Norge» og lytt til dialektklippene.','Skriv klippnummeret på kartet der du tror dialekten hører hjemme.','Fyll ut gjetteskjemaet.'],note:'Dialektkartet og Kuratorheftet, Rom 2 A'},
+   {h:'B: Begrepsjakt',steps:['Les «Norsk dialektmangfold i fare?» og se filmen «Dialektreisen».','Forklar dialekt, rikstalemål, dialektstatus, to skriftspråk, valgfrie former, regionalisering, dannet dagligtale og engelsk på vei inn.','Stem: Er dialektmangfoldet i fare? Stem igjen etterpå.'],note:'Kuratorheftet, Rom 2 B (tabellen)'},
+   {h:'C: Slangordboka 2127',steps:['Legg inn minst tre slangord i klassens ordbok.','Skriv betydning, eksempelsetning og opphav.','Stem på om ordet lever i 2127.'],note:'Slangordboka (lenke fra læreren) og Kuratorheftet, Rom 2 C'},
+   {h:'D: Emojitolken',steps:['Skriv hva fem emojier betyr for deg.','Spør en voksen hjemme hva de samme emojiene betyr.','Se videoklippet om emoji-mobbing og skriv i stilledebatten.'],note:'Arbeidsarket Emojitolken'}],
+  res:[['Norsk dialektmangfold i fare? (NDLA)',NDLA+'resource:b5f15272-4a49-4979-bb0a-f2138c24a33f'],['Dialekter, slang, emojier (Elevkanalen)','https://www.elevkanalen.no/fag/993/produkt/1889/del/13127'],['Dialekter i Norge (Elevkanalen)','https://www.elevkanalen.no/fag/993/produkt/1889/del/13127/artikkel/162132'],['Slang: «Arill is serving main character energy» (video, Elevkanalen)','https://www.elevkanalen.no/fag/993/produkt/1889/del/13127/artikkel/124976/video/49056']],
+  ticket:'Hvilket begrep fra begrepsjakten viser tydeligst at norsk endrer seg? Begrunn i to–tre setninger.',where:'Kuratorheftet, Rom 2'},
+ {n:3,name:'Tidsmaskinen',sub:'Tre norske språkmøter',c:'var(--r3)',t:'var(--t3)',goal:'Se hvordan møter med andre språk har endret norsk, fra Hansaen til Groruddalen.',
+  tasks:[
+   {h:'Lyttetesten',steps:['Lytt til norsk fra middelalderen og 1400-tallet.','Gi forståelsen din en poengsum fra 1 til 10.','Sammenlign med sidemannen: Hvorfor er det så vanskelig?'],note:'Kuratorheftet, Rom 3 (Lyttetesten)'},
+   {h:'Ekspertgrupper',steps:['Bli ekspert på ett møte: nedertysk, engelsk eller innvandrerspråk.','Lær bort møtet ditt til de andre i en ny gruppe.','Skriv korte sammendrag av alle tre møtene.'],note:'Kuratorheftet, Rom 3 (tabellen med tre språkmøter)'},
+   {h:'Potittnorsk møter Groruddalen',steps:['Les teksten på NDLA (under Språkmøter).','Gjør oppgavene i gruppa.'],note:'Kuratorheftet, Rom 3 (Notater)'}],
+  res:[['Tre norske språkmøter (NDLA)',NDLA+'resource:76b8f8cb-e862-4ce4-8220-0f15d4ed380c']],
+  ticket:'Hvilket språkmøte har satt størst spor i norsk? Hvilket setter størst spor de neste 100 årene?',where:'Kuratorheftet, Rom 3'},
+ {n:4,name:'Speilsalen',sub:'Språk og identitet',c:'var(--r4)',t:'var(--t4)',goal:'Se på ditt eget språk, og på Jamal og Mo i «Tante Ulrikkes vei».',
+  tasks:[
+   {h:'Språklig fingeravtrykk',steps:['Ta opp hverandre mens dere leser de samme setningene.','Lytt: Snakker dere likt? Hva er forskjellene?','Diskuter: Spiller kjønn, alder, sosialt lag eller gruppeidentitet inn?'],note:'Kuratorheftet, Rom 4 (Er dere bevisst eget språk?)'},
+   {h:'Jamal og Mo',steps:['Gå sammen to og to. Én er Jamal, og én er Mo.','Les høyt for hverandre.','Svar på spørsmålene om språket deres, om Stovner og om identitet.','Still Jamal eller Mo et spørsmål i «den varme stolen».'],note:'Kuratorheftet, Rom 4 (To helt ulike gutter)'}],
+  res:[['Språk og identitet i Tante Ulrikkes vei (NDLA)',NDLA+'resource:931e8321-abce-4797-87a4-b884eddafe43'],['Kontakt, s. 308–316 (læreboka)','']],
+  ticket:'Velg én replikk fra Jamal eller Mo. Hva viser den om sammenhengen mellom språk og identitet?',where:'Kuratorheftet, Rom 4'},
+ {n:5,name:'Laboratoriet',sub:'Flerspråklighet',c:'var(--r5)',t:'var(--t5)',goal:'Utforsk flerspråklighet, og sammenlign norsk med andre språk.',
+  tasks:[
+   {h:'Begrepslaben',steps:['Les fagstoffet om flerspråklighet.','Svar på de seks spørsmålene: flerspråklig stat, ferdigheter, kodeveksling, globalisering og anglifisering.','Lag to quizspørsmål til klassen.'],note:'Kuratorheftet, Rom 5 (Begrepslaben)'},
+   {h:'Fire hjørner',steps:['Se «Flerspråklighet, fordel eller ulempe?».','Gå til hjørnet du er enig i når læreren leser en påstand.','Begrunn med minst ett fagbegrep.'],note:'Kuratorheftet, Rom 5 (Fire hjørner)'},
+   {h:'Øst møter vest og V2',steps:['Se filmen om norsk og arabisk.','Finn én forskjell i lyd, én i grammatikk og én i skrift.','Hvem sier «I går jeg var på kino»? Utforsk V2-regelen.'],note:'Kuratorheftet, Rom 5 (Øst møter vest og V2)'}],
+  res:[['Flerspråklighet (NDLA)',NDLA+'resource:1:124355'],['Flerspråklighet, fordel eller ulempe? (NDLA)','https://ndla.no/nb/subject:1:51a7271b-a9d5-4205-bade-1c125a8650b5/topic:79f84fe5-3f38-43dc-8bc6-442e779a355e/topic:2:1abd677a-0bbd-460c-bd3c-114432476303/resource:1:131422'],['Øst møter vest (NDLA)',NDLA+'resource:1:122731']],
+  ticket:'Forklar én språkendring. Bruk ordet språkkontakt, og kodeveksling eller anglifisering.',where:'Kuratorheftet, Rom 5'},
+ {n:6,name:'Verkstedet',sub:'Ditt eget utstillingsrom',c:'var(--r6)',t:'var(--t6)',goal:'Lag en problemstilling om språk i endring, og svar med en sammensatt tekst.',
+  tasks:[
+   {h:'1. Problemstillingsmaskinen',steps:['Trekk ett nøkkelordkort og ett spørsmålskort.','Lag en problemstilling på tre minutter. Gjør det tre ganger.','Velg den beste. La en annen gruppe være dommere.','Få den godkjent av læreren.'],note:'Kuratorheftet, Rom 6 (1 og 2)'},
+   {h:'2. Kilder',steps:['Finn flere gode og sikre kilder.','Skriv hvem som står bak, og hva du bruker kilden til.'],note:'Kuratorheftet, Rom 6 (3. Kilder)'},
+   {h:'3. Lag og lever',steps:['Velg format: podkast, film, tegneserie, intervju eller framtidsnyhet.','Lag manus eller storyboard, og vis læreren.','Lag et utkast. En annen gruppe gir to stjerner og et ønske.','Lever i Teams: produktet, museumsskiltet og kildelista.'],note:'Kuratorheftet, Rom 6 (4 og 5) og oppgavearket i Teams'}],
+  res:[['St. Sunniva avviser at språket er i fare (NRK)','https://www.nrk.no/kultur/st.sunniva-avviser-at-spraket-er-i-fare-1.17083629'],['Språk i endring (Fagsnakk)','https://www.fagsnakk.no/norsk-andresprak/norskopplaering/sprak-i-endring/'],['Hvordan snakker folk i Norge om 100 år? (ung.forskning.no)','https://ung.forskning.no/historie-samfunn-sprak/hvordan-snakker-folk-i-norge-om-100-ar/1243330'],['Norsk språk i endring, hva har det å si for vår identitet? (blogg)','https://home.uia.no/sirm04/2015/10/11/norsk-sprak-i-endring-hva-har-det-og-si-for-var-identitet/']],
+  ticket:'Vis rommet ditt på utstillingsåpningen, og svar på lærerens spørsmål i kuratorsamtalen.',where:'Utstillingsåpningen'}
+];
+const KEY='sprakmuseet2127-pass';
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}};
+let current=0;
+const $=id=>document.getElementById(id);
+function renderPass(){
+  $('stamps').innerHTML=rooms.map(r=>`<div class="stamp${done.has(r.n)?' on':''}" style="${done.has(r.n)?'background:'+r.c:''}">${done.has(r.n)?'Rom '+r.n+'<br>OK':'Rom '+r.n}</div>`).join('');
+  $('passtext').textContent=done.size===6?'Alle seks stempler! Du er en ekte kurator.':`${done.size} av 6 stempler`;
+}
+function renderMap(){
+  $('map').innerHTML=rooms.map(r=>`<button class="room" style="background:${r.c}" data-n="${r.n}" aria-current="${r.n===current}"><span class="no">Rom ${r.n}</span><h3>${r.name}</h3><span>${r.sub}</span><span class="go">Gå inn →</span>${done.has(r.n)?'<span class="done" aria-label="Stemplet">STEMPLET</span>':''}</button>`).join('');
+}
+function link(l){return l[1]?`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`:`<li>${l[0]}</li>`}
+function renderDetail(){
+  const d=$('detail');
+  if(!current){d.style.setProperty('--c','var(--line)');d.innerHTML='<div class="wrap"><p class="lead" style="margin:0">Trykk på et rom i kartet for å se oppgavene. Begynn i rom 1.</p></div>';return}
+  const r=rooms[current-1];
+  d.style.setProperty('--c',r.c);d.style.setProperty('--t',r.t);
+  d.innerHTML=`<div class="wrap">
+   <div class="dhead"><div><span class="tag">Rom ${r.n} · ${r.sub}</span><h2>${r.name}</h2><p class="lead" style="margin-top:8px">${r.goal}</p></div></div>
+   <div class="grid"><div>${r.tasks.map(t=>`<div class="task"><h3>${t.h}</h3><div class="in"><ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol><div class="note"><b>Noter i:</b><span>${t.note}</span></div></div></div>`).join('')}</div>
+   <div class="side">
+    <div class="box"><h3>Ressurser</h3><ul>${r.res.map(link).join('')}</ul></div>
+    <div class="box ticket"><h3>Utgangsbillett</h3><p style="margin:0 0 6px">${r.ticket}</p><p class="small" style="color:inherit"><b>Skriv i:</b> ${r.where}</p></div>
+    <button class="btn" id="stampbtn">${done.has(r.n)?'Fjern stempelet':'Ferdig! Stemple passet'}</button>
+    <div class="nav">${r.n>1?`<button class="btn ghost" data-go="${r.n-1}">← Rom ${r.n-1}</button>`:''}${r.n<6?`<button class="btn ghost" data-go="${r.n+1}">Rom ${r.n+1} →</button>`:''}</div>
+   </div></div></div>`;
+  $('stampbtn').onclick=()=>{done.has(r.n)?done.delete(r.n):done.add(r.n);save();renderAll()};
+  d.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go,true));
+}
+function renderAll(){renderPass();renderMap();renderDetail()}
+function go(n,scroll){current=n;if(location.hash!=='#rom-'+n)history.replaceState(null,'','#rom-'+n);renderAll();if(scroll)$('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+$('map').addEventListener('click',e=>{const b=e.target.closest('.room');if(b)go(+b.dataset.n,true)});
+function fromHash(){const m=location.hash.match(/^#rom-([1-6])$/);current=m?+m[1]:0;renderAll()}
+addEventListener('hashchange',fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>

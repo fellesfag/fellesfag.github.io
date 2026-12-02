@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Språkmuseet 2127</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161b);--ink:light-dark(#1b1e27,#f1efe9);--soft:light-dark(#4a4f5c,#c3c6cf);--panel:light-dark(#f6f4ef,#1f2128)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,52px) max(5vw,16px)}
+h1,h2{font-family:Lexend,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,6vw,56px);font-weight:800}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);height:14px;margin:18px 0 28px;border-radius:8px;overflow:hidden}
+.strip span:nth-child(1){background:#f08a3c}.strip span:nth-child(2){background:#f4c430}.strip span:nth-child(3){background:#3d8fe0}.strip span:nth-child(4){background:#8d6ee8}.strip span:nth-child(5){background:#3fb36b}.strip span:nth-child(6){background:#e5534b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{border:2px solid var(--ink);border-radius:16px;padding:18px 20px;background:var(--panel)}
+.card h2{font-size:22px;margin-bottom:8px}
+.card ul{margin:0;padding-left:1.1em}.card li{margin:4px 0}
+.big{display:block;margin-top:10px;padding:12px 16px;border:2px solid var(--ink);border-radius:12px;background:#f4c430;color:#1b1e27;font:700 18px Lexend,sans-serif;text-decoration:none;text-align:center}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+p.lead{font-size:19px;max-width:38em;margin:12px 0 0}
+small{color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Språkmuseet 2127</h1>
+  <p class="lead">Et undervisningsopplegg i norsk om språk i endring. Elevene er kuratorer, går gjennom seks rom og lager sitt eget utstillingsrom til slutt.</p>
+  <div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="grid">
+    <div class="card">
+      <h2>For elever</h2>
+      <ul>
+        <li>Den digitale læringsstien med museumskart og museumspass</li>
+        <li><a href="elevark/kuratorhefte.docx">Kuratorheftet (Word)</a></li>
+        <li><a href="data/slangordboka-mal.csv">Mal for slangordboka (CSV)</a></li>
+      </ul>
+      <a class="big" href="elev/">Gå inn i museet →</a>
+    </div>
+    <div class="card">
+      <h2>For lærer</h2>
+      <ul>
+        <li><a href="laerer/laeringssti.docx">Lærerplan (Word)</a> · <a href="laerer/laeringssti.md">Markdown</a></li>
+        <li><a href="laerer/ordkort-med-fasit.docx">Ordkort med fasit (rom 1)</a></li>
+        <li><a href="laerer/fasit-begrepsjakt.docx">Fasit begrepsjakt (rom 2)</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Utskriftsark</h2>
+      <ul>
+        <li>Rom 1: <a href="utskrift/rom1-sorteringsark.html">sorteringsark</a> · <a href="utskrift/rom1-ordkort.html">ordkort</a></li>
+        <li>Rom 2: <a href="utskrift/rom2-dialektkart.html">dialektkart</a> · <a href="utskrift/rom2-emojitolken.html">emojitolken</a></li>
+        <li>Rom 6: <a href="utskrift/rom6-nokkelordkort.html">nøkkelordkort</a> · <a href="utskrift/rom6-sporsmalskort.html">spørsmålskort</a></li>
+        <li>Museumsskilt: <a href="utskrift/museumsskilt-mal.html">mal</a> · <a href="utskrift/museumsskilt-handskrift.html">til håndskrift</a></li>
+        <li>Avslutningsoppgave: <a href="utskrift/avslutningsoppgave-side1.html">side 1</a> · <a href="utskrift/avslutningsoppgave-side2.html">side 2</a> · <a href="utskrift/avslutningsoppgave-side3.html">side 3</a></li>
+      </ul>
+      <p style="margin:8px 0 0"><small>Åpne et ark og skriv ut fra nettleseren. Alle arkene finnes også som PDF i mappen <code>utskrift/pdf</code>, for eksempel <a href="utskrift/pdf/avslutningsoppgave.pdf">avslutningsoppgaven</a>.</small></p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

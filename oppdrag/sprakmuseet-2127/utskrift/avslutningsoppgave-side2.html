@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avslutningsoppgave – side 2</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fbf7ee}
+a{color:#9a3412}a:hover{color:#7c2d12}
+</style>
+
+<style>@page{size:794px 1123px;margin:0}html,body{margin:0}@media screen{body{background:#d9d6cf;padding:24px;display:flex;justify-content:center}#root>div{box-shadow:0 2px 12px rgba(0,0,0,.25)}}@media print{body{padding:0;background:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+</head>
+<body>
+<template id="tpl">
+
+<div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 44px 56px 40px; display: flex; flex-direction: column; gap: 16px; background: #fbf7ee; color: #1e2430; font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; font-size: 16px; line-height: 1.6">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9a3412">
+      <div>Språkmuseet 2127 · Rom 6</div>
+      <div>Side 2</div>
+    </div>
+    <h1 style="margin: 0; font-family: Lexend, sans-serif; font-size: 32px; font-weight: 700; line-height: 1.15">Slik lager du en god problemstilling</h1>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <div>Start med et <b>spørsmål</b>. Bruk spørreord: hva, hvem, hvor, hvilke, hvordan, hvorfor.</div>
+    <div>Hold den <b>kort</b>: én setning og ett spørsmål.</div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <template data-sc-for list="{{ types }}" as="t" hint-placeholder-count="4">
+      <div style="background: #ffffff; border: 2px solid #1e2430; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+        <div style="background: {{ t.tint }}; border-bottom: 2px solid #1e2430; padding: 8px 16px; font-family: Lexend, sans-serif; font-size: 18px; font-weight: 700">{{ t.name }}</div>
+        <div style="padding: 10px 16px 14px; display: flex; flex-direction: column; gap: 6px">
+          <div style="font-size: 15px; line-height: 1.5">{{ t.what }}</div>
+          <div style="font-size: 15px; line-height: 1.5"><b>Start slik:</b> {{ t.start }}</div>
+          <div style="font-size: 15px; line-height: 1.5; color: #333a46"><b>Eksempel:</b> {{ t.example }}</div>
+        </div>
+      </div>
+    </template>
+  </div>
+
+  <div style="background: #fde8dc; border-radius: 12px; padding: 12px 18px"><b>Tips:</b> Et faktaspørsmål alene blir ofte for enkelt. Kombiner gjerne to typer, for eksempel «Hvordan …, og hvorfor …?»</div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <h2 style="margin: 0; font-family: Lexend, sans-serif; font-size: 20px; font-weight: 700">Nøkkelord du kan bruke</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <template data-sc-for list="{{ words }}" as="w" hint-placeholder-count="12">
+        <div style="background: #ffffff; border: 1.5px solid #1e2430; border-radius: 999px; padding: 3px 13px; font-size: 15px">{{ w }}</div>
+      </template>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h2 style="margin: 0; font-family: Lexend, sans-serif; font-size: 20px; font-weight: 700">Kilder du kan starte med</h2>
+    <div style="display: flex; gap: 10px"><div style="font-weight: 700">·</div><div><a href="https://www.nrk.no/kultur/st.sunniva-avviser-at-spraket-er-i-fare-1.17083629">St. Sunniva avviser at språket er i fare</a> (NRK)</div></div>
+    <div style="display: flex; gap: 10px"><div style="font-weight: 700">·</div><div><a href="https://www.fagsnakk.no/norsk-andresprak/norskopplaering/sprak-i-endring/">Språk i endring</a> (Fagsnakk)</div></div>
+    <div style="display: flex; gap: 10px"><div style="font-weight: 700">·</div><div><a href="https://ung.forskning.no/historie-samfunn-sprak/hvordan-snakker-folk-i-norge-om-100-ar/1243330">Hvordan snakker folk i Norge om 100 år?</a> (ung.forskning.no)</div></div>
+    <div style="display: flex; gap: 10px"><div style="font-weight: 700">·</div><div><a href="https://home.uia.no/sirm04/2015/10/11/norsk-sprak-i-endring-hva-har-det-og-si-for-var-identitet/">Norsk språk i endring, hva har det å si for vår identitet?</a> (blogg, UiA)</div></div>
+    <div style="font-size: 15px; color: #333a46">Husk: Sjekk hvem som står bak en kilde, og når den er skrevet.</div>
+  </div>
+</div>
+</template>
+<div id="root"></div>
+<script>
+class DCLogic{constructor(){this.props={};this.state={}}setState(s){Object.assign(this.state,s)}forceUpdate(){}}
+
+class Component extends DCLogic {
+renderVals() {
+return {
+  types: [
+    { name: 'Faktaspørsmål', tint: '#e7f1fb', what: 'Forklarer begreper og gir informasjon.', start: 'Hva / hvor / hvem er …?', example: 'Hva kjennetegner multietnolekt?' },
+    { name: 'Forklaringsspørsmål', tint: '#e5f4e4', what: 'Forklarer sammenhenger.', start: 'Hvorfor er det slik at …?', example: 'Hvorfor bruker unge så mange engelske ord?' },
+    { name: 'Vurderingsspørsmål', tint: '#efedff', what: 'Avdekker synspunkter og holdninger.', start: 'Hva synes vi om …?', example: 'Hvilken holdning har elever til dialekten sin?' },
+    { name: 'Handlingsspørsmål', tint: '#f9eeda', what: 'Leder til handling.', start: 'Hva kan vi gjøre for å …?', example: 'Hva kan vi gjøre for å hindre emoji-mobbing?' }
+  ],
+  words: ['Dialekter og dialektstatus','Sosiolekter','Multietnolekter','Sjargong','Kebabnorsk','Ungdomsslang','Engelske uttrykk','Emojier','Identitet','Sosiale medier','Musikk','TV og strømming']
+};
+}
+}
+
+(function(){
+ const vals=new Component().renderVals?.()||{};
+ const get=(sc,p)=>p.trim().split('.').reduce((o,k)=>o==null?undefined:o[k],sc);
+ const sub=(s,sc)=>s.replace(/\{\{\s*([\w.$]+)\s*\}\}/g,(_,p)=>{const v=get(sc,p);return v==null?'':String(v)});
+ const whole=(s,sc)=>{const m=s&&s.match(/^\s*\{\{\s*([\w.$]+)\s*\}\}\s*$/);return m?get(sc,m[1]):s};
+ function walk(node,sc){
+  for(const ch of [...node.childNodes]){
+   if(ch.nodeType===3){ch.nodeValue=sub(ch.nodeValue,sc);continue}
+   if(ch.nodeType!==1)continue;
+   if(ch.tagName==='TEMPLATE'&&ch.hasAttribute('data-sc-for')){
+    const list=whole(ch.getAttribute('list'),sc)||[];const as=ch.getAttribute('as')||'item';
+    const frag=document.createDocumentFragment();
+    list.forEach((it,i)=>{const c=ch.content.cloneNode(true);const box=document.createElement('div');box.appendChild(c);walk(box,{...sc,[as]:it,$index:i});while(box.firstChild)frag.appendChild(box.firstChild)});
+    ch.replaceWith(frag);continue}
+   if(ch.tagName==='TEMPLATE'&&ch.hasAttribute('data-sc-if')){
+    const v=whole(ch.getAttribute('value'),sc);const frag=document.createDocumentFragment();
+    if(v){const box=document.createElement('div');box.appendChild(ch.content.cloneNode(true));walk(box,sc);while(box.firstChild)frag.appendChild(box.firstChild)}
+    ch.replaceWith(frag);continue}
+   for(const a of [...ch.attributes])if(a.value.includes('{{'))ch.setAttribute(a.name,sub(a.value,sc));
+   if(ch.tagName==='TEMPLATE')walk(ch.content,sc);else walk(ch,sc);
+  }
+ }
+ const root=document.getElementById('root');root.appendChild(document.getElementById('tpl').content.cloneNode(true));walk(root,vals);
+})();
+</script>
+</body>
+</html>

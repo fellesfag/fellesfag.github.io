@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordarkeologi – sorteringsark</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+</style>
+
+<style>@page{size:1123px 794px;margin:0}html,body{margin:0}@media screen{body{background:#d9d6cf;padding:24px;display:flex;justify-content:center}#root>div{box-shadow:0 2px 12px rgba(0,0,0,.25)}}@media print{body{padding:0;background:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+</head>
+<body>
+<template id="tpl">
+
+<div style="width: 1123px; height: 794px; box-sizing: border-box; padding: 44px 48px 40px; display: flex; flex-direction: column; gap: 18px; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; border-bottom: 2px solid #1a1a1a; padding-bottom: 12px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #555555">Språkmuseet 2127 · Rom 1</div>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; line-height: 1.05">Ordarkeologi</h1>
+    </div>
+    <div style="font-size: 15px; line-height: 1.45; color: #333333; max-width: 470px; text-align: right">Legg hvert ordkort i kolonnen der dere tror det hører hjemme. Skriv opphav og periode på kortet hvis dere vet det.</div>
+  </div>
+
+  <div style="flex-grow: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; min-height: 0">
+    <div style="display: flex; flex-direction: column; border: 2px solid #1a1a1a; border-radius: 10px; overflow: hidden">
+      <div style="background: #e3edf9; padding: 14px 16px; min-height: 104px; box-sizing: border-box; display: flex; gap: 12px; align-items: flex-start; border-bottom: 2px solid #1a1a1a">
+        <div style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: #1a1a1a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">1</div>
+        <div style="display: flex; flex-direction: column; gap: 3px">
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.15">Arvet fra norrønt</h2>
+          <div style="font-size: 13px; line-height: 1.4; color: #333333">Ord som fantes i norsk allerede i vikingtida og middelalderen</div>
+        </div>
+      </div>
+      <div style="flex-grow: 1; margin: 12px; border: 1.5px dashed #8a8a8a; border-radius: 6px"></div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; border: 2px solid #1a1a1a; border-radius: 10px; overflow: hidden">
+      <div style="background: #fbe9d9; padding: 14px 16px; min-height: 104px; box-sizing: border-box; display: flex; gap: 12px; align-items: flex-start; border-bottom: 2px solid #1a1a1a">
+        <div style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: #1a1a1a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">2</div>
+        <div style="display: flex; flex-direction: column; gap: 3px">
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.15">Lånt gjennom språkmøter</h2>
+          <div style="font-size: 13px; line-height: 1.4; color: #333333">Ord som kom med kirken, Hansaen, dansketida og andre møter</div>
+        </div>
+      </div>
+      <div style="flex-grow: 1; margin: 12px; border: 1.5px dashed #8a8a8a; border-radius: 6px"></div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; border: 2px solid #1a1a1a; border-radius: 10px; overflow: hidden">
+      <div style="background: #e2f2e1; padding: 14px 16px; min-height: 104px; box-sizing: border-box; display: flex; gap: 12px; align-items: flex-start; border-bottom: 2px solid #1a1a1a">
+        <div style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: #1a1a1a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">3</div>
+        <div style="display: flex; flex-direction: column; gap: 3px">
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.15">Nye i dag</h2>
+          <div style="font-size: 13px; line-height: 1.4; color: #333333">Ord som har kommet inn i norsk det siste hundreåret</div>
+        </div>
+      </div>
+      <div style="flex-grow: 1; margin: 12px; border: 1.5px dashed #8a8a8a; border-radius: 6px"></div>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 15px; color: #1a1a1a">
+    <div style="display: flex; gap: 32px">
+      <div>Gruppe: <span style="display: inline-block; width: 220px; border-bottom: 1.5px solid #1a1a1a"></span></div>
+      <div>Poeng: <span style="display: inline-block; width: 80px; border-bottom: 1.5px solid #1a1a1a"></span></div>
+    </div>
+    <div style="font-size: 13px; color: #555555">1 poeng for språk · 1 for periode · 1 for riktig kolonne</div>
+  </div>
+</div>
+</template>
+<div id="root"></div>
+<script>
+class DCLogic{constructor(){this.props={};this.state={}}setState(s){Object.assign(this.state,s)}forceUpdate(){}}
+
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+
+(function(){
+ const vals=new Component().renderVals?.()||{};
+ const get=(sc,p)=>p.trim().split('.').reduce((o,k)=>o==null?undefined:o[k],sc);
+ const sub=(s,sc)=>s.replace(/\{\{\s*([\w.$]+)\s*\}\}/g,(_,p)=>{const v=get(sc,p);return v==null?'':String(v)});
+ const whole=(s,sc)=>{const m=s&&s.match(/^\s*\{\{\s*([\w.$]+)\s*\}\}\s*$/);return m?get(sc,m[1]):s};
+ function walk(node,sc){
+  for(const ch of [...node.childNodes]){
+   if(ch.nodeType===3){ch.nodeValue=sub(ch.nodeValue,sc);continue}
+   if(ch.nodeType!==1)continue;
+   if(ch.tagName==='TEMPLATE'&&ch.hasAttribute('data-sc-for')){
+    const list=whole(ch.getAttribute('list'),sc)||[];const as=ch.getAttribute('as')||'item';
+    const frag=document.createDocumentFragment();
+    list.forEach((it,i)=>{const c=ch.content.cloneNode(true);const box=document.createElement('div');box.appendChild(c);walk(box,{...sc,[as]:it,$index:i});while(box.firstChild)frag.appendChild(box.firstChild)});
+    ch.replaceWith(frag);continue}
+   if(ch.tagName==='TEMPLATE'&&ch.hasAttribute('data-sc-if')){
+    const v=whole(ch.getAttribute('value'),sc);const frag=document.createDocumentFragment();
+    if(v){const box=document.createElement('div');box.appendChild(ch.content.cloneNode(true));walk(box,sc);while(box.firstChild)frag.appendChild(box.firstChild)}
+    ch.replaceWith(frag);continue}
+   for(const a of [...ch.attributes])if(a.value.includes('{{'))ch.setAttribute(a.name,sub(a.value,sc));
+   if(ch.tagName==='TEMPLATE')walk(ch.content,sc);else walk(ch,sc);
+  }
+ }
+ const root=document.getElementById('root');root.appendChild(document.getElementById('tpl').content.cloneNode(true));walk(root,vals);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problemstillingsmaskinen – nøkkelordkort</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+</style>
+
+<style>@page{size:794px 1123px;margin:0}html,body{margin:0}@media screen{body{background:#d9d6cf;padding:24px;display:flex;justify-content:center}#root>div{box-shadow:0 2px 12px rgba(0,0,0,.25)}}@media print{body{padding:0;background:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+</head>
+<body>
+<template id="tpl">
+
+<div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 40px; display: flex; flex-direction: column; gap: 12px; background: #ffffff; color: #1a1a1a; font-family: Inter, system-ui, sans-serif">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
+    <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #555555">Språkmuseet 2127 · Rom 6 · Problemstillingsmaskinen</div>
+    <div style="font-size: 13px; color: #555555">Klipp langs de stiplede linjene</div>
+  </div>
+  <div style="flex-grow: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); border-top: 1.5px dashed #777777; border-left: 1.5px dashed #777777">
+    <template data-sc-for list="{{ cards }}" as="c" hint-placeholder-count="15">
+      <div style="border-right: 1.5px dashed #777777; border-bottom: 1.5px dashed #777777; padding: 10px; display: flex; min-width: 0">
+        <div style="flex-grow: 1; border: 2px solid #1a1a1a; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column">
+          <div style="background: #e7f1fb; border-bottom: 2px solid #1a1a1a; padding: 6px 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase">Nøkkelord</div>
+          <div style="flex-grow: 1; padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; text-align: center">
+            <div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.1">{{ c.word }}</div>
+            <div style="font-size: 13px; line-height: 1.4; color: #333333">{{ c.hint }}</div>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
+</div>
+</template>
+<div id="root"></div>
+<script>
+class DCLogic{constructor(){this.props={};this.state={}}setState(s){Object.assign(this.state,s)}forceUpdate(){}}
+
+class Component extends DCLogic {
+renderVals() {
+return { cards: [
+  { word: 'Dialekter', hint: 'Talemål knyttet til et sted' },
+  { word: 'Dialektstatus', hint: 'Hvor høyt dialekter blir verdsatt' },
+  { word: 'Sosiolekter', hint: 'Talemål knyttet til en sosial gruppe' },
+  { word: 'Multietnolekter', hint: 'Talemål der mange språk møtes' },
+  { word: 'Sjargong', hint: 'Spesialspråk i en gruppe eller et yrke' },
+  { word: 'Kebabnorsk', hint: 'Et annet navn på multietnolekt' },
+  { word: 'Ungdomsslang', hint: 'Nye ord og uttrykk blant unge' },
+  { word: 'Engelske uttrykk', hint: 'Engelsk i norsk dagligtale' },
+  { word: 'Emojier', hint: 'Bruk og betydning hos ulike mennesker' },
+  { word: 'Identitet', hint: 'Hvordan henger språk og identitet sammen?' },
+  { word: 'Sosiale medier', hint: 'Språklig påvirkning fra SoMe' },
+  { word: 'Musikk', hint: 'Språklig påvirkning fra musikk' },
+  { word: 'TV og strømming', hint: 'Språklig påvirkning fra serier og film' },
+  { word: 'Joker', hint: 'Velg et eget nøkkelord om språk i endring' },
+  { word: 'Joker', hint: 'Velg et eget nøkkelord om språk i endring' }
+] };
+}
+}
+
+(function(){
+ const vals=new Component().renderVals?.()||{};
+ const get=(sc,p)=>p.trim().split('.').reduce((o,k)=>o==null?undefined:o[k],sc);
+ const sub=(s,sc)=>s.replace(/\{\{\s*([\w.$]+)\s*\}\}/g,(_,p)=>{const v=get(sc,p);return v==null?'':String(v)});
+ const whole=(s,sc)=>{const m=s&&s.match(/^\s*\{\{\s*([\w.$]+)\s*\}\}\s*$/);return m?get(sc,m[1]):s};
+ function walk(node,sc){
+  for(const ch of [...node.childNodes]){
+   if(ch.nodeType===3){ch.nodeValue=sub(ch.nodeValue,sc);continue}
+   if(ch.nodeType!==1)continue;
+   if(ch.tagName==='TEMPLATE'&&ch.hasAttribute('data-sc-for')){
+    const list=whole(ch.getAttribute('list'),sc)||[];const as=ch.getAttribute('as')||'item';
+    const frag=document.createDocumentFragment();
+    list.forEach((it,i)=>{const c=ch.content.cloneNode(true);const box=document.createElement('div');box.appendChild(c);walk(box,{...sc,[as]:it,$index:i});while(box.firstChild)frag.appendChild(box.firstChild)});
+    ch.replaceWith(frag);continue}
+   if(ch.tagName==='TEMPLATE'&&ch.hasAttribute('data-sc-if')){
+    const v=whole(ch.getAttribute('value'),sc);const frag=document.createDocumentFragment();
+    if(v){const box=document.createElement('div');box.appendChild(ch.content.cloneNode(true));walk(box,sc);while(box.firstChild)frag.appendChild(box.firstChild)}
+    ch.replaceWith(frag);continue}
+   for(const a of [...ch.attributes])if(a.value.includes('{{'))ch.setAttribute(a.name,sub(a.value,sc));
+   if(ch.tagName==='TEMPLATE')walk(ch.content,sc);else walk(ch,sc);
+  }
+ }
+ const root=document.getElementById('root');root.appendChild(document.getElementById('tpl').content.cloneNode(true));walk(root,vals);
+})();
+</script>
+</body>
+</html>

@@ -89,6 +89,7 @@ const FAG = [
       ] },
       { id: "spraak", navn: "Språk og språkmangfold", tekst: "Dialekter, nynorsk, bokmål og samiske språk.", ressurser: [
         { type: "Oppdrag", tittel: "Typisk norsk – læringssti", tekst: "Fem stasjoner om hva som gjør norsk til norsk. Norsk Vg2.", lenke: "oppdrag/typisk-norsk.html" },
+        { type: "Megaoppdrag", tittel: "Språkmuseet 2127 – språk i endring", tekst: "Elevene er kuratorer på et språkmuseum i år 2127. Seks rom om språk i endring, språkmøter og mangfold, og et eget utstillingsrom til slutt. Ca. 6 uker.", lenke: "oppdrag/sprakmuseet-2127/index.html" },
       ] },
       { id: "robust-til-eksamen", navn: "Robust til eksamen", tekst: "Treningen er laget ut fra tidligere gitte eksamensoppgaver til skriftlig eksamen. De nye tekstene du øver på, er generert av kunstig intelligens (AI).", ressurser: [
         { gruppe: "Start her", type: "Øving", tittel: "Knekk oppgaveteksten", tekst: "De tre oppgavetypene, instruksjonsverbene og fargekoding.", lenke: "oppdrag/eksamen/knekk-oppgaven.html", miniatyr: "bilder/oppgaveark.svg" },
