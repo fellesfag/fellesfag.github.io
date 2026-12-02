@@ -56,7 +56,9 @@ const FAG = [
             "«Det er den draumen» av Olav H. Hauge (1966)", "Et kort dikt med enkle ord om håpet om at noe vidunderlig skal skje, og at det stengte skal åpne seg. Hva vi drømmer om, må hver leser tenke ut selv."],
         ] } },
         { id: "drama", navn: "Drama", tekst: "Skuespill og scenetekster.", ressurser: [] },
-        { id: "romaner", navn: "Romaner", tekst: "Lange fortellinger.", ressurser: [], kjennetegn: {
+        { id: "romaner", navn: "Romaner", tekst: "Lange fortellinger.", ressurser: [
+          { type: "Megaoppdrag", tittel: "Sagbruket: Tollak til Ingeborg", tekst: "Boka er stokken. Elevene sager den opp i seks stasjoner om karakteristikk, språk, forteller og tema, og bygger sitt eget produkt til slutt.", lenke: "oppdrag/tollak-til-ingeborg/index.html" },
+        ], kjennetegn: {
         tittel: "Fem kjennetegn på en roman",
         merk: "En roman trenger ikke å ha alle kjennetegnene.",
         punkter: [

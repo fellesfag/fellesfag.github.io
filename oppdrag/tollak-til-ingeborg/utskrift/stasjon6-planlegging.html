@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planleggingsark</title><style>
+@font-face{font-family:Overskrift;src:url(../fonter/overskrift.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:Tekst;src:url(../fonter/tekst.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Tekst;src:url(../fonter/tekst-fet.woff2) format("woff2");font-weight:700}
+@page{size:A4 portrait;margin:12mm}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:13.5px/1.45 Tekst,Verdana,sans-serif;color:#1b1e27;background:#fff}
+@media screen{body{background:#ddd;padding:16px}.page{max-width:210mm;margin:0 auto;background:#fff;padding:12mm;box-shadow:0 2px 10px rgba(0,0,0,.25)}}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2{font-family:Overskrift,Tekst,sans-serif;margin:0;line-height:1.1}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid #ee7f77;padding-bottom:8px;margin-bottom:12px}
+.kicker{font:700 11px Overskrift,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#555}
+h1{font-size:28px;font-weight:800}
+h2{font-size:17px;margin:14px 0 6px;font-weight:700}
+.name{white-space:nowrap}.name span{display:inline-block;width:170px;border-bottom:1.5px solid #1b1e27}
+p{margin:0 0 6px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1.5px solid #1b1e27;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#fbdedc}
+td.w{height:30px}
+.bar{height:10px;background:#ee7f77;border-radius:6px;margin-bottom:10px}
+.hint{font-size:12px;color:#444}
+.box{border:1.5px dashed #1b1e27;border-radius:8px;padding:8px 10px;margin:8px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.card{border:1.5px dashed #555;padding:14px 14px;min-height:120px;display:flex;align-items:center;font:700 16px/1.3 Overskrift,Tekst,sans-serif}
+.card small{display:block;font:11px Tekst,sans-serif;color:#555;margin-top:6px}
+.ck{display:inline-block;width:14px;height:14px;border:1.5px solid #1b1e27;margin-right:6px;vertical-align:-2px}
+</style></head><body><div class="page">
+<div class="bar"></div>
+<div class="head"><div><div class="kicker">Sagbruket · Stasjon 6 · Byggeplassen</div><h1>Planleggingsark</h1></div><div class="name">Navn: <span></span></div></div>
+<h2>1. Valgt produkt</h2>
+<p><span class="ck"></span>Ingeborgs svar (brev eller monolog, 250–400 ord) &nbsp; <span class="ck"></span>Lydfortelling (3–5 min)<br>
+<span class="ck"></span>Utstillingsvegg: Tollak i ett rom &nbsp; <span class="ck"></span>Sammenligning: Tollak og Doppler</p>
+<h2>2. Planen</h2>
+<table><tbody><tr><th style="width:38%">Hva vil jeg vise om Tollak?</th><td class="w" style="height:48px"></td></tr><tr><th style="width:38%">Hvilket tema står i sentrum?</th><td class="w" style="height:48px"></td></tr><tr><th style="width:38%">To virkemidler jeg bruker (og hvorfor)</th><td class="w" style="height:48px"></td></tr><tr><th style="width:38%">Sitat fra boka jeg bygger på (med sidetall)</th><td class="w" style="height:48px"></td></tr><tr><th style="width:38%">Hvem er mottakeren?</th><td class="w" style="height:48px"></td></tr></tbody></table>
+<p style="margin-top:6px"><b>Godkjent av lærer:</b> ____________________</p>
+<h2>3. Tilbakemelding: to rette planker og én skjev spiker</h2>
+<table><tbody>
+<tr><th style="width:38%">Rett planke 1: dette er bra</th><td class="w" style="height:44px"></td></tr>
+<tr><th>Rett planke 2: dette er bra</th><td class="w" style="height:44px"></td></tr>
+<tr><th>Skjev spiker: dette bør rettes</th><td class="w" style="height:44px"></td></tr>
+<tr><th>Gitt av (navn)</th><td class="w" style="height:30px"></td></tr></tbody></table>
+<h2>4. Dette endret jeg etter tilbakemeldingen</h2>
+<div class="box"><br><br><br></div>
+<h2>Leveres</h2>
+<p><span class="ck"></span>Produktet &nbsp; <span class="ck"></span>Refleksjonsnotat (fem setninger) &nbsp; <span class="ck"></span>Kildeliste</p>
+</div></body></html>

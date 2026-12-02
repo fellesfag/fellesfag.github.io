@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagbruket: Tollak til Ingeborg</title>
+<style>
+@font-face{font-family:Overskrift;src:url(../fonter/overskrift.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Tekst;src:url(../fonter/tekst.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Tekst;src:url(../fonter/tekst-fet.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161b);--ink:light-dark(#1b1e27,#f1efe9);--soft:light-dark(#4a4f5c,#c3c6cf);--line:light-dark(#1b1e27,#f1efe9);--panel:light-dark(#f6f4ef,#1f2128)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Tekst,"Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Overskrift,Tekst,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);height:14px;margin:18px 0 26px;border-radius:8px;overflow:hidden}
+.saw{width:84px;height:84px;color:var(--ink);flex:none}
+.lead{font-size:19px;margin:12px 0 0;max-width:36em}
+.strip span:nth-child(1){background:#e0a458}
+.strip span:nth-child(2){background:#f2d16b}
+.strip span:nth-child(3){background:#86c295}
+.strip span:nth-child(4){background:#7bb4e0}
+.strip span:nth-child(5){background:#b99be6}
+.strip span:nth-child(6){background:#ee7f77}
+
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.ttl{display:flex;gap:18px;align-items:center}
+.top h1{font-size:clamp(34px,6vw,56px);font-weight:800}
+.letter{margin-top:18px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px 20px}
+.letter p{margin:0 0 8px}.letter p:last-child{margin:0}
+.pass{border:2px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--panel)}
+.pass h2{font-size:22px}
+.stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 10px}
+.stamp{aspect-ratio:1;border:2px dashed var(--soft);border-radius:50%;display:grid;place-items:center;font:700 15px Overskrift,sans-serif;color:var(--soft);text-align:center;line-height:1.1}
+.stamp.on{border:3px solid var(--line);color:#1b1e27;transform:rotate(-8deg)}
+.small{font-size:15px;color:var(--soft);margin:0}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:4px solid var(--line);border-radius:20px;overflow:hidden;background:var(--line)}
+.room{all:unset;box-sizing:border-box;cursor:pointer;min-height:170px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;color:#1b1e27;outline-offset:-6px;position:relative;margin:2px}
+.room:focus-visible{outline:4px solid var(--line)}
+.room:hover .go,.room[aria-current=true] .go{text-decoration:underline}
+.room .no{font:800 15px Overskrift,sans-serif}
+.room h3{font-size:clamp(20px,2.4vw,27px);font-weight:700}
+.room .go{font-weight:700;font-size:16px}
+.room .done{position:absolute;top:14px;right:16px;width:54px;height:54px;border:3px solid #1b1e27;border-radius:50%;display:grid;place-items:center;font:800 11px Overskrift,sans-serif;transform:rotate(-12deg);background:rgba(255,255,255,.55)}
+.room[aria-current=true]{box-shadow:inset 0 0 0 5px #1b1e27}
+.entry{display:flex;justify-content:center;margin-top:10px;font:700 15px Overskrift,sans-serif;color:var(--soft)}
+.detail{border-top:8px solid var(--c)}
+.dhead{margin-bottom:20px}
+.dhead h2{font-size:clamp(30px,4.5vw,46px);font-weight:800}
+.tag{display:inline-block;font:700 15px Overskrift,sans-serif;background:var(--c);color:#1b1e27;border-radius:999px;padding:4px 14px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.task{border:2px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden;background:var(--bg)}
+.task h3{font-size:21px;background:var(--t);padding:12px 18px;border-bottom:2px solid var(--line)}
+.task .in{padding:12px 18px 14px}
+.task ol,.task ul{margin:0;padding-left:1.3em}.task li{margin:4px 0}
+.note{margin-top:10px;display:flex;gap:10px;align-items:flex-start;background:var(--panel);border-radius:10px;padding:8px 12px;font-size:16px}
+.note b{white-space:nowrap}
+.side{display:flex;flex-direction:column;gap:16px}
+.box{border:2px solid var(--line);border-radius:16px;padding:14px 18px;background:var(--panel)}
+.box h3{font-size:19px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em}.box li{margin:6px 0}
+.ticket{background:var(--t);border:2px dashed var(--line)}
+.warn{border:3px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:18px;background:var(--t)}
+.warn h3{font-size:20px;margin-bottom:6px}.warn p{margin:0}
+.btn{font:700 17px Overskrift,Tekst,sans-serif;min-height:48px;padding:10px 18px;border:2px solid var(--line);border-radius:12px;background:var(--c);color:#1b1e27;cursor:pointer;width:100%}
+.btn:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.nav .btn{width:auto}
+footer{font-size:15px;color:var(--soft)}
+@media(max-width:860px){.top,.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.room{min-height:140px;padding:14px}.room .done{width:44px;height:44px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.stamp.on{transform:none}}
+
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <div class="ttl"><svg class="saw" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="60" cy="60" r="8" fill="currentColor"/><path d="M60 8l6 12h-12zM60 112l-6-12h12zM8 60l12-6v12zM112 60l-12 6v-12zM23 23l13 3-9 9zM97 97l-13-3 9-9zM97 23l-3 13-9-9zM23 97l3-13 9 9z" fill="currentColor"/></svg><h1>Sagbruket</h1></div>
+      <p class="lead">Boka er stokken. Du sager den opp i seks stasjoner og bygger noe nytt av plankene: Tollak, språket, fortelleren og temaene.</p>
+      <div class="letter">
+        <p><b>Til ny sagbruksarbeider!</b> Tollak har drevet sagbruket i en menneskealder. Nå snakker han til Ingeborg, og vi hører på. Hjelp oss å finne ut hvem han er, og hva han ikke sier.</p>
+        <p><b>Slik jobber du:</b> Velg en stasjon i kartet. Gjør oppgavene. Skriv i <b>arbeidsheftet</b> ditt. Lever utgangsbilletten, og få stempel på arbeidskortet.</p>
+      </div>
+    </div>
+    <aside class="pass" aria-label="Arbeidskort">
+      <h2>Arbeidskortet ditt</h2>
+      <div class="stamps" id="stamps"></div>
+      <p class="small" id="passtext"></p>
+      <p class="small">Stemplene lagres bare i denne nettleseren.</p>
+    </aside>
+  </div>
+  <div class="wrap"><div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+</header>
+<main>
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2 style="font-size:24px;margin-bottom:14px">Velg en stasjon</h2>
+      <div class="map" id="map"></div>
+      <div class="entry">Fra stokk til planke: start på stasjon 1 ↑</div>
+    </div>
+  </section>
+  <section class="band detail" id="detail" aria-live="polite"></section>
+</main>
+<footer class="band"><div class="wrap">Spørsmål underveis? Spør læreren. Alt du skriver i arbeidsheftet, kan du bruke i ditt eget produkt til slutt.</div></footer>
+<script>
+{
+
+const rooms=[{"n": 1, "navn": "Tømmerlageret", "sub": "Før du leser", "mal": "Se på boka utenfra, og møt Tollak for første gang.", "tasks": [{"h": "A: Boka utenfra", "steg": ["Se på omslaget og tittelen. Hvem tror du Tollak er? Hvem er Ingeborg?", "Fyll ut tabellen «Jeg vet · Jeg tror · Jeg lurer på».", "Les faktaboksen om boka, og legg til det du lærte."], "note": "Arbeidsheftet, stasjon 1 A"}, {"h": "B: Første møte med Tollak", "steg": ["Les starten av utdraget to ganger. Første gang for å følge med, andre gang med blyant.", "Hvem snakker? Til hvem? Hvor er vi, og når? Skriv stikkord.", "Understrek tre ord du ikke kjenner. Boka er på nynorsk: Gjett først, og sjekk etterpå."], "note": "Arbeidsheftet, stasjon 1 B"}], "fakta": ["Om boka", "«Tollak til Ingeborg» er en roman av Tore Renberg. Den kom ut i 2020 og er skrevet på nynorsk. Tollak er en gammel mann som bor ved en sagplass. Han snakker til Ingeborg, kona si, som er død."], "res": [["Tore Renberg (Store norske leksikon)", "https://snl.no/Tore_Renberg"], ["Ordbokene.no (nynorsk og bokmål)", "https://ordbokene.no"]], "billett": "Fullfør setningen: «Etter første møte tror jeg at Tollak er en mann som …». Bruk ett ord eller uttrykk fra teksten som bevis.", "hvor": "Arbeidsheftet, stasjon 1", "c": "#e0a458", "tl": "#fbe9cf", "td": "#4a3317"}, {"n": 2, "navn": "Sagbenken", "sub": "Karakteristikk av Tollak", "mal": "Finn ut hvem Tollak er, og bevis det med sitater.", "tasks": [{"h": "A: Sitatsaga", "steg": ["Finn minst seks sitater i utdraget som sier noe om Tollak.", "Sorter dem på karakteristikkarket: Hva han gjør · Hva han sier · Hva han tenker · Hva andre sier om ham · Hvor og hvordan han bor.", "Skriv ett stikkord ved hvert sitat: Hva sier det om ham?"], "note": "Karakteristikkarket (utskrift) og arbeidsheftet, 2 A"}, {"h": "B: Rette og skjeve", "steg": ["Velg tre egenskapsord om Tollak: stolt · ømsint · hard · ensom · sint · ærlig · sta · sårbar · stille · streng · omsorgsfull.", "Finn minst ett sitat som viser hvert ord.", "Finn to ord som ser ut til å stride mot hverandre. Hva sier det om Tollak at begge kan stemme?"], "note": "Arbeidsheftet, stasjon 2 B"}, {"h": "C: Hvilket verktøy er Tollak?", "steg": ["Tenk på verktøyene dere kjenner fra verkstedet. Hvilket ligner mest på Tollak?", "Forklar valget i to setninger, og bruk ett sitat.", "Del med gruppa. Er dere enige?"], "note": "Arbeidsheftet, stasjon 2 C"}], "tips": ["Slik bygger du et godt svar (PEF)", ["Påstand: Tollak er …", "Eksempel: «sitat fra utdraget»", "Forklaring: Dette viser at …"]], "res": [], "billett": "Skriv en karakteristikk av Tollak på 5–6 setninger. Bruk påstand, sitat og forklaring minst to ganger.", "hvor": "Arbeidsheftet, stasjon 2", "c": "#f2d16b", "tl": "#fdf1c7", "td": "#4a3d10"}, {"n": 3, "navn": "Høvleriet", "sub": "Språket i boka", "mal": "Se hvordan språket er høvlet til, og hva det gjør med deg som leser.", "tasks": [{"h": "A: Nynorskjakt", "steg": ["Finn åtte ord eller former i utdraget som er nynorsk, og skriv dem på bokmål.", "Finn minst ett ord som høres ut som talemål eller gammelt språk. Hva ville dere sagt i stedet?", "Hva gjør det med leseopplevelsen at romanen er på nynorsk og ikke på bokmål?"], "note": "Språkarket (utskrift) og arbeidsheftet, 3 A"}, {"h": "B: Les høyt", "steg": ["Les én side høyt i par. Én leser, én lytter.", "Lytteren setter en strek hver gang leseren stopper eller tar pust.", "Snakk om rytmen: Er setningene korte eller lange? Gjentar noe seg? Hva gjør det med stemningen?"], "note": "Arbeidsheftet, stasjon 3 B"}, {"h": "C: Virkemiddelsaga", "steg": ["Bruk virkemiddelkortene til høyre.", "Finn tre virkemidler i utdraget. Skriv sitatet og hva det gjør med deg som leser.", "Velg ett virkemiddel du kunne tenkt deg å bruke selv. Hvorfor det?"], "note": "Språkarket (utskrift) og arbeidsheftet, 3 C"}], "boks": ["Virkemiddelkort", ["Gjentakelse: noe sies flere ganger, så vi merker at det er viktig.", "Kontrast: to ting som er svært ulike, settes mot hverandre.", "Bilde: noe forklares ved å ligne det på noe annet.", "Korte setninger: rask rytme, ofte spenning eller hardhet.", "Detaljer fra arbeid og natur: små ting som viser hvordan personen lever.", "Spørsmål til seg selv: personen tenker høyt, og vi hører tankene."]], "res": [["Ordbokene.no", "https://ordbokene.no"]], "billett": "Velg én linje fra utdraget som du synes er særlig sterk. Forklar hvilket virkemiddel som er brukt, og hvilken virkning det har.", "hvor": "Arbeidsheftet, stasjon 3", "c": "#86c295", "tl": "#dcf0e1", "td": "#143b23"}, {"n": 4, "navn": "Tørkeloftet", "sub": "Forteller og fortellermåte", "mal": "Det som ikke blir sagt, ligger og tørker. Finn ut hvem som forteller, og hva han unngår.", "tasks": [{"h": "A: Hvem snakker til hvem?", "steg": ["Fyll ut tabellen: Hvem forteller? Til hvem? Når (nå eller før)? Hvor?", "Er det jeg-form, du-form eller han-form? Gi to sitater som viser det.", "Hva er spesielt med å fortelle til en som ikke kan svare?"], "note": "Forteller-arket (utskrift) og arbeidsheftet, 4 A"}, {"h": "B: Det som ligger og tørker", "steg": ["Finn tre ting teksten antyder, men ikke sier rett ut.", "Skriv hva du tror ligger bak. Hvilke ord i teksten får deg til å tro det?", "Hvorfor lar forfatteren noe stå usagt? Hva gjør det med deg som leser?"], "note": "Arbeidsheftet, stasjon 4 B"}, {"h": "C: Kan vi stole på ham?", "steg": ["En upålitelig forteller forteller ikke hele sannheten, med vilje eller uten å vite det.", "Finn en setning der Tollak forklarer, forsvarer eller pynter på noe.", "Stem i gruppa: Stoler vi på Tollak? Alle må begrunne med et sitat."], "note": "Arbeidsheftet, stasjon 4 C"}, {"h": "D: Sidespor (valgfritt): Doppler", "steg": ["Har dere lest eller hørt om «Doppler» av Erlend Loe (2004)? Begge romanene handler om en mann som trekker seg unna samfunnet.", "Fyll ut sammenligningstabellen: tone, humor, forteller og språk.", "Hva sier forskjellene om hva en forfatter kan gjøre med samme slags tema?"], "note": "Forteller-arket (utskrift), del 2"}], "boks": ["Begreper", ["Jeg-forteller: personen i boka forteller selv, med jeg.", "Monolog: én person snakker, uten at noen svarer.", "Synsvinkel: hvem sine tanker og opplevelser vi får del i.", "Upålitelig forteller: vi kan ikke stole fullt og helt på det han sier.", "Det usagte: det teksten antyder uten å si det rett ut."]], "res": [], "billett": "Hva ville vært annerledes hvis Tollak snakket til barna sine i stedet for til Ingeborg? Svar med tre setninger.", "hvor": "Arbeidsheftet, stasjon 4", "c": "#7bb4e0", "tl": "#dcebfb", "td": "#14304d"}, {"n": 5, "navn": "Gården", "sub": "Tema og samfunn", "mal": "Finn det boka handler om under overflaten, og snakk om det sammen.", "varsel": ["Før dere begynner", "Romanen handler om vold, skam og noe Tollak har gjort som er vondt å høre om. Du bestemmer selv hva du deler, og du kan si pass. Snakk om boka og personene, ikke om deg selv, med mindre du selv vil. Hvis noe blir vanskelig, si fra til læreren."], "tasks": [{"h": "A: Utside og innside", "steg": ["Del arket med en strek. Til venstre: Hva ser andre av Tollak utenfra? Til høyre: Hva får vi vite om ham innenfra?", "Er forskjellen stor? Hvem tar feil om hvem?", "Hvorfor er det lett å dømme noen utenfra?"], "note": "Arbeidsheftet, stasjon 5 A"}, {"h": "B: Temaer", "steg": ["Velg to temaer: far og barn · ensomhet · skam og hemmelighet · å bli gammel · kjærlighet · makt og vold · å høre til.", "Finn ett sitat for hvert tema.", "Hvilket tema står sterkest i utdraget? Hvorfor?"], "note": "Arbeidsheftet, stasjon 5 B"}, {"h": "C: Samtale med påstandskort", "steg": ["Dra ett påstandskort i gruppa. Alle skriver stikkord i to minutter.", "Én åpner med en påstand og en grunn. Neste svarer: «Jeg er enig fordi …» eller «Jeg er uenig fordi …».", "Bruk ett sitat fra boka, og lytt ferdig før du svarer."], "note": "Påstandskortene (utskrift)"}, {"h": "D: Fra boka til livet", "steg": ["Hva lærer gutter og menn at de kan si og ikke si? Ser du noe av det i boka?", "Finn ett eksempel fra samfunnet i dag der noen blir stående utenfor fordi andre dømmer utenfra. Ikke nevn navn."], "note": "Arbeidsheftet, stasjon 5 D"}], "res": [["Mental Helses hjelpetelefon: 116 123 (døgnåpen)", ""], ["Alarmtelefonen for barn og unge: 116 111", ""]], "billett": "Hvilket tema står sterkest i utdraget ditt? Svar med et sitat og en forklaring på hvorfor temaet angår folk i dag.", "hvor": "Arbeidsheftet, stasjon 5", "c": "#b99be6", "tl": "#ebe3fc", "td": "#2e2452"}, {"n": 6, "navn": "Byggeplassen", "sub": "Ditt eget produkt", "mal": "Bygg et produkt som viser at du har forstått Tollak.", "tasks": [{"h": "1. Velg produkt", "steg": ["Ingeborgs svar: Skriv et brev eller en monolog der Ingeborg svarer Tollak (250–400 ord).", "Lydfortelling: Ta opp 3–5 minutter der Tollak eller Ingeborg snakker.", "Utstillingsvegg: «Tollak i ett rom» med sitater, bilder og forklaringer.", "Sammenligning: Tollak og Doppler i en kort podkast eller tekst."], "note": "Planleggingsarket (utskrift)"}, {"h": "2. Planlegg", "steg": ["Fyll ut planleggingsarket: Hva vil du vise om Tollak? Hvilke to virkemidler bruker du? Hvilket sitat henter du fra boka?", "Få planen godkjent av læreren."], "note": "Planleggingsarket (utskrift) og arbeidsheftet, 6"}, {"h": "3. Lag og få tilbakemelding", "steg": ["Lag et utkast.", "Bytt med en annen gruppe. Gi «to rette planker og én skjev spiker»: to ting som er bra og én ting som bør rettes.", "Rett opp, og lever."], "note": "Planleggingsarket (utskrift)"}, {"h": "4. Lever", "steg": ["Produktet.", "Et refleksjonsnotat på fem setninger: Hva valgte du, og hvorfor?", "Kildeliste: boka, utdraget og andre kilder du har brukt."], "note": "Arbeidsheftet, stasjon 6"}], "boks": ["Slik vurderes produktet", ["Tolkning: Du bruker sitater og forklarer hva de viser om Tollak og temaene.", "Språk og fortellermåte: Du viser at du forstår virkemidler og fortellerform, og bruker dem selv.", "Produktet: Sjangeren er tydelig, oppbygningen god, og skrift, lyd eller bilde virker sammen.", "Bearbeiding: Du har brukt tilbakemeldingen til å gjøre produktet bedre."]], "res": [], "billett": "Presenter produktet for en annen gruppe, og svar på to spørsmål.", "hvor": "Presentasjonen", "c": "#ee7f77", "tl": "#fbdedc", "td": "#4d1b18"}];
+const KEY='tollak-arbeidskort';
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}};
+let current=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function renderPass(){
+  $('stamps').innerHTML=rooms.map(r=>`<div class="stamp${done.has(r.n)?' on':''}" style="${done.has(r.n)?'background:'+r.c:''}">${done.has(r.n)?'Stasjon '+r.n+'<br>OK':'Stasjon '+r.n}</div>`).join('');
+  $('passtext').textContent=done.size===6?'Alle seks stempler! Du er ferdig utlært ved sagbruket.':`${done.size} av 6 stempler`;
+}
+function renderMap(){
+  $('map').innerHTML=rooms.map(r=>`<button class="room" style="background:${r.c}" data-n="${r.n}" aria-current="${r.n===current}"><span class="no">Stasjon ${r.n}</span><h3>${esc(r.navn)}</h3><span>${esc(r.sub)}</span><span class="go">Gå inn →</span>${done.has(r.n)?'<span class="done" aria-label="Stemplet">GODKJENT</span>':''}</button>`).join('');
+}
+function link(l){return l[1]?`<li><a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a></li>`:`<li>${esc(l[0])}</li>`}
+function renderDetail(){
+  const d=$('detail');
+  if(!current){d.style.setProperty('--c','var(--line)');d.innerHTML='<div class="wrap"><p class="lead" style="margin:0">Trykk på en stasjon i kartet for å se oppgavene. Begynn på stasjon 1.</p></div>';return}
+  const r=rooms[current-1];
+  d.style.setProperty('--c',r.c);d.style.setProperty('--t',`light-dark(${r.tl},${r.td})`);
+  const side=[];
+  if(r.fakta)side.push(`<div class="box"><h3>${esc(r.fakta[0])}</h3><p style="margin:0">${esc(r.fakta[1])}</p></div>`);
+  if(r.boks)side.push(`<div class="box"><h3>${esc(r.boks[0])}</h3><ul>${r.boks[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`);
+  if(r.tips)side.push(`<div class="box"><h3>${esc(r.tips[0])}</h3><ul>${r.tips[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`);
+  if(r.res.length)side.push(`<div class="box"><h3>${r.n===5?'Hvis noe blir vanskelig':'Ressurser'}</h3><ul>${r.res.map(link).join('')}</ul></div>`);
+  d.innerHTML=`<div class="wrap">
+   <div class="dhead"><span class="tag">Stasjon ${r.n} · ${esc(r.sub)}</span><h2>${esc(r.navn)}</h2><p class="lead" style="margin-top:8px">${esc(r.mal)}</p></div>
+   ${r.varsel?`<div class="warn" role="note"><h3>${esc(r.varsel[0])}</h3><p>${esc(r.varsel[1])}</p></div>`:''}
+   <div class="grid"><div>${r.tasks.map(t=>`<div class="task"><h3>${esc(t.h)}</h3><div class="in"><ol>${t.steg.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="note"><b>Noter i:</b><span>${esc(t.note)}</span></div></div></div>`).join('')}</div>
+   <div class="side">
+    ${side.join('')}
+    <div class="box ticket"><h3>Utgangsbillett</h3><p style="margin:0 0 6px">${esc(r.billett)}</p><p class="small" style="color:inherit"><b>Skriv i:</b> ${esc(r.hvor)}</p></div>
+    <button class="btn" id="stampbtn">${done.has(r.n)?'Fjern stempelet':'Ferdig! Få stempel på kortet'}</button>
+    <div class="nav">${r.n>1?`<button class="btn ghost" data-go="${r.n-1}">← Stasjon ${r.n-1}</button>`:''}${r.n<6?`<button class="btn ghost" data-go="${r.n+1}">Stasjon ${r.n+1} →</button>`:''}</div>
+   </div></div></div>`;
+  $('stampbtn').onclick=()=>{done.has(r.n)?done.delete(r.n):done.add(r.n);save();renderAll()};
+  d.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go,true));
+}
+function renderAll(){renderPass();renderMap();renderDetail()}
+function go(n,scroll){current=n;if(location.hash!=='#stasjon-'+n)history.replaceState(null,'','#stasjon-'+n);renderAll();if(scroll)$('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+$('map').addEventListener('click',e=>{const b=e.target.closest('.room');if(b)go(+b.dataset.n,true)});
+function fromHash(){const m=location.hash.match(/^#stasjon-([1-6])$/);current=m?+m[1]:0;renderAll()}
+addEventListener('hashchange',fromHash);
+fromHash();
+
+}
+</script>
+</body>
+</html>
