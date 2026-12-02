@@ -1,10 +1,10 @@
-# Lærerplan: Sagbruket (Tollak til Ingeborg)
+# Lærerplan: Tollak til Ingeborg
 
 Et undervisningsopplegg i norsk om romanen «Tollak til Ingeborg» av Tore Renberg (Cappelen Damm, 2020).
 
 ## Ideen
 
-Boka er stokken. Elevene er nyansatte på Tollaks sagbruk og sager den opp i seks stasjoner: første møte, karakteristikk, språk, forteller, tema og samfunn. Til slutt bygger de sitt eget produkt av plankene. Konseptet henter bilder fra verkstedet, og passer særlig for yrkesfagelever på bygg og anlegg, men kan brukes i alle klasser.
+Elevene jobber seg gjennom seks stasjoner: første møte, karakteristikk, språk, forteller, tema og samfunn. Til slutt lager de sitt eget produkt. Opplegget er laget for Vg2 yrkesfag, men kan brukes i andre klasser.
 
 Hver stasjon kan stå alene. Du bestemmer selv rekkefølge, omfang og hvor mye tid du bruker. Opplegget har ingen fast tidsplan.
 
@@ -16,15 +16,13 @@ Hver stasjon kan stå alene. Du bestemmer selv rekkefølge, omfang og hvor mye t
 
 **Gjennomgående spørsmål:** Hva får vi vite om et menneske når han snakker til en som ikke kan svare?
 
-### Oppstartsbrevet (leses høyt)
+### Innledning til elevene (kan leses høyt)
 
-> *Til ny sagbruksarbeider!*
+> *Tollak er en gammel mann som snakker til Ingeborg, kona si, som er død. Du skal lese et utdrag og finne ut hvem han er, hvordan språket virker og hva boka handler om.*
 >
-> *Tollak har drevet sagbruket i en menneskealder. Nå snakker han til Ingeborg, og vi hører på. Hjelp oss å finne ut hvem han er, og hva han ikke sier.*
->
-> *Du får en stokk, og du skal sage den opp i seks stasjoner. Til slutt bygger du noe av plankene.*
+> *Du jobber deg gjennom seks stasjoner. Til slutt lager du et eget produkt.*
 
-**Arbeidskortet** er det digitale kortet på elevsiden, med ett stempel per stasjon. Hver stasjon avsluttes med en kort utgangsbillett, og stemplet gis når den er levert. Stemplene lagres bare i elevens egen nettleser, så de er en hjelp for eleven og ikke en vurdering. Svarene i arbeidsheftet er det du vurderer.
+**Fremdrift:** Elevsiden har en enkel oversikt der eleven markerer en stasjon som ferdig. Hver stasjon avsluttes med en kort utgangsbillett, og eleven markerer stasjonen når den er levert. Markeringene lagres bare i elevens egen nettleser, så de er en hjelp for eleven og ikke en vurdering. Svarene i arbeidsheftet er det du vurderer.
 
 ## Før du starter
 
@@ -52,14 +50,14 @@ Hver stasjon kan stå alene. Du bestemmer selv rekkefølge, omfang og hvor mye t
 
 | Stasjon | Navn | Hovedaktivitet | Læringsmål | Materiell |
 | --- | --- | --- | --- | --- |
-| 1 | Tømmerlageret | Boka utenfra, første møte med Tollak | 1 | Utdrag, arbeidshefte |
-| 2 | Sagbenken | Sitatsortering og karakteristikk | 1 | Karakteristikkarket |
-| 3 | Høvleriet | Nynorskjakt, høytlesing og virkemidler | 1 | Språkarket |
-| 4 | Tørkeloftet | Forteller, det usagte og upålitelig forteller | 1 | Forteller-arket |
-| 5 | Gården | Utside og innside, temaer og samtale | 1, 2 | Påstandskortene |
-| 6 | Byggeplassen | Eget produkt, tilbakemelding og vurdering | 3 | Planleggingsarket, rubrikken |
+| 1 | Før du leser | Boka utenfra, første møte med Tollak | 1 | Utdrag, arbeidshefte |
+| 2 | Karakteristikk | Sitatsortering og karakteristikk | 1 | Karakteristikkarket |
+| 3 | Språket | Nynorskjakt, høytlesing og virkemidler | 1 | Språkarket |
+| 4 | Forteller | Forteller, det usagte og upålitelig forteller | 1 | Forteller-arket |
+| 5 | Tema og samfunn | Utside og innside, temaer og samtale | 1, 2 | Påstandskortene |
+| 6 | Eget produkt | Eget produkt, tilbakemelding og vurdering | 3 | Planleggingsarket, rubrikken |
 
-## Stasjon 1: Tømmerlageret
+## Stasjon 1: Før du leser
 
 Elevene ser på boka utenfra og møter Tollak for første gang.
 
@@ -70,36 +68,35 @@ Elevene ser på boka utenfra og møter Tollak for første gang.
 
 **Hva du kan se etter i svarene:** At elevene skiller mellom det teksten sier og det de gjetter. At de merker at fortelleren snakker til noen, og at han snakker til Ingeborg og ikke til leseren.
 
-## Stasjon 2: Sagbenken
+## Stasjon 2: Karakteristikk
 
 Elevene bygger en karakteristikk av Tollak, og må bevise den med sitater.
 
-1. **Sitatsaga.** Elevene finner minst seks sitater og sorter dem på karakteristikkarket: hva han gjør, sier og tenker, hva andre sier om ham, og hvor og hvordan han bor. De skriver ett stikkord om hva hvert sitat viser.
-2. **Rette og skjeve.** Elevene velger tre egenskapsord og finner sitat til hvert. Så finner de to ord som strider mot hverandre. Omtaler av boka trekker fram spennet mellom hardhet og ømhet, så oppgaven er verdt å la ta tid.
-3. **Hvilket verktøy er Tollak?** En kort, åpen oppgave som bruker elevenes fagkunnskap. Svarene sier mye om hvordan de leser teksten. La gruppene være uenige.
+1. **Sitatjakt.** Elevene finner minst seks sitater og sorterer dem på karakteristikkarket: hva han gjør, sier og tenker, hva andre sier om ham, og hvor og hvordan han bor. De skriver ett stikkord om hva hvert sitat viser.
+2. **Egenskaper.** Elevene velger tre egenskapsord og finner sitat til hvert. Så finner de to ord som strider mot hverandre. Omtaler av boka trekker fram spennet mellom hardhet og ømhet, så oppgaven er verdt å la ta tid.
 
 **Utgangsbillett:** En karakteristikk på 5–6 setninger med påstand, sitat og forklaring minst to ganger. Vis modellen på tavla.
 
 **Hva du kan se etter:** Direkte og indirekte karakteristikk (hva han sier om seg selv og hva handlingene hans viser). At elevene begrunner med sitat og ikke bare mener noe. At de tør å la to motstridende egenskaper stå.
 
-## Stasjon 3: Høvleriet
+## Stasjon 3: Språket
 
 Elevene ser på språket: nynorsk, rytme og virkemidler.
 
 1. **Nynorskjakt.** Elevene finner åtte nynorske ord eller former og skriver dem på bokmål, og minst ett ord som høres ut som talemål eller gammelt språk. Samtal om hva nynorsken gjør med leseopplevelsen.
 2. **Les høyt.** I par leser den ene en side høyt, mens den andre setter en strek hver gang leseren stopper eller tar pust. Så snakker de om rytmen: korte eller lange setninger, gjentakelser, stemning.
-3. **Virkemiddelsaga.** Elevene bruker virkemiddelkortene (gjentakelse, kontrast, bilde, korte setninger, detaljer fra arbeid og natur, spørsmål til seg selv) og finner tre virkemidler i utdraget, med sitat og virkning.
+3. **Virkemidler.** Elevene bruker virkemiddelkortene (gjentakelse, kontrast, bilde, korte setninger, detaljer fra arbeid og natur, spørsmål til seg selv) og finner tre virkemidler i utdraget, med sitat og virkning.
 
 **Utgangsbillett:** Elevene velger én sterk linje og forklarer virkemiddel og virkning.
 
 **Hva du kan se etter:** At elevene beskriver virkningen og ikke bare navngir virkemiddelet («det gjør at …»). At de legger merke til at tekst som er lest høyt, oppleves annerledes enn tekst som er lest stille.
 
-## Stasjon 4: Tørkeloftet
+## Stasjon 4: Forteller
 
 Elevene ser på hvem som forteller, og hva som blir stående usagt.
 
 1. **Hvem snakker til hvem?** Elevene fyller ut forteller-arket: hvem, til hvem, når, hvor og hvilken form (jeg, du eller han). Samtal om hva som er spesielt med å fortelle til en som ikke kan svare. Dette er en monolog.
-2. **Det som ligger og tørker.** Elevene finner tre ting teksten antyder uten å si dem, og skriver hva de tror ligger bak, med ord fra teksten som belegg. Spør: Hvorfor lar forfatteren noe stå usagt?
+2. **Det som ikke blir sagt.** Elevene finner tre ting teksten antyder uten å si dem, og skriver hva de tror ligger bak, med ord fra teksten som belegg. Spør: Hvorfor lar forfatteren noe stå usagt?
 3. **Kan vi stole på ham?** Elevene finner et sted der Tollak forklarer, forsvarer eller pynter på noe, og stemmer i gruppa med sitat som begrunnelse. Begrepet er upålitelig forteller.
 4. **Sidespor: Doppler (valgfritt).** Hvis klassen kjenner «Doppler» av Erlend Loe (2004), kan de sammenligne tone, humor, forteller og språk. Begge romanene handler om en mann som trekker seg unna samfunnet, men tonen er svært ulik.
 
@@ -107,7 +104,7 @@ Elevene ser på hvem som forteller, og hva som blir stående usagt.
 
 **Hva du kan se etter:** At elevene skiller fortellerens tale fra det forfatteren gjør. At de bruker begrepene monolog, synsvinkel og upålitelig forteller riktig. Gode svar på utgangsbilletten ser at han kan si noe til Ingeborg som han ikke kan si til barna.
 
-## Stasjon 5: Gården
+## Stasjon 5: Tema og samfunn
 
 Elevene finner temaene og snakker om dem.
 
@@ -122,7 +119,7 @@ Begynn med varselet på elevsiden og gå gjennom samtalereglene. Dette er stasjo
 
 **Hva du kan se etter:** At elevene snakker om personene og ikke om seg selv. At de skiller mellom å forklare Tollak og å unnskylde ham. At de lytter ferdig før de svarer.
 
-## Stasjon 6: Byggeplassen
+## Stasjon 6: Eget produkt
 
 Elevene bygger et produkt som viser at de har forstått boka.
 
@@ -136,7 +133,7 @@ Elevene bygger et produkt som viser at de har forstått boka.
 **Gang i arbeidet:**
 
 1. Elevene fyller ut planleggingsarket: hva de vil vise, hvilket tema, to virkemidler, sitatgrunnlag og mottaker. Du godkjenner planen.
-2. De lager et utkast og bytter med en annen gruppe. Tilbakemeldingen heter «to rette planker og én skjev spiker»: to ting som er bra, og én ting som bør rettes.
+2. De lager et utkast og bytter med en annen gruppe. Tilbakemeldingen er to ting som er bra og én ting som bør bli bedre.
 3. De retter opp og leverer produktet, et refleksjonsnotat på fem setninger og en kildeliste.
 
 **Utgangsbillett:** Elevene presenterer produktet for en annen gruppe og svarer på to spørsmål.

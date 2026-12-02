@@ -1,6 +1,6 @@
-# Arbeidshefte: Sagbruket
+# Arbeidshefte: Tollak til Ingeborg
 
-Tollak til Ingeborg av Tore Renberg
+Roman av Tore Renberg
 
 Dette heftet er arbeidsboka di gjennom de seks stasjonene. Det du skriver her, blir råmaterialet til produktet ditt til slutt.
 
@@ -17,20 +17,20 @@ Dette heftet er arbeidsboka di gjennom de seks stasjonene. Det du skriver her, b
 | Klasse |   |
 | Gruppe |   |
 
-## Arbeidskort
+## Mine stasjoner
 
-Når du har levert utgangsbilletten på en stasjon, får du stempel av læreren.
+Når du har levert utgangsbilletten på en stasjon, markerer læreren den som ferdig.
 
-| Stasjon | Stempel | Det viktigste jeg lærte |
+| Stasjon | Ferdig | Det viktigste jeg lærte |
 | --- | --- | --- |
-| 1 Tømmerlageret: Før du leser |   |   |
-| 2 Sagbenken: Karakteristikk av Tollak |   |   |
-| 3 Høvleriet: Språket i boka |   |   |
-| 4 Tørkeloftet: Forteller og fortellermåte |   |   |
-| 5 Gården: Tema og samfunn |   |   |
-| 6 Byggeplassen: Ditt eget produkt |   |   |
+| 1 Før du leser: Første møte med Tollak |   |   |
+| 2 Karakteristikk: Hvem er Tollak? |   |   |
+| 3 Språket: Nynorsk, rytme og virkemidler |   |   |
+| 4 Forteller: Hvem snakker, og hva sies ikke? |   |   |
+| 5 Tema og samfunn: Hva handler boka om? |   |   |
+| 6 Eget produkt: Vis hva du har forstått |   |   |
 
-## Stasjon 1: Tømmerlageret (oransje)
+## Stasjon 1: Før du leser (oransje)
 
 **Mål:** Se på boka utenfra, og møt Tollak for første gang.
 
@@ -66,11 +66,11 @@ Når du har levert utgangsbilletten på en stasjon, får du stempel av læreren.
 |   |
 |   |
 
-## Stasjon 2: Sagbenken (gul)
+## Stasjon 2: Karakteristikk (gul)
 
 **Mål:** Finn ut hvem Tollak er, og bevis det med sitater.
 
-### A: Sitatsaga
+### A: Sitatjakt
 
 Bruk også karakteristikkarket (utskrift).
 
@@ -83,7 +83,7 @@ Bruk også karakteristikkarket (utskrift).
 |   |   |
 |   |   |
 
-### B: Rette og skjeve
+### B: Egenskaper
 
 | Egenskapsord | Sitat (med sidetall) |
 | --- | --- |
@@ -92,14 +92,6 @@ Bruk også karakteristikkarket (utskrift).
 |   |   |
 
 To ord som strider mot hverandre, og hva det sier om Tollak:
-
-| Mitt svar |
-| --- |
-|   |
-|   |
-|   |
-
-### C: Hvilket verktøy er Tollak?
 
 | Mitt svar |
 | --- |
@@ -122,9 +114,9 @@ Husk: Påstand, eksempel (sitat) og forklaring.
 |   |
 |   |
 
-## Stasjon 3: Høvleriet (grønn)
+## Stasjon 3: Språket (grønn)
 
-**Mål:** Se hvordan språket er høvlet til, og hva det gjør med deg som leser.
+**Mål:** Se hvordan språket er bygd opp, og hva det gjør med deg som leser.
 
 ### A: Nynorskjakt
 
@@ -155,7 +147,7 @@ Hvordan var rytmen? Korte eller lange setninger? Hva gjentok seg?
 |   |
 |   |
 
-### C: Virkemiddelsaga
+### C: Virkemidler
 
 | Virkemiddel | Sitat (med sidetall) | Hva gjør det med meg som leser? |
 | --- | --- | --- |
@@ -182,9 +174,9 @@ Virkemiddelet jeg kunne tenkt meg å bruke selv, og hvorfor:
 |   |
 |   |
 
-## Stasjon 4: Tørkeloftet (blå)
+## Stasjon 4: Forteller (blå)
 
-**Mål:** Det som ikke blir sagt, ligger og tørker. Finn ut hvem som forteller, og hva han unngår.
+**Mål:** Finn ut hvem som forteller, og hva han ikke sier.
 
 ### A: Hvem snakker til hvem?
 
@@ -203,7 +195,7 @@ Hva er spesielt med å fortelle til en som ikke kan svare?
 |   |
 |   |
 
-### B: Det som ligger og tørker
+### B: Det som ikke blir sagt
 
 | Det teksten antyder, men ikke sier | Hva tror jeg ligger bak, og hvilke ord får meg til å tro det? |
 | --- | --- |
@@ -256,7 +248,7 @@ Min mening, med begrunnelse:
 |   |
 |   |
 
-## Stasjon 5: Gården (lilla)
+## Stasjon 5: Tema og samfunn (lilla)
 
 **Mål:** Finn det boka handler om under overflaten, og snakk om det sammen.
 
@@ -320,9 +312,9 @@ Hvilket tema står sterkest, og hvorfor?
 |   |
 |   |
 
-## Stasjon 6: Byggeplassen (rød)
+## Stasjon 6: Eget produkt (rød)
 
-**Mål:** Bygg et produkt som viser at du har forstått Tollak.
+**Mål:** Lag et produkt som viser at du har forstått Tollak.
 
 Bruk planleggingsarket (utskrift) til planen og tilbakemeldingen.
 

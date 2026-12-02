@@ -1,6 +1,6 @@
-# Sagbruket: Tollak til Ingeborg
+# Tollak til Ingeborg
 
-Et undervisningsopplegg i norsk om romanen «Tollak til Ingeborg» av Tore Renberg. Elevene er nyansatte på Tollaks sagbruk. De sager boka opp i seks stasjoner (første møte, karakteristikk, språk, forteller, tema og samfunn) og bygger til slutt sitt eget produkt.
+Et undervisningsopplegg i norsk om romanen «Tollak til Ingeborg» av Tore Renberg. Elevene jobber seg gjennom seks stasjoner (første møte, karakteristikk, språk, forteller, tema og samfunn) og lager til slutt sitt eget produkt.
 
 Opplegget har ingen fast tidsplan. Hver stasjon kan stå alene.
 
@@ -14,19 +14,19 @@ Opplegget har ingen fast tidsplan. Hver stasjon kan stå alene.
 
 | Stasjon | Navn | Innhold |
 | --- | --- | --- |
-| 1 | Tømmerlageret | Før du leser: boka utenfra og første møte med Tollak |
-| 2 | Sagbenken | Karakteristikk av Tollak med sitater |
-| 3 | Høvleriet | Språket: nynorsk, rytme og virkemidler |
-| 4 | Tørkeloftet | Forteller, det usagte og upålitelig forteller |
-| 5 | Gården | Tema og samfunn: utside og innside, samtale |
-| 6 | Byggeplassen | Eget produkt, tilbakemelding og vurdering |
+| 1 | Før du leser |  boka utenfra og første møte med Tollak |
+| 2 | Karakteristikk | Karakteristikk av Tollak med sitater |
+| 3 | Språket | Språket: nynorsk, rytme og virkemidler |
+| 4 | Forteller | Forteller, det usagte og upålitelig forteller |
+| 5 | Tema og samfunn | Tema og samfunn: utside og innside, samtale |
+| 6 | Eget produkt | Eget produkt, tilbakemelding og vurdering |
 
 ## Innhold i mappen
 
 | Mappe / fil | Hva det er | For hvem |
 | --- | --- | --- |
 | [`index.html`](index.html) | Startside med lenker til alt | Alle |
-| [`elev/index.html`](elev/index.html) | Den digitale stien med stasjonskart og arbeidskort | Elever |
+| [`elev/index.html`](elev/index.html) | Den digitale stien med stasjonskart | Elever |
 | [`laerer/laeringssti.md`](laerer/laeringssti.md) (+ `.docx`) | Lærerplan: stasjon for stasjon, vurdering og tips | Lærer |
 | [`elevark/arbeidshefte.docx`](elevark/arbeidshefte.docx) (+ `.md`) | Arbeidsheftet elevene fyller ut, fargekodet per stasjon | Elever |
 | [`utskrift/`](utskrift/) | Utskriftsark som HTML (åpne i nettleser og skriv ut) | Lærer |
@@ -59,5 +59,5 @@ Last opp innholdet i mappen til et GitHub-repo (for eksempel som undermappe), og
 ## Merknader
 
 - Sidene bruker skriftene i `fonter/`, så de virker uten nett.
-- Arbeidskortet lagres bare i nettleseren til hver elev.
+- Markeringene på elevsiden lagres bare i nettleseren til hver elev.
 - Anmeldelser og faktaopplysninger i lærerplanen bør sjekkes mot boka før bruk.

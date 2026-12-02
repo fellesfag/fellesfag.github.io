@@ -57,7 +57,7 @@ const FAG = [
         ] } },
         { id: "drama", navn: "Drama", tekst: "Skuespill og scenetekster.", ressurser: [] },
         { id: "romaner", navn: "Romaner", tekst: "Lange fortellinger.", ressurser: [
-          { type: "Megaoppdrag", tittel: "Sagbruket: Tollak til Ingeborg", tekst: "Boka er stokken. Elevene sager den opp i seks stasjoner om karakteristikk, språk, forteller og tema, og bygger sitt eget produkt til slutt.", lenke: "oppdrag/tollak-til-ingeborg/index.html" },
+          { type: "Megaoppdrag", tittel: "Tollak til Ingeborg", tekst: "Seks stasjoner om romanen av Tore Renberg: karakteristikk, språk, forteller og tema. Elevene lager et eget produkt til slutt.", lenke: "oppdrag/tollak-til-ingeborg/index.html" },
         ], kjennetegn: {
         tittel: "Fem kjennetegn på en roman",
         merk: "En roman trenger ikke å ha alle kjennetegnene.",
