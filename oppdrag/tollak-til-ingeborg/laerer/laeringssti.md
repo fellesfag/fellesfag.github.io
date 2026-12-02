@@ -41,8 +41,6 @@ Hver stasjon kan stå alene. Du bestemmer selv rekkefølge, omfang og hvor mye t
 
 Sidene gir også svar på mange av spørsmålene: Tollak snakker til Ingeborg (s. 13–14), i dalen, i dag, med tilbakeblikk. Han snakker om «dei» som dømmer ham (s. 43 og 89).
 
-**Innholdsvarsel.** Anmeldelser beskriver romanen som mørk og ubehagelig, og den handler om vold og om noe Tollak har gjort som er vondt å høre om. Utdraget (s. 69) har en scene der Tollak forteller at han slo Ingeborg i hel. Elevene får en kort advarsel i faktaboksen på stasjon 1. Les utdraget selv først, og vurder om du vil si noe høyt før elevene begynner, og om noen skal få lese et annet sted. Stasjon 5 har et varsel til elevene med regler for samtalen: Ingen må dele noe personlig, alle kan si pass, og snakk om boka og personene. Hvis noe blir vanskelig, skal elevene si fra til deg. Elevsiden viser Mental Helses hjelpetelefon (116 123) og Alarmtelefonen for barn og unge (116 111). Gjør elevene kjent med skolens helsesykepleier.
-
 **Nynorsk.** Romanen er på nynorsk, og mange elever leser nynorsk sjelden. Det er en del av poenget, og stasjon 3 gjør det til en oppgave. La elevene bruke ordbokene.no, og godta at de gjetter først.
 
 **Fakta om boka** (sjekk gjerne selv):
@@ -115,7 +113,7 @@ Elevene ser på hvem som forteller, og hva som blir stående usagt.
 
 Elevene finner temaene og snakker om dem.
 
-Begynn med varselet på elevsiden og gå gjennom samtalereglene. Dette er stasjonen der innholdet kan gå nær elevene.
+Dette er stasjonen der samtalen er viktigst. Gå gjerne gjennom samtalereglene først: lytt ferdig, bruk sitat fra boka, snakk om boka og personene.
 
 1. **Utside og innside.** Elevene deler arket med en strek: hva andre ser av Tollak utenfra, og hva vi får vite innenfra. Store norske leksikon beskriver at romanen handler om gapet mellom utside og innside, og om hvordan folk leser hverandre feil. La elevene finne dette selv.
 2. **Temaer.** Elevene velger to temaer (far og barn, ensomhet, skam og hemmelighet, å bli gammel, kjærlighet, makt og vold, å høre til) og finner sitat til hvert.

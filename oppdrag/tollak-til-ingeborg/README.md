@@ -48,10 +48,6 @@ Opplegget har ingen fast tidsplan. Hver stasjon kan stå alene.
 
 Utdraget fra boka ligger ikke i mappa. Oppgavene fungerer med et hvilket som helst utdrag, og spør etter «utdraget ditt». Del det ut på papir eller i Teams, i tråd med skolens Kopinor-avtale. Ikke legg utdraget på en åpen nettside.
 
-## Innholdsvarsel
-
-Romanen handler om vold, skam og noe Tollak har gjort som er vondt å høre om. Les lærerplanen («Før du starter») før du velger utdrag.
-
 ## Publisere som nettside (GitHub Pages)
 
 Last opp innholdet i mappen til et GitHub-repo (for eksempel som undermappe), og åpne `index.html`. Elevsiden ligger i `elev/`.

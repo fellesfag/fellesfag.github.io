@@ -252,8 +252,6 @@ Min mening, med begrunnelse:
 
 **Mål:** Finn det boka handler om under overflaten, og snakk om det sammen.
 
-> **Før dere begynner:** Romanen handler om vold, skam og noe Tollak har gjort som er vondt å høre om. Du bestemmer selv hva du deler, og du kan si pass. Snakk om boka og personene, ikke om deg selv, med mindre du selv vil. Hvis noe blir vanskelig, si fra til læreren.
-
 ### A: Utside og innside
 
 | Hva ser andre av Tollak utenfra? | Hva får vi vite om ham innenfra? |
