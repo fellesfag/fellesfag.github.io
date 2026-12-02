@@ -5,70 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tollak til Ingeborg</title>
 <style>
-@font-face{font-family:Overskrift;src:url(fonter/overskrift.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:Tekst;src:url(fonter/tekst.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Tekst;src:url(fonter/tekst-fet.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Overskrift;src:url(fonter/overskrift.woff2) format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:Tekst;src:url(fonter/tekst.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Tekst;src:url(fonter/tekst-fet.woff2) format("woff2");font-weight:700;font-display:swap}
 
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161b);--ink:light-dark(#1b1e27,#f1efe9);--soft:light-dark(#4a4f5c,#c3c6cf);--line:light-dark(#1b1e27,#f1efe9);--panel:light-dark(#f6f4ef,#1f2128)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f2e9,#13181a);--ink:light-dark(#1d2a2c,#eef1ec);--soft:light-dark(#566360,#b3beba);--card:light-dark(#fffdf8,#1c2326);--line:light-dark(#ddd6c6,#2f3a3d)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.65 Tekst,"Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Overskrift,Tekst,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
-a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
-.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.strip{display:grid;grid-template-columns:repeat(6,1fr);height:14px;margin:18px 0 26px;border-radius:8px;overflow:hidden}
-.saw{width:84px;height:84px;color:var(--ink);flex:none}
-.lead{font-size:19px;margin:12px 0 0;max-width:36em}
-.strip span:nth-child(1){background:#e0a458}
-.strip span:nth-child(2){background:#f2d16b}
-.strip span:nth-child(3){background:#86c295}
-.strip span:nth-child(4){background:#7bb4e0}
-.strip span:nth-child(5){background:#b99be6}
-.strip span:nth-child(6){background:#ee7f77}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Tekst,Verdana,sans-serif}
+h1,h2{font-family:Overskrift,Tekst,sans-serif;line-height:1.1;margin:0}
+a{color:inherit;text-underline-offset:3px}
+.hero{background:#16312e;color:#f3efe4;padding:clamp(30px,6vw,70px) max(5vw,18px)}
+.hero .in{max-width:1060px;margin:0 auto}
+.body{max-width:calc(1060px + 2*max(5vw,18px));margin:0 auto}
+.hero h1{font-size:clamp(38px,7vw,68px);font-weight:800}
+.hero p{font-size:20px;max-width:34em;margin:14px 0 0;color:#d9e4e0}
+.dots{display:flex;gap:10px;margin-top:22px}
+.dots span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 15px Overskrift,sans-serif;color:#16312e}
+.body{padding:clamp(24px,4vw,48px) max(5vw,18px);display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.card h2{font-size:22px;margin-bottom:10px}
+.card ul{margin:0;padding-left:1.1em}.card li{margin:6px 0}
+.big{display:inline-block;margin-top:14px;padding:13px 24px;border-radius:999px;background:#16312e;color:#f3efe4;font:700 18px Overskrift,sans-serif;text-decoration:none}
 
-.ttl{display:flex;gap:18px;align-items:center}
-h1{font-size:clamp(34px,6vw,56px);font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.card{border:2px solid var(--ink);border-radius:16px;padding:18px 20px;background:var(--panel)}
-.card h2{font-size:22px;margin-bottom:8px}
-.card ul{margin:0;padding-left:1.1em}.card li{margin:4px 0}
-.big{display:block;margin-top:10px;padding:12px 16px;border:2px solid var(--ink);border-radius:12px;background:#e0a458;color:#1b1e27;font:700 18px Overskrift,sans-serif;text-decoration:none;text-align:center}
-small{color:var(--soft)}
 </style>
 </head>
 <body>
-<div class="wrap band">
-  <div class="ttl"><h1>Tollak til Ingeborg</h1></div>
-  <p class="lead">Et undervisningsopplegg i norsk om romanen av Tore Renberg. Elevene jobber seg gjennom seks stasjoner og lager et eget produkt til slutt.</p>
-  <div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-  <div class="grid">
-    <div class="card">
-      <h2>For elever</h2>
-      <ul>
-        <li>Den digitale stien med stasjonskart</li>
-        <li><a href="elevark/arbeidshefte.docx">Arbeidsheftet (Word)</a></li>
-      </ul>
-      <a class="big" href="elev/">Start oppdraget →</a>
-    </div>
-    <div class="card">
-      <h2>For lærer</h2>
-      <ul>
-        <li><a href="laerer/laeringssti.docx">Lærerplan (Word)</a> · <a href="laerer/laeringssti.md">Markdown</a></li>
-        <li><a href="README.md">Oversikt over mappa</a></li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>Utskriftsark</h2>
-      <ul>
-        <li><a href="utskrift/stasjon2-karakteristikk.html">Stasjon 2: Karakteristikkarket</a> · <a href="utskrift/pdf/stasjon2-karakteristikk.pdf">PDF</a></li>
-        <li><a href="utskrift/stasjon3-sprakarket.html">Stasjon 3: Språkarket</a> · <a href="utskrift/pdf/stasjon3-sprakarket.pdf">PDF</a></li>
-        <li><a href="utskrift/stasjon4-forteller.html">Stasjon 4: Forteller-arket</a> · <a href="utskrift/pdf/stasjon4-forteller.pdf">PDF</a></li>
-        <li><a href="utskrift/stasjon5-pastandskort.html">Stasjon 5: Påstandskort</a> · <a href="utskrift/pdf/stasjon5-pastandskort.pdf">PDF</a></li>
-        <li><a href="utskrift/stasjon6-planlegging.html">Stasjon 6: Planleggingsarket</a> · <a href="utskrift/pdf/stasjon6-planlegging.pdf">PDF</a></li>
-        <li><a href="utskrift/stasjon6-rubrikk.html">Stasjon 6: Vurderingsrubrikk</a> · <a href="utskrift/pdf/stasjon6-rubrikk.pdf">PDF</a></li>
-      </ul>
-    </div>
+<header class="hero"><div class="in">
+  <h1>Tollak til Ingeborg</h1>
+  <p>Et undervisningsopplegg i norsk om romanen av Tore Renberg. Elevene jobber seg gjennom seks stasjoner og lager et eget produkt til slutt.</p>
+  <div class="dots" aria-hidden="true"><span style="background:#e0a458">1</span><span style="background:#f2d16b">2</span><span style="background:#86c295">3</span><span style="background:#7bb4e0">4</span><span style="background:#b99be6">5</span><span style="background:#ee7f77">6</span></div>
+</div></header>
+<div class="body">
+  <div class="card">
+    <h2>For elever</h2>
+    <ul>
+      <li>Den digitale stien med seks stasjoner</li>
+      <li><a href="elevark/arbeidshefte.docx">Arbeidsheftet (Word)</a></li>
+    </ul>
+    <a class="big" href="elev/">Start oppdraget →</a>
+  </div>
+  <div class="card">
+    <h2>For lærer</h2>
+    <ul>
+      <li><a href="laerer/laeringssti.docx">Lærerplan (Word)</a> · <a href="laerer/laeringssti.md">Markdown</a></li>
+      <li><a href="README.md">Oversikt over mappa</a></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Utskriftsark</h2>
+    <ul>
+      <li><a href="utskrift/stasjon2-karakteristikk.html">Stasjon 2: Karakteristikkarket</a> · <a href="utskrift/pdf/stasjon2-karakteristikk.pdf">PDF</a></li>
+      <li><a href="utskrift/stasjon3-sprakarket.html">Stasjon 3: Språkarket</a> · <a href="utskrift/pdf/stasjon3-sprakarket.pdf">PDF</a></li>
+      <li><a href="utskrift/stasjon4-forteller.html">Stasjon 4: Forteller-arket</a> · <a href="utskrift/pdf/stasjon4-forteller.pdf">PDF</a></li>
+      <li><a href="utskrift/stasjon5-pastandskort.html">Stasjon 5: Påstandskort</a> · <a href="utskrift/pdf/stasjon5-pastandskort.pdf">PDF</a></li>
+      <li><a href="utskrift/stasjon6-planlegging.html">Stasjon 6: Planleggingsarket</a> · <a href="utskrift/pdf/stasjon6-planlegging.pdf">PDF</a></li>
+      <li><a href="utskrift/stasjon6-rubrikk.html">Stasjon 6: Vurderingsrubrikk</a> · <a href="utskrift/pdf/stasjon6-rubrikk.pdf">PDF</a></li>
+    </ul>
   </div>
 </div>
 </body>
