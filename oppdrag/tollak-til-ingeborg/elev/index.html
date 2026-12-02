@@ -51,6 +51,7 @@ button{font:inherit;color:inherit}
 .warn{border-left:8px solid var(--c);background:var(--card);border-radius:0 16px 16px 0;padding:16px 20px;margin-bottom:22px}
 .warn h3{font-size:20px;margin-bottom:4px}.warn p{margin:0}
 .help{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:24px}
+.box.withcover{display:flex;gap:18px;align-items:flex-start}.cover{width:110px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.25);flex:none}@media(max-width:520px){.box.withcover{flex-direction:column}}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
 .box h3{font-size:18px;margin-bottom:6px}
 .box ul{margin:0;padding-left:1.1em}.box li{margin:5px 0}.box p{margin:0}
@@ -113,7 +114,7 @@ function renderMain(){
   const r=rooms[current-1];
   m.style.setProperty('--c',r.c);m.style.setProperty('--tl',r.tl);m.style.setProperty('--td',r.td);
   const help=[];
-  if(r.fakta)help.push(`<div class="box"><h3>${esc(r.fakta[0])}</h3><p>${esc(r.fakta[1])}</p></div>`);
+  if(r.fakta)help.push(`<div class="box${r.n===1?' withcover':''}">${r.n===1?'<img class="cover" src="../bilder/omslag.jpg" width="566" height="900" alt="Omslaget til romanen Tollak til Ingeborg av Tore Renberg">':''}<div><h3>${esc(r.fakta[0])}</h3><p>${esc(r.fakta[1])}</p></div></div>`);
   if(r.boks)help.push(`<div class="box"><h3>${esc(r.boks[0])}</h3><ul>${r.boks[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`);
   if(r.tips)help.push(`<div class="box"><h3>${esc(r.tips[0])}</h3><ul>${r.tips[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`);
   if(r.res.length)help.push(`<div class="box"><h3>${r.n===5?'Hvis noe blir vanskelig':'Ressurser'}</h3><ul>${r.res.map(link).join('')}</ul></div>`);
