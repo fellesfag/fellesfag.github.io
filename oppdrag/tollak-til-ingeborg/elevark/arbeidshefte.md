@@ -36,7 +36,7 @@ Når du har levert utgangsbilletten på en stasjon, markerer læreren den som fe
 
 ### A: Boka utenfra
 
-| Jeg vet | Jeg tror | Jeg lurer på |
+| Jeg vet om boka (omslag, tittel, faktaboks) | Jeg tror om Tollak og Ingeborg | Jeg lurer på (spørsmål til boka) |
 | --- | --- | --- |
 |   |   |   |
 |   |   |   |
