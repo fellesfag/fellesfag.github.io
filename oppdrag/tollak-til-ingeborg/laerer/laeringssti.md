@@ -26,15 +26,22 @@ Hver stasjon kan stå alene. Du bestemmer selv rekkefølge, omfang og hvor mye t
 
 ## Før du starter
 
-**Utdraget.** Alle oppgavene er skrevet så de fungerer med et hvilket som helst utdrag fra romanen. De spør etter «utdraget ditt», sitat og sidetall, ikke bestemte sider. Utdraget ligger ikke i mappa. Del det ut på papir eller i Teams, slik skolens Kopinor-avtale tillater. Sjekk selv hva avtalen sier om omfang og digital deling. Utdraget skal ikke ligge på en åpen nettside.
+**Utdraget.** Oppgavene henviser til et utdrag på sju sider fra romanen: **s. 13–14, 35, 43, 61, 69 og 89** (Cappelen Damm 2020). Utdraget ligger ikke i mappa og skal ikke ligge på en åpen nettside. Del det ut på papir eller i Teams, slik skolens Kopinor-avtale tillater. Sjekk selv hva avtalen sier om omfang og digital deling. Har du et annet utdrag, kan du bytte sidetallene i oppgavene.
 
-**Velg utdraget med omhu.** Det fungerer best hvis det har:
+**Hva hver side gir deg:**
 
-- en passasje der Tollak snakker om seg selv (stasjon 1, 2 og 4)
-- en passasje med tydelig språklig rytme, gjerne korte linjer eller gjentakelser (stasjon 3)
-- minst ett sted der teksten antyder noe uten å si det (stasjon 4)
+| Side | Innhold | Brukes i |
+|---|---|---|
+| 13–14 | Åpningen: Tollak snakker om «den nye tida», dalen, Ingeborg. Han spør «Høyrer de?» og svarer seg selv. Oddo, Hillevi og Jan Vidar kommer. | Stasjon 1, 3, 4 |
+| 35 | Kjøkkenet. Ingeborg slakter fugl med kniv, Tollak snakker til henne. Teksten antyder at noe er i ferd med å skje. | Stasjon 2, 4 |
+| 43 | Ingeborg som lett og gild, broren Lars Åge, og hva bygda sier. | Stasjon 2, 3, 5 |
+| 61 | Hillevi, flaska, «den nye tida har trolla med hovudet hennar». Kort side som egner seg til høytlesing. | Stasjon 3 |
+| 69 | Tollak sier rett ut hva han gjorde med Ingeborg. «Eg er ikkje nokon drapsmann.» | Stasjon 2, 4, 5 |
+| 89 | Tollak holder stua som da Ingeborg bodde der. Stolen hennes. «Dei veit for fan kven eg er.» | Stasjon 3, 4, 5 |
 
-**Innholdsvarsel.** Anmeldelser beskriver romanen som mørk og ubehagelig, og den handler om vold og om noe Tollak har gjort som er vondt å høre om. Les gjerne hele boka før du velger utdrag, og sjekk at utdraget passer for klassen. Stasjon 5 har et varsel til elevene med regler for samtalen: Ingen må dele noe personlig, alle kan si pass, og snakk om boka og personene. Hvis noe blir vanskelig, skal elevene si fra til deg. Elevsiden viser Mental Helses hjelpetelefon (116 123) og Alarmtelefonen for barn og unge (116 111). Gjør elevene kjent med skolens helsesykepleier.
+Sidene gir også svar på mange av spørsmålene: Tollak snakker til Ingeborg (s. 13–14), i dalen, i dag, med tilbakeblikk. Han snakker om «dei» som dømmer ham (s. 43 og 89).
+
+**Innholdsvarsel.** Anmeldelser beskriver romanen som mørk og ubehagelig, og den handler om vold og om noe Tollak har gjort som er vondt å høre om. Utdraget (s. 69) har en scene der Tollak forteller at han slo Ingeborg i hel. Elevene får en kort advarsel i faktaboksen på stasjon 1. Les utdraget selv først, og vurder om du vil si noe høyt før elevene begynner, og om noen skal få lese et annet sted. Stasjon 5 har et varsel til elevene med regler for samtalen: Ingen må dele noe personlig, alle kan si pass, og snakk om boka og personene. Hvis noe blir vanskelig, skal elevene si fra til deg. Elevsiden viser Mental Helses hjelpetelefon (116 123) og Alarmtelefonen for barn og unge (116 111). Gjør elevene kjent med skolens helsesykepleier.
 
 **Nynorsk.** Romanen er på nynorsk, og mange elever leser nynorsk sjelden. Det er en del av poenget, og stasjon 3 gjør det til en oppgave. La elevene bruke ordbokene.no, og godta at de gjetter først.
 
@@ -62,7 +69,7 @@ Hver stasjon kan stå alene. Du bestemmer selv rekkefølge, omfang og hvor mye t
 Elevene ser på boka utenfra og møter Tollak for første gang.
 
 1. **Boka utenfra.** Elevene ser på omslag og tittel, og fyller ut «Jeg vet · Jeg tror · Jeg lurer på». Så leser de faktaboksen på elevsiden og legger til det de lærte.
-2. **Første møte.** De leser starten av utdraget to ganger. Første gang for å følge med, andre gang med blyant. De noterer hvem som snakker, til hvem, hvor og når. De understreker tre ukjente ord og gjetter før de slår opp.
+2. **Første møte.** De leser s. 13–14 to ganger. Første gang for å følge med, andre gang med blyant. De noterer hvem som snakker, til hvem, hvor og når. De understreker tre ukjente ord og gjetter før de slår opp.
 
 **Utgangsbillett:** «Etter første møte tror jeg at Tollak er en mann som …». Elevene bruker ett ord eller uttrykk fra teksten som bevis.
 
