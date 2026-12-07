@@ -151,7 +151,7 @@ document.querySelectorAll("main select, main input[type=checkbox]:not([data-done
   if (d[f.id] !== undefined) boks ? f.checked = d[f.id] : f.value = d[f.id];
   f.addEventListener("change", () => { d[f.id] = boks ? f.checked : f.value; lagre(); });
 });
-document.querySelectorAll(".sak").forEach((sak, i) => {
+document.querySelectorAll(".sorter .sak").forEach((sak, i) => {
   const valg = [...sak.querySelectorAll(".valg")];
   const marker = v => {
     valg.forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
