@@ -119,7 +119,10 @@ const FAG = [
     tekst: "Mennesker, samfunn, demokrati og økonomi.",
     tema: [
       { id: "identitet", navn: "Identitet og fellesskap", tekst: "Hvem er du, og hvor hører du til?", ressurser: [] },
-      { id: "demokrati", navn: "Demokrati og medborgerskap", tekst: "Politikk, rettigheter og deltakelse.", ressurser: [] },
+      { id: "demokrati", navn: "Demokrati og medborgerskap", tekst: "Politikk, rettigheter og deltakelse.", ressurser: [
+        { type: "Læringssti", tittel: "Demokrati og diktatur", tekst: "Åtte stasjoner om makt, tyranner, menneskerettigheter og folkestyre, med podkast til slutt.", lenke: "oppdrag/demokrati/laeringssti.html" },
+        { type: "Øving", tittel: "Puggekort: demokrati og diktatur", tekst: "Øv på begrepene med puggekort og quiz.", lenke: "oppdrag/demokrati/puggekort.html" },
+      ] },
       { id: "arbeidsliv", navn: "Arbeidsliv og økonomi", tekst: "Rettigheter på jobb, privatøkonomi og skatt.", ressurser: [
         { type: "Læringssti", tittel: "Sosial likhet og ulikhet", tekst: "Ni stasjoner om fattigdom, likestilling, sosial arv og befolkning.", lenke: "oppdrag/sosial-ulikhet.html" },
       ] },

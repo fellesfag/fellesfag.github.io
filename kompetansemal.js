@@ -73,6 +73,17 @@ const KOMPETANSEMAL = {
 // KOMPETANSEMÅL ØVERST PÅ EN TEMASIDE. Nøkkelen er "fag-id/tema-id" fra innhold.js.
 // "mal" er ordrett fra læreplanen, "jeg" er elevforklaringen, "eks" er praktiske eksempler.
 const TEMAMAL = {
+  "samfunnskunnskap/demokrati": [
+    { mal: "vurdere hvordan utøvelse av makt påvirker enkeltpersoner og samfunn",
+      jeg: "Å kunne vurdere hvordan bruk av makt påvirker enkeltmennesker og samfunnet",
+      eks: [["Tyrannen", "Forklare hvordan frykt og propaganda holdt en leder ved makta."]] },
+    { mal: "gjøre rede for grunnlaget for menneskerettighetene og utforske og gi eksempler på brudd på menneskerettighetene nasjonalt eller globalt",
+      jeg: "Å kunne forklare hva menneskerettighetene bygger på, og gi eksempler på brudd",
+      eks: [["Folket", "Vise hvem som ble rammet, og hvilken rettighet som ble brutt."]] },
+    { mal: "reflektere over hva det innebærer å være medborger, og sammenligne hvordan politiske systemer er organisert i forskjellige land og områder",
+      jeg: "Å kunne sammenligne demokrati og diktatur, og forklare hva det betyr å være medborger",
+      eks: [["Podkast", "Sammenligne tyranner og diskutere hva som beskytter demokratiet i Norge."]] },
+  ],
   "norsk/robust-til-eksamen": [
     { mal: "bruke ulike kilder på en kritisk, selvstendig og etterrettelig måte",
       jeg: "Å kunne vurdere om en kilde er til å stole på, og vise hvor jeg har hentet informasjonen",

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puggekort: demokrati og diktatur – Fellesfag</title>
+<style>
+@font-face{font-family:"Overskrift";src:url("../../fonter/overskrift.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Tekst";src:url("../../fonter/tekst.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Tekst";src:url("../../fonter/tekst-fet.woff2") format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:20px/1.6 "Tekst",Verdana,sans-serif;background:#fbf6e6;color:#102f38}
+.hode{background:#1f4e8c;color:#fff;padding:1rem 0}.hode a{color:#fff}
+.ramme{max-width:44rem;margin:0 auto;padding:0 1rem}
+h1{font-family:"Overskrift",Verdana,sans-serif;line-height:1.25;margin:.4rem 0;font-size:1.8rem}
+button,select{font:inherit;font-size:.95rem;min-height:2.8rem;border-radius:.5rem;border:2px solid #1f4e8c;cursor:pointer}
+select{background:#fff;color:#102f38;padding:0 .5rem;max-width:100%}
+button{background:#1f4e8c;color:#fff;font-weight:700;padding:.35rem 1rem;margin:.3rem .5rem .3rem 0}
+button.lys,button[aria-pressed=false]{background:#fff;color:#1f4e8c}
+:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
+.valgrad{display:flex;flex-wrap:wrap;gap:.8rem;margin:1rem 0}
+#kort{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem;width:100%;min-height:15rem;margin:1rem 0;padding:1.5rem;border-width:4px;border-radius:1.2rem;background:#fff;color:#102f38;font-size:1.4rem;font-weight:700}
+#kort small{font-size:.75rem;font-weight:400}#kort.bak{background:#fff3c4}
+.svar{display:block;width:100%;text-align:left;color:#102f38}
+.svar:disabled{cursor:default}.svar.ja{background:#dff1e0;border-color:#2e7d32}.svar.nei{background:#fde3da;border-color:#b3261e}
+.tekst{font-size:1.2rem;font-weight:700;background:#fff;border-radius:1rem;padding:1rem}
+#utskrift{display:none}
+@media print{body{background:#fff;font-size:12pt}body>*:not(#utskrift){display:none!important}
+#utskrift{display:grid;grid-template-columns:1fr 1fr}#utskrift div{border:1px dashed #555;padding:6mm;min-height:45mm;break-inside:avoid;text-align:center}#utskrift strong{font-size:15pt}}
+</style>
+</head>
+<body>
+<div class="hode"><div class="ramme"><a href="laeringssti.html">← Til læringsstien</a><h1>Puggekort: demokrati og diktatur</h1></div></div>
+<main class="ramme">
+<div class="valgrad"><button type="button" data-fane="kort" aria-pressed="true">Puggekort</button><button type="button" data-fane="quiz" aria-pressed="false">Quiz</button><button type="button" class="lys" id="skriv">Skriv ut kortene</button></div>
+<p><label for="gruppe">Velg tema: </label><select id="gruppe"><option value="">Alle begreper</option></select></p>
+<section id="fane-kort">
+<p><label for="retning">Vis først: </label><select id="retning"><option value="begrep">Begrepet</option><option value="forklaring">Forklaringen</option></select></p>
+<p id="teller" role="status"></p>
+<button type="button" id="kort" aria-live="polite"></button>
+<button type="button" id="kan">✓ Den kan jeg</button><button type="button" class="lys" id="ov">↻ Øv mer</button>
+<div id="ferdig" hidden><p><strong>Du kan alle kortene her!</strong></p><button type="button" id="pa-nytt">Start på nytt</button></div>
+</section>
+<section id="fane-quiz" hidden><div id="quiz"></div></section>
+<noscript><p>Du må slå på JavaScript for å bruke puggekortene.</p></noscript>
+</main>
+<div id="utskrift"></div>
+<script src="puggekort.js?v=20261207a"></script>
+</body>
+</html>
