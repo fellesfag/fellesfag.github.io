@@ -1366,9 +1366,9 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
       dr.clip.start = snapTime(p.t - dr.grab, dr.clip);
       const row = Math.max(0, Math.min(P.tracks.length - 1, Math.floor((p.y - RULER) / ROWH))), nt = P.tracks[row];
       if (nt && nt !== dr.track) { dr.track.clips = dr.track.clips.filter((c) => c !== dr.clip); nt.clips.push(dr.clip); dr.track = nt; TL.selTrack = nt.id; }
-      const ex = (dr.clip.start + dr.clip.len) * TL.pps - tlScroll.scrollLeft;
-      if (ex > TL.W - 10) tlScroll.scrollLeft += 12; else if (p.x < 10 && tlScroll.scrollLeft > 0) tlScroll.scrollLeft -= 12;
-      setSpan(Math.max(totalDur() + 30, TL.W / TL.pps + 10) * TL.pps);
+      setSpan(Math.max(TL.spanPx, (totalDur() + 30) * TL.pps));
+      // Rull bare når pekeren er helt ute ved kanten
+      if (p.x > TL.W - 24) tlScroll.scrollLeft += 12; else if (p.x < 24) tlScroll.scrollLeft -= 12;
       drawTL();
     }
   });
