@@ -87,6 +87,7 @@ const FAG = [
           "Å lese om kulturmøter kan også få oss til å tenke over vår egen kultur og våre egne fordommer. Vi trenger ikke å være enige om alt, men det er lettere å vise respekt når vi forstår mer.",
           "Dette er nyttig i klasserommet, på byggeplassen og ellers i livet, der du møter mange forskjellige mennesker.",
         ] }, ressurser: [
+        { type: "Læringssti", tittel: "Hvem er «vi»?", tekst: "Seks stasjoner om identitet, innenforskap, utenforskap og fornorskingspolitikken. Norsk Vg2.", lenke: "oppdrag/hvem-er-vi.html" },
         { type: "Læringssti", tittel: "Innenfor eller utenfor?", tekst: "Åtte stasjoner om romanen «Da vi var yngre» av Oliver Lovrenski. Norsk Vg2.", lenke: "oppdrag/innenfor-eller-utenfor.html" },
       ] },
       { id: "spraak", navn: "Språk og språkmangfold", tekst: "Dialekter, nynorsk, bokmål og samiske språk.", ressurser: [
