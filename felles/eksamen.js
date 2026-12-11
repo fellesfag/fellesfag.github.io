@@ -248,7 +248,14 @@ const samlere = E.deler.map((d, di) => {
   const kn = lag("button", { type: "button", class: "lys" }, d.tittel);
   kn.onclick = () => { sek.scrollIntoView(); sek.firstChild.focus({ preventScroll: true }); };
   hopp.append(kn);
-  const ut = d.blokker.map(b => TYPER[b.type](b, sek)).filter(Boolean);
+  // To kolonner på brede skjermer: lesetekstene til venstre (de følger med ned), oppgavene til høyre
+  const erTekst = b => b.type === "vedlegg" || b.type === "plakater";
+  const forste = d.blokker.findIndex(erTekst);
+  const todelt = forste >= 0 && d.blokker.slice(forste).some(b => ["kryss", "sorter", "farge", "fyll", "skriv", "pef"].includes(b.type));
+  const tekster = lag("div", { class: "tekstkolonne", role: "region", tabindex: "0", "aria-label": "Lesetekster: " + d.tittel });
+  const oppgaver = lag("div", { class: "oppgavekolonne" });
+  const ut = d.blokker.map((b, bi) => TYPER[b.type](b, !todelt || bi < forste ? sek : erTekst(b) ? tekster : oppgaver)).filter(Boolean);
+  if (todelt) { sek.classList.add("todelt"); sek.append(lag("div", { class: "kolonner" }, tekster, oppgaver)); }
   ramme.append(sek);
   return { tittel: d.tittel, ut };
 });

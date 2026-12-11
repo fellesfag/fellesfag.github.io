@@ -80,3 +80,12 @@ textarea{resize:vertical}
 .plakat details{text-align:left;font-size:.85rem;margin:.3rem .9rem 0}
 .plakat details p{margin:.3rem 0}
 .kampanje .kilde{font-size:.85rem;opacity:.8}
+
+/* To kolonner: lesetekst og oppgaver side om side (smale skjermer får én kolonne) */
+@media(min-width:860px){
+  .del.todelt{--bredde:min(1240px,100vw - 48px);width:var(--bredde);margin-left:calc(50% - var(--bredde) / 2)}
+  .kolonner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+  .tekstkolonne{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+  .tekstkolonne .vedleggbilde img{max-height:180px}
+  .tekstkolonne>:last-child,.oppgavekolonne>:last-child{margin-bottom:0}
+}
