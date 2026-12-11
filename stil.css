@@ -32,7 +32,7 @@ main{flex:1;outline:none;padding-bottom:64px}
 .banner:has(.tegn) h1,.banner:has(.tegn) p{max-width:min(52ch,calc(100% - 160px))}
 .sti{font-size:.9rem;margin-bottom:14px}.sti a{color:#fff}
 
-.banner.forside{--bilde:clamp(280px,22.3vw,430px);background:#bfe0e4 url("landskap.svg") right bottom/100% var(--bilde) no-repeat;color:var(--blekk);padding-top:44px;padding-bottom:calc(var(--bilde) - 90px)}
+.banner.forside{--bilde:clamp(280px,22.3vw,430px);background:#12304a url("julelandskap.svg") right bottom/100% var(--bilde) no-repeat;color:#fff;padding-top:44px;padding-bottom:calc(var(--bilde) - 90px)}
 .banner.forside::after{display:none}
 .banner.forside h1{max-width:13ch;font-size:clamp(2.1rem,6.4vw,4rem)}
 .banner.forside p{max-width:34ch}
