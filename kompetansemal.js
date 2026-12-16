@@ -73,6 +73,24 @@ const KOMPETANSEMAL = {
 // KOMPETANSEMÅL ØVERST PÅ EN TEMASIDE. Nøkkelen er "fag-id/tema-id" fra innhold.js.
 // "mal" er ordrett fra læreplanen, "jeg" er elevforklaringen, "eks" er praktiske eksempler.
 const TEMAMAL = {
+  "samfunnskunnskap/identitet": [
+    { mal: "gjøre rede for sosialisering og drøfte hvordan identiteten og selvfølelsen til ungdom blir påvirket gjennom sosialisering",
+      jeg: "Å kunne forklare hvordan normer og roller påvirker hvem vi er",
+      eks: [["Ny på byggeplassen", "Forklare hvilke normer en ny lærling må lære."]] },
+  ],
+  "samfunnskunnskap/arbeidsliv": [
+    { mal: "drøfte hvordan personlig økonomi, kommersiell påvirkning og forbruk påvirker enkeltpersoner, grupper og samfunnet",
+      jeg: "Å kunne forklare hvordan økonomien min påvirker valgene mine",
+      eks: [["Lønnsslippen", "Sette opp et budsjett for en lærling."]] },
+    { mal: "innhente informasjon om forskjellige former for sosial ulikhet i Norge og drøfte sammenhengen mellom ulikhet og utenforskap",
+      jeg: "Å kunne finne fakta om sosial ulikhet og forklare hvorfor noen havner utenfor",
+      eks: [["Sosial likhet og ulikhet", "Bruke tall om lavinntekt i en diskusjon."]] },
+  ],
+  "samfunnskunnskap/globalt": [
+    { mal: "gjøre rede for grunnlaget for menneskerettighetene og utforske og gi eksempler på brudd på menneskerettighetene nasjonalt eller globalt",
+      jeg: "Å kunne forklare hva menneskerettighetene bygger på, og gi eksempler på brudd",
+      eks: [["Rettigheter på byggeplasser", "Undersøke arbeidsforholdene før fotball-VM i Qatar."]] },
+  ],
   "samfunnskunnskap/demokrati": [
     { mal: "vurdere hvordan utøvelse av makt påvirker enkeltpersoner og samfunn",
       jeg: "Å kunne vurdere hvordan bruk av makt påvirker enkeltmennesker og samfunnet",

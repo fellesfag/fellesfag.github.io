@@ -119,15 +119,21 @@ const FAG = [
   { id: "samfunnskunnskap", navn: "Samfunnskunnskap", farge: "#1f4e8c",
     tekst: "Mennesker, samfunn, demokrati og økonomi.",
     tema: [
-      { id: "identitet", navn: "Identitet og fellesskap", tekst: "Hvem er du, og hvor hører du til?", ressurser: [] },
+      { id: "identitet", navn: "Identitet og fellesskap", tekst: "Hvem er du, og hvor hører du til?", ressurser: [
+        { type: "Læringssti", tittel: "Ny på byggeplassen", tekst: "Fire stasjoner om normer, roller og fellesskap.", lenke: "oppdrag/samfunnskunnskap/ny-pa-byggeplassen.html", miniatyr: "bilder/s1-ny-laerling.svg" },
+      ] },
       { id: "demokrati", navn: "Demokrati og medborgerskap", tekst: "Politikk, rettigheter og deltakelse.", ressurser: [
+        { type: "Læringssti", tittel: "En sak i kommunen vår", tekst: "Fire stasjoner om styringsnivåer, partier og påvirkning.", lenke: "oppdrag/samfunnskunnskap/sak-i-kommunen.html", miniatyr: "bilder/s2-utbygging.svg" },
         { type: "Læringssti", tittel: "Demokrati og diktatur", tekst: "Åtte stasjoner om makt, tyranner, menneskerettigheter og folkestyre, med podkast til slutt.", lenke: "oppdrag/demokrati/laeringssti.html" },
         { type: "Øving", tittel: "Puggekort: demokrati og diktatur", tekst: "Øv på begrepene med puggekort og quiz.", lenke: "oppdrag/demokrati/puggekort.html" },
       ] },
       { id: "arbeidsliv", navn: "Arbeidsliv og økonomi", tekst: "Rettigheter på jobb, privatøkonomi og skatt.", ressurser: [
+        { type: "Læringssti", tittel: "Lønnsslippen og det seriøse arbeidslivet", tekst: "Fire stasjoner om lønn, budsjett, tariffavtale og svart arbeid.", lenke: "oppdrag/samfunnskunnskap/lonnsslippen.html", miniatyr: "bilder/s3-lonnsslipp.svg" },
         { type: "Læringssti", tittel: "Sosial likhet og ulikhet", tekst: "Ni stasjoner om fattigdom, likestilling, sosial arv og befolkning.", lenke: "oppdrag/sosial-ulikhet.html" },
       ] },
-      { id: "globalt", navn: "Verden og bærekraft", tekst: "Globale utfordringer og samarbeid.", ressurser: [] },
+      { id: "globalt", navn: "Verden og bærekraft", tekst: "Globale utfordringer og samarbeid.", ressurser: [
+        { type: "Læringssti", tittel: "Rettigheter på byggeplasser i verden", tekst: "Fire stasjoner om menneskerettigheter og arbeiderne i Qatar.", lenke: "oppdrag/samfunnskunnskap/rettigheter-pa-byggeplassen.html", miniatyr: "bilder/s4-stadion.svg" },
+      ] },
     ] },
   { id: "norskopplaering", navn: "Norskopplæring", farge: "#8c1d4a",
     tekst: "Norsk som andrespråk, med ord og situasjoner fra yrket.",
