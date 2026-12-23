@@ -180,6 +180,7 @@ historie:`<path d="M50 8v56" stroke="#6b4029" stroke-width="4"/><path d="M26 14h
 mat:`<ellipse cx="50" cy="84" rx="44" ry="10" fill="#fff"/><ellipse cx="50" cy="82" rx="36" ry="6" fill="#d5e6e8"/><path d="M50 82Q8 56 14 32 20 12 38 16 48 18 50 28 52 18 62 16 80 12 86 32 92 56 50 82Z" fill="#e9a94a"/><path d="M28 20 74 62M16 36 60 74M46 24 84 48M72 20 28 62M84 36 40 74M54 24 16 50" stroke="#c27f25" stroke-width="3.5"/><path d="M36 36Q48 28 62 36 70 50 58 54 48 62 38 54 28 46 36 36Z" fill="#b51f31"/><circle cx="44" cy="43" r="4" fill="#e0566a"/><circle cx="56" cy="46" r="3" fill="#e0566a"/>`,
 vitenskap:`<path d="M40 8h20v26L86 82Q88 94 76 94H24Q12 94 14 82L40 34Z" fill="#fff"/><path d="M29 56H71L86 82Q88 94 76 94H24Q12 94 14 82Z" fill="#0d8794"/><path d="M60 56H71L86 82Q88 94 76 94H64Q74 80 60 56Z" fill="#0b6672"/><rect x="35" y="4" width="30" height="8" rx="4" fill="#57707a"/><circle cx="40" cy="70" r="6" fill="#a8eaea"/><circle cx="56" cy="80" r="4" fill="#a8eaea"/><circle cx="50" cy="46" r="4" fill="#ffc83d"/><circle cx="52" cy="24" r="3" fill="#ffc83d"/><path d="M40 8v26L14 82" stroke="#c9dde0" stroke-width="3" fill="none"/>`,
 jul:`<path d="M44 80h12v14H44z" fill="#6b4029"/><path d="M50 10 72 38H62L82 60H70L90 84H10L30 60H18L38 38H28Z" fill="#1d7a4d"/><path d="M50 10 72 38H62L82 60H70L90 84H58Z" fill="#145c39"/><path d="M50 0l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#ffc83d"/>${[[44,34,'#c22436'],[58,46,'#ffc83d'],[36,56,'#8fd0cf'],[54,64,'#c22436'],[28,77,'#ffc83d'],[70,76,'#8fd0cf'],[48,78,'#fff']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${c}"/>`).join('')}`,
+kultur:`<path d="M58 12 90 6V56" stroke="#17292e" stroke-width="5" fill="none"/><path d="M58 12v52" stroke="#17292e" stroke-width="5"/><path d="M58 12 90 6V17L58 23Z" fill="#17292e"/><ellipse cx="50" cy="64" rx="10" ry="8" fill="#b51f31"/><ellipse cx="82" cy="57" rx="10" ry="8" fill="#b51f31"/><circle cx="28" cy="72" r="23" fill="#fff" stroke="#17292e" stroke-width="2.5"/><path d="M28 62l9 7-3.500 11H22.500L19 69Z" fill="#17292e"/><path d="M28 62V50M37 69l12-4M34 80l7 10M22 80l-7 10M19 69 7 65" stroke="#17292e" stroke-width="2.5"/>`,
 miks:`<rect x="10" y="38" width="46" height="46" rx="10" fill="#fff" transform="rotate(-10 33 61)"/><g fill="#17292e" transform="rotate(-10 33 61)"><circle cx="22" cy="50" r="4.5"/><circle cx="44" cy="50" r="4.5"/><circle cx="33" cy="61" r="4.5"/><circle cx="22" cy="72" r="4.5"/><circle cx="44" cy="72" r="4.5"/></g><rect x="50" y="12" width="40" height="40" rx="9" fill="#b51f31" transform="rotate(14 70 32)"/><g fill="#fff" transform="rotate(14 70 32)"><circle cx="61" cy="23" r="4"/><circle cx="70" cy="32" r="4"/><circle cx="79" cy="41" r="4"/></g>`,
 lys:`<ellipse cx="50" cy="90" rx="30" ry="7" fill="#b98a1f"/><rect x="38" y="42" width="24" height="46" rx="3" fill="#fff"/><path d="M54 42h8v46h-8z" fill="#dfeaec"/><path d="M50 42v-8" stroke="#17292e" stroke-width="3"/><path d="M50 6Q66 24 50 36 34 24 50 6Z" fill="#f26a21"/><path d="M50 18q7 9 0 16-7-7 0-16Z" fill="#fff3b8"/>`,
 tre:'',
@@ -197,7 +198,7 @@ pokal:`<path d="M28 20Q4 18 10 38 16 54 36 52M72 20Q96 18 90 38 84 54 64 52" str
 ART.tre=ART.jul;ART.dyr=ART.bokser;ART.natur=ART.ugle;ART.sim=ART.rev;
 const art=n=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[n]||''}</svg>`;
 
-const TH={sprak:['Språk','#ffc2b0'],matte:['Matematikk','#ffd65e'],dyr:['Dyr','#9fdcc0'],verden:['Verden','#ffcf8a'],historie:['Historie','#a9dcea'],mat:['Mat','#f7b6be'],vitenskap:['Vitenskap','#cfd98a'],jul:['Jul','#f7b6be'],natur:['Natur','#9fdcc0'],miks:['Miks','#a9dcea']};
+const TH={sprak:['Språk','#ffc2b0'],matte:['Matematikk','#ffd65e'],dyr:['Dyr','#9fdcc0'],verden:['Verden','#ffcf8a'],historie:['Historie','#a9dcea'],mat:['Mat','#f7b6be'],vitenskap:['Vitenskap','#cfd98a'],jul:['Jul','#f7b6be'],natur:['Natur','#9fdcc0'],kultur:['Kultur og sport','#ffcf8a'],miks:['Miks','#a9dcea']};
 
 /* ---------- Spørsmål ---------- */
 const mc=(q,a,e,x)=>({k:'mc',q,a,e,...x}),tf=(q,a,e)=>({k:'tf',q,a,e}),nu=(q,a,e,u,x)=>({k:'nu',q,a,e,u,...x}),tx=(q,a,e,x)=>({k:'tx',q,a,e,...x}),or=(q,a,e)=>({k:'or',q,a,e}),pa=(q,a,e)=>({k:'pa',q,a,e}),mu=(q,a,w,e)=>({k:'mu',q,a,w,e}),es=(q,a,min,max,tol,e,u,x)=>({k:'es',q,a,min,max,tol,e,u,...x}),sc=(a,h)=>({k:'sc',q:'Sett bokstavene i rett rekkefølge: '+h,a});
@@ -434,7 +435,7 @@ G.natur=[
 (r,l)=>pairMc(r,ELM[l],a=>`Hvilket grunnstoff har symbolet ${a}?`),
 (r,l)=>{const P=['Merkur','Venus','Jorda','Mars','Jupiter','Saturn','Uranus','Neptun'],i=rn(r,0,7);return l?or('Trykk planetene fra nærmest til lengst fra sola.',some(r,P,l+3).sort((a,b)=>P.indexOf(a)-P.indexOf(b))):mc(`Hvilken planet er nummer ${i+1} fra sola?`,[P[i],...some(r,P.filter(x=>x!==P[i]),3)])},
 (r,l)=>{const a=pk(r,pr('rev=Rev|ugle=Ugle|bjorn=Isbjørn|elg=Elg|katt=Katt|pingvin=Pingvin|bokser=Hund')),e={Rev:'fox',Ugle:'owl',Isbjørn:'polar bear',Elg:'moose',Katt:'cat',Pingvin:'penguin',Hund:'dog'},la={Rev:'Vulpes',Ugle:'Strigiformes',Isbjørn:'Ursus',Elg:'Alces',Katt:'Felis',Pingvin:'Spheniscidae',Hund:'Canis'};return l==2?mc('Hvilket vitenskapelig navn hører til dyret eller dyregruppa på bildet?',[la[a[1]],...some(r,Object.values(la).filter(x=>x!==la[a[1]]),3)],a[1]+'.',{p:['art',a[0]]}):tx('Hva heter dyret på bildet på engelsk?',a[1]=='Elg'?['moose','elk']:a[1]=='Isbjørn'?['polar bear','polarbear']:[e[a[1]]],'',{p:['art',a[0]]})}];
-const BASE=['sprak','matte','verden','historie','natur'];
+const BASE=['sprak','matte','verden','historie','natur','mat','kultur'];
 
 /* Gjør et spørsmål ferdig: stokk alternativer, legg på tema og nivå. Resultatet er ren JSON. */
 function fin(q,r,t,l){q={...q,t,l};if(q.k=='mc'){q.o=shuf(r,q.a);q.a=q.a[0]}
@@ -447,13 +448,12 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const dates=[...Array(DAYS)].map((_,i)=>iso(new Date(2026,11,23+i)));
 const dq={};function daily(i,l){if(dq[i+'-'+l])return dq[i+'-'+l];const old=new Set;for(let j=0;j<i;j++)daily(j,l).forEach(x=>old.add(x.q+JSON.stringify(x.a)+(x.p||'')));const r=rng('romjul'+i+'-'+l),q=[];for(const t in BANK)q.push(fin(BANK[t][l][i],r,t,l));
 for(const t of ['sprak','matte']){const n=G[t].length,a=(i*2+l)%n;for(const j of [a,(a+1)%n]){let x,n=0;do x=fin(G[t][j](r,l),r,t,l);while(old.has(x.q+JSON.stringify(x.a)+(x.p||''))&&n++<60);q.push(x)}}return dq[i+'-'+l]=shuf(r,q)}
-function free(t,l){const r=rng(''+Math.random()+Date.now()),q=[],seen=new Set;let n=0;const order={};while(q.length<10&&n++<200){const th=t=='miks'?BASE[q.length%5]:t;order[th]=order[th]?.length?order[th]:shuf(r,G[th].map((_,i)=>i));const x=fin(G[th][order[th].pop()](r,l),r,th,l),key=x.q+JSON.stringify(x.a)+(x.p||'');if(!seen.has(key)){seen.add(key);q.push(x)}}return q}
 
 /* ---------- Figurer i spørsmål ---------- */
 const FL={fr:['v','#0055a4','#fff','#ef4135'],it:['v','#009246','#fff','#ce2b37'],ie:['v','#169b62','#fff','#ff883e'],be:['v','#000','#fae042','#ed2939'],ro:['v','#002b7f','#fcd116','#ce1126'],ng:['v','#008751','#fff','#008751'],ci:['v','#f77f00','#fff','#009e60'],pe:['v','#d91023','#fff','#d91023'],de:['h','#000','#d00','#ffce00'],nl:['h','#ae1c28','#fff','#21468b'],at:['h','#ed2939','#fff','#ed2939'],hu:['h','#ce2939','#fff','#477050'],ee:['h','#0072ce','#000','#fff'],lt:['h','#fdb913','#006a44','#c1272d'],bg:['h','#fff','#00966e','#d62612'],am:['h','#d90012','#0033a0','#f2a800'],pl:['h','#fff','#dc143c'],ua:['h','#0057b7','#ffd700'],mu:['h','#ea2839','#1a206d','#ffd500','#00a551'],no:['x','#ba0c2f','#fff','#00205b'],is:['x','#02529c','#fff','#dc1e35'],fo:['x','#fff','#0065bd','#ed2939'],se:['x','#006aa7','#fecc00'],dk:['x','#c8102e','#fff'],fi:['x','#fff','#003580']};
 function figure(p){const [k,a,b,g]=p;let s='',v='0 0 150 100';
 if(k=='art')return art(a);
-if(k=='flag'){const f=FL[a],c=f?.slice(1);if(!f){s=a=='jp'?'<rect width="150" height="100" fill="#fff"/><circle cx="75" cy="50" r="30" fill="#bc002d"/>':a=='ch'?'<rect width="150" height="100" fill="#d52b1e"/><path d="M65 20h20v20h20v20H85v20H65V60H45V40h20z" fill="#fff"/>':a=='lv'?'<rect width="150" height="100" fill="#9e3039"/><rect y="40" width="150" height="20" fill="#fff"/>':'<rect width="150" height="50" fill="#fcd116"/><rect y="50" width="150" height="25" fill="#003893"/><rect y="75" width="150" height="25" fill="#ce1126"/>'}
+if(k=='flag'){const f=FL[a],c=f?.slice(1);if(!f){s=a=='jp'?'<rect width="150" height="100" fill="#fff"/><circle cx="75" cy="50" r="30" fill="#bc002d"/>':a=='ch'?'<rect width="150" height="100" fill="#d52b1e"/><path d="M65 20h20v20h20v20H85v20H65V60H45V40h20z" fill="#fff"/>':a=='bd'?'<rect width="150" height="100" fill="#006a4e"/><circle cx="68" cy="50" r="33" fill="#f42a41"/>':a=='lv'?'<rect width="150" height="100" fill="#9e3039"/><rect y="40" width="150" height="20" fill="#fff"/>':'<rect width="150" height="50" fill="#fcd116"/><rect y="50" width="150" height="25" fill="#003893"/><rect y="75" width="150" height="25" fill="#ce1126"/>'}
 else if(f[0]=='x'){const o=c[2]?24:20,cr=(w,col)=>`<path d="M${56-w/2} 0h${w}v100h-${w}zM0 ${50-w/2}h150v${w}H0z" fill="${col}"/>`;s=`<rect width="150" height="100" fill="${c[0]}"/>`+cr(o,c[1])+(c[2]?cr(12,c[2]):'')}
 else s=c.map((x,i)=>f[0]=='v'?`<rect x="${i*150/c.length}" width="${150/c.length+.5}" height="100" fill="${x}"/>`:`<rect y="${i*100/c.length}" width="150" height="${100/c.length+.5}" fill="${x}"/>`).join('');
 s+='<rect x=".75" y=".75" width="148.5" height="98.5" fill="none" stroke="#7d9296" stroke-width="1.5"/>'}
@@ -462,6 +462,339 @@ if(k=='pie'){v='0 0 200 200';for(let i=0;i<b;i++){const p=t=>`${100+90*Math.sin(
 if(k=='rect'){const u=140/Math.max(a,b*1.5);v='0 0 200 130';const w=a*u,h=b*u,x=(200-w)/2+(g?0:8),y=5;s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffd65e" stroke="#17292e" stroke-width="3"/>`;if(g){for(let i=1;i<a;i++)s+=`<path d="M${x+i*u} ${y}v${h}" stroke="#17292e"/>`;for(let i=1;i<b;i++)s+=`<path d="M${x} ${y+i*u}h${w}" stroke="#17292e"/>`}else s+=`<g fill="currentColor" font-family="Fredoka,sans-serif" font-size="16" text-anchor="middle"><text x="${x+w/2}" y="${y+h+18}">${a} m</text><text x="${x-20}" y="${y+h/2+5}">${b} m</text></g>`}
 if(k=='tri'){v='0 0 220 150';const u=Math.min(150/b,110/a);s=`<path d="M50 ${10+a*u}V10L${50+b*u} ${10+a*u}Z" fill="#8fd0cf" stroke="#17292e" stroke-width="3"/><path d="M50 ${a*u-4}h14v14" fill="none" stroke="#17292e" stroke-width="2"/><g fill="currentColor" font-family="Fredoka,sans-serif" font-size="16" text-anchor="middle"><text x="26" y="${15+a*u/2}">${a} m</text><text x="${50+b*u/2}" y="${28+a*u}">${b} m</text><text x="${62+b*u/2}" y="${4+a*u/2}" font-weight="700">?</text></g>`}
 return`<svg viewBox="${v}" role="img" aria-label="Figur til spørsmålet">${s}</svg>`}
+
+/* ---------- Ekstrarunder: stor bank og husk av hva spilleren har fått ---------- */
+const MER={
+verden:[[
+mc('Hva er verdens største hav?',['Stillehavet','Atlanterhavet','Indiahavet','Nordishavet']),
+tf('Grønland hører til kongeriket Danmark.',true),
+mc('Hvilket dyr står på Australias riksvåpen sammen med emuen?',['Kenguru','Koala','Krokodille','Dingo']),
+tx('I hvilken norsk by ligger Nidarosdomen?',['trondheim']),
+pa('I hvilket land står severdigheten?',[['Eiffeltårnet','Frankrike'],['Frihetsgudinnen','USA'],['Den lille havfrue','Danmark'],['Det skjeve tårnet','Italia']]),
+mu('Hvilke land ligger i Afrika?',['Egypt','Kenya','Nigeria'],['Brasil','India','Spania']),
+nu('Hvor mange stjerner er det i USAs flagg?',50,'Én for hver delstat.'),
+mc('Hvilket språk snakker de fleste i Brasil?',['Portugisisk','Spansk','Engelsk','Fransk']),
+sc('SVALBARD','øygruppa med isbjørner.'),
+mc('I hvilken by ligger Bryggen?',['Bergen','Oslo','Stavanger','Bodø']),
+mc('Hva er Norges største innsjø?',['Mjøsa','Femunden','Tyrifjorden','Røssvatnet']),
+mc('Hva kalles det når sola er oppe hele døgnet?',['Midnattssol','Nordlys','Blåtime','Solverv']),
+pa('Hva betaler de med?',[['Norge','Krone'],['Tyskland','Euro'],['Storbritannia','Pund'],['USA','Dollar']]),
+or('Trykk fra nord til sør.',['Nordpolen','Norge','Ekvator','Sydpolen']),
+tx('I hvilket land står pyramidene i Giza?',['egypt']),
+tf('India og Kina er de to landene med flest innbyggere.',true)],[
+mc('Hva er verdens minste land?',['Vatikanstaten','Monaco','San Marino','Liechtenstein']),
+or('Trykk verdensdelene fra minst til størst areal.',['Oseania','Europa','Afrika','Asia']),
+tx('Hva heter den største elva i Sør-Amerika?',['amazonas','amasonas','amazonaselva']),
+mu('Hvilke land er øystater?',['Island','Malta','Sri Lanka'],['Portugal','Sør-Korea','Kroatia']),
+pa('Hvor ligger fjellet?',[['Kilimanjaro','Tanzania'],['Fuji','Japan'],['Mont Blanc','Alpene'],['Aconcagua','Argentina']]),
+tf('Reykjavik ligger lenger nord enn Trondheim.',true,'Reykjavik ligger på 64 grader nord, Trondheim på 63.'),
+nu('Hvor mange selvstendige land er det i Norden?',5,'Norge, Sverige, Danmark, Finland og Island.'),
+mc('Hva heter ørkenen i Mongolia og Nord-Kina?',['Gobi','Sahara','Kalahari','Atacama']),
+es('Omtrent hvor langt er fastlands-Norge i luftlinje?',1750,900,3000,100,'Rundt 1750 kilometer.','km'),
+tx('Hvilket land har et lønneblad i flagget?',['canada']),
+mc('Hvilket land heter Suomi på sitt eget språk?',['Finland','Estland','Ungarn','Litauen']),
+pa('Hvilket land er det?',[['Deutschland','Tyskland'],['España','Spania'],['Hrvatska','Kroatia'],['Magyarország','Ungarn']]),
+tf('Suezkanalen forbinder Middelhavet og Rødehavet.',true),
+mc('I hvilket fylke ligger Geirangerfjorden?',['Møre og Romsdal','Vestland','Trøndelag','Rogaland']),
+sc('TASMANIA','australsk øy med egen pungdjevel.')],[
+mc('Hva er hovedstaden i New Zealand?',['Wellington','Auckland','Christchurch','Hamilton']),
+tx('Hvilket land het tidligere Ceylon?',['sri lanka']),
+mc('Hvor er havet dypest?',['Marianegropa','Puerto Rico-gropa','Tongagropa','Javagropa'],'Nesten 11 000 meter.'),
+mu('Hvilke land går ekvator gjennom?',['Ecuador','Kenya','Indonesia'],['Peru','Etiopia','Thailand']),
+nu('Hvor mange land grenser Kina til?',14),
+or('Trykk hovedstedene fra nord til sør.',['Helsingfors','Riga','Praha','Athen']),
+pa('Hva heter landet nå?',[['Siam','Thailand'],['Persia','Iran'],['Burma','Myanmar'],['Rhodesia','Zimbabwe']]),
+tf('Canada har lengst kystlinje av alle land.',true),
+mc('Hvilken by er verdens høyestliggende regjeringssete?',['La Paz','Quito','Bogotá','Katmandu'],'Rundt 3600 meter over havet.'),
+tx('Hva heter valutaen i Japan?',['yen']),
+es('Hvor høyt er Mount Everest?',8849,7000,10000,60,'8849 meter.','m'),
+mc('Hvilket land har flest tidssoner når oversjøiske områder regnes med?',['Frankrike','Russland','USA','Kina'],'Tolv eller flere, alt etter telling.'),
+mu('Hvilke elver renner ut i Svartehavet?',['Donau','Dnipro','Dnestr'],['Rhinen','Volga','Po']),
+sc('KIRGISISTAN','land i Sentral-Asia med hovedstaden Bisjkek.'),
+tf('Lindesnes ligger lenger nord enn Aberdeen i Skottland.',true,'Omtrent 58,0 mot 57,1 grader nord.')]],
+historie:[[
+mc('Hvem var den første på månen?',['Neil Armstrong','Buzz Aldrin','Jurij Gagarin','Michael Collins']),
+mc('Hva kalles soldater på hest i middelalderen?',['Riddere','Munker','Bønder','Sjørøvere']),
+pa('Hva forbinder vi personen med?',[['Kleopatra','Egypt'],['Julius Cæsar','Romerriket'],['Leiv Eiriksson','Vinland'],['Napoleon','Frankrike']]),
+tf('Mennesker levde samtidig med de store dinosaurene.',false,'Det var rundt 60 millioner år mellom dem.'),
+mc('Hva kunne lyse opp stua før strømmen kom?',['Parafinlampe','Lommelykt','LED-pære','Neonrør']),
+nu('Hvor mange år er et århundre?',100),
+or('Hva kom først? Trykk fra eldst til nyest.',['Hjulet','Trykkpressa','Telefonen','Smarttelefonen']),
+mu('Hva brukte vikingene?',['Runer','Skjold','Langskip'],['Kanoner','Kikkert','Lommeur']),
+sc('FARAO','konge i det gamle Egypt.'),
+mc('Hvilken dato feirer vi frigjøringsdagen i Norge?',['8. mai','17. mai','1. mai','7. juni']),
+tx('Hva kalles skrifttegnene vikingene ristet i stein?',['runer','runene','rune','runeskrift']),
+mc('Hvem samlet inn norske folkeeventyr?',['Asbjørnsen og Moe','Ibsen og Bjørnson','Egner og Prøysen','Grieg og Bull']),
+nu('Hvilket år ble Norge angrepet av Tyskland?',1940,'9. april 1940.'),
+tf('For 200 år siden gikk alle barn i Norge på skole hver ukedag.',false,'Mange hadde bare noen uker i året, med lærer som reiste fra gård til gård.')],[
+tx('Hvem var Norges konge før Harald?',['olav','olav v','kong olav','kong olav v','olav den femte']),
+mc('Hvem var det første mennesket i verdensrommet?',['Jurij Gagarin','Neil Armstrong','John Glenn','Valentina Teresjkova']),
+nu('Hundreårskrigen varte fra 1337 til 1453. Hvor mange år er det?',116),
+mc('Hvem malte taket i Det sixtinske kapell?',['Michelangelo','Leonardo da Vinci','Rafael','Donatello']),
+mu('Hvilke land var allierte mot Tyskland i 1942?',['USA','Storbritannia','Sovjetunionen'],['Italia','Japan','Ungarn']),
+pa('Hva er kvinnen kjent for?',[['Marie Curie','Radioaktivitet'],['Florence Nightingale','Sykepleie'],['Rosa Parks','Borgerrettigheter'],['Gina Krog','Kvinnesak']]),
+tf('Einstein fikk nobelprisen for relativitetsteorien.',false,'Han fikk den for forklaringen av den fotoelektriske effekten.'),
+or('Trykk fra eldst til nyest i norsk historie.',['Svartedauden','Reformasjonen','Grunnloven','Oljefunnet på Ekofisk']),
+mc('Hva het Oslo fra 1624 og i tre hundre år?',['Christiania','Nidaros','Viken','Akersborg']),
+tx('Hva het flåten Thor Heyerdahl krysset Stillehavet med i 1947?',['kon-tiki','kontiki','kon tiki']),
+mc('Hva solgte hanseatene særlig fra Bergen?',['Tørrfisk','Tømmer','Ull','Smør']),
+es('Hvilket år åpnet Bergensbanen?',1909,1860,1950,3,'1909.'),
+tf('Norge var i union med Danmark i over 400 år.',true,'Fra 1380 til 1814.'),
+mc('Hvilken by ble begravd av Vesuv i år 79?',['Pompeii','Roma','Napoli','Siena']),
+sc('STAVKIRKE','middelalderbygg av tre. Borgund har en.')],[
+mc('Hva heter fredsavtalen etter trettiårskrigen?',['Freden i Westfalen','Freden i Utrecht','Versaillestraktaten','Wienkongressen'],'1648.'),
+tx('Hvilken dronning samlet Norden i Kalmarunionen?',['margrete','margrethe','margrete valdemarsdatter','dronning margrete','margrete i','margrethe i']),
+nu('Hvilket år regner vi som gjennombruddet for parlamentarismen i Norge?',1884),
+or('Trykk romerne i rett rekkefølge.',['Julius Cæsar','Augustus','Nero','Konstantin']),
+pa('Hvor hørte lederen til?',[['Perikles','Athen'],['Hannibal','Kartago'],['Saladin','Egypt og Syria'],['Süleyman','Det osmanske riket']]),
+mc('Hvem skrev «Fyrsten»?',['Machiavelli','Dante','Voltaire','Rousseau']),
+mu('Hvilke har vært norske statsministre?',['Einar Gerhardsen','Per Borten','Kåre Willoch'],['Haakon Lie','Martin Tranmæl','Trygve Lie']),
+tf('Krigen mellom Storbritannia og Zanzibar i 1896 varte i under en time.',true),
+mc('Hvem var FNs første valgte generalsekretær?',['Trygve Lie','Dag Hammarskjöld','U Thant','Kofi Annan']),
+es('Omtrent når ble Gutenberg-bibelen trykt?',1455,1300,1600,8,'Rundt 1455.'),
+tx('Hvilken stein gjorde det mulig å tyde hieroglyfer?',['rosettasteinen','rosetta','rosettastenen','rosetta-steinen']),
+mc('Hva var en husmann?',['En som leide en liten plass mot arbeid','En som eide flere gårder','En håndverker i byen','En prest uten kirke']),
+tf('Alltinget på Island ble grunnlagt rundt år 930.',true),
+sc('LEIDANGEN','sjøforsvaret gårdene måtte stille til i middelalderen.')]],
+natur:[[
+mc('Hva spiser pandaen mest av?',['Bambus','Fisk','Bananer','Maur']),
+tf('Blåhvalen er det største dyret vi vet om.',true),
+mc('Hva blir et rumpetroll til?',['Frosk','Fisk','Firfisle','Snegle']),
+mu('Hvilke er bartrær?',['Gran','Furu','Einer'],['Bjørk','Eik','Rogn']),
+tx('Hva heter stjerna som er nærmest jorda?',['sola','solen','sol']),
+nu('Hvor mange bein har en maur?',6),
+pa('Hvor bor dyret?',[['Bie','Kube'],['Bjørn','Hi'],['Ørn','Reir'],['Maur','Tue']]),
+or('Slik blir det et eple. Trykk i rett rekkefølge.',['Frø','Spire','Blomst','Eple']),
+mc('Hva lager en regnbue?',['Sollys i vanndråper','Røyk i vinden','Støv fra fly','Lys fra månen']),
+sc('HAVØRN','Norges største rovfugl.'),
+mc('Hva puster fisken med?',['Gjeller','Lunger','Finner','Halen']),
+tf('Alle fugler kan fly.',false,'Struts og pingvin kan ikke.'),
+mc('Hva heter hannen hos sauen?',['Vær','Bukk','Okse','Hane']),
+mu('Hva trenger en plante for å vokse?',['Lys','Vann','Luft'],['Sukker','Musikk','Bensin']),
+mc('Hvilket tre får røde bær om høsten?',['Rogn','Bjørk','Gran','Furu']),
+nu('Hvor mange armer har en vanlig sjøstjerne?',5)],[
+mc('Hvilket av disse går lengst drektig?',['Elefant','Hest','Hund','Sau'],'Rundt 22 måneder.'),
+tx('Hva heter det grønne stoffet i planter?',['klorofyll','bladgrønt']),
+mu('Hvilke er hjortedyr?',['Elg','Rådyr','Rein'],['Geit','Sau','Moskus']),
+tf('Edderkopper er insekter.',false,'De er edderkoppdyr, med åtte bein.'),
+mc('Hvilken planet har de tydeligste ringene?',['Saturn','Mars','Venus','Merkur']),
+nu('Hvor mange kromosomer har mennesker vanligvis i hver celle?',46,'23 par.'),
+pa('Hva måler instrumentet?',[['Barometer','Lufttrykk'],['Termometer','Temperatur'],['Hygrometer','Luftfuktighet'],['Seismograf','Jordskjelv']]),
+mc('Hvilken gass er det mest av i lufta?',['Nitrogen','Oksygen','Karbondioksid','Argon'],'Rundt 78 prosent.'),
+or('Trykk fra mykest til hardest.',['Talk','Kalkspat','Kvarts','Diamant']),
+es('Omtrent hvor mange tusen kilometer går lyset på ett sekund?',300,50,800,20,'Rundt 300 000 kilometer.','tusen'),
+tf('Flaggermus er blinde.',false),
+mc('Hvorfor blir bladene gule om høsten?',['Det grønne stoffet brytes ned','De fryser til is','De får for mye vann','Sola bleker dem']),
+sc('BLÅVEIS','vårblomst i løvskogen.'),
+mc('Hvor har hunden de fleste svettekjertlene som kjøler den?',['På potene','På ryggen','På magen','På halen']),
+mc('Hvilken sopp er dødelig giftig?',['Hvit fluesopp','Kantarell','Steinsopp','Piggsopp'])],[
+mc('Hva er menneskets minste bein?',['Stigbøylen','Hammeren','Ambolten','Lilletåbeinet'],'Det ligger i øret og er rundt 3 millimeter.'),
+tx('Hva heter læren om sopp?',['mykologi']),
+nu('Hvor mange måner har Mars?',2,'Phobos og Deimos.'),
+mu('Hvilke er bergarter, ikke mineraler?',['Granitt','Gneis','Skifer'],['Kvarts','Feltspat','Glimmer']),
+pa('Hvilket tre er det?',[['Betula','Bjørk'],['Quercus','Eik'],['Picea','Gran'],['Pinus','Furu']]),
+tf('Gamle vindusruter er tykkest nederst fordi glass renner sakte.',false,'Glasset ble ujevnt da det ble laget.'),
+nu('Hva er pH i rent vann ved 25 grader?',7),
+or('Trykk periodene fra eldst til yngst.',['Kambrium','Devon','Trias','Kritt']),
+mc('Hvilken blodtype kan i nødstilfeller gis til nesten alle?',['0 negativ','AB positiv','A positiv','B negativ']),
+es('Hvor mange grader celsius er det absolutte nullpunktet?',-273,-400,-100,8,'−273,15 grader.','°C'),
+tx('Hvilket organ lager insulin?',['bukspyttkjertelen','bukspyttkjertel','bukspytkjertelen','pankreas']),
+mc('Hva måles i becquerel?',['Radioaktivitet','Lydstyrke','Lysstyrke','Magnetisme']),
+tf('Blekkspruter har blått blod.',true,'Det inneholder kobber i stedet for jern.'),
+sc('SYMBIOSE','nært samliv mellom to arter.'),
+mc('Hva gjør mer karbon med vanlig stål?',['Det blir hardere og sprøere','Det blir rustfritt','Det blir mykere','Det blir gjennomsiktig'])]],
+mat:[[
+mc('Hva er guacamole laget av?',['Avokado','Erter','Agurk','Spinat']),
+mc('Hvilken drikk lages av ristede bønner?',['Kaffe','Te','Eplemost','Saft']),
+tf('Popkorn lages av mais.',true),
+pa('Hva lages det av?',[['Smør','Fløte'],['Brød','Mel'],['Pommes frites','Potet'],['Syltetøy','Bær']]),
+nu('Hvor mange egg er det i et dusin?',12),
+mu('Hva er laget av melk?',['Yoghurt','Ost','Rømme'],['Majones','Ketchup','Sennep']),
+tx('Hvilken julebakst er en ring som stekes i smult?',['smultring','smultringer','en smultring']),
+sc('BRUNOST','kan være Gudbrandsdals.'),
+mc('Hva pisker du for å få krem?',['Fløte','Vann','Olje','Saft']),
+mc('Hvilken fisk er rosa inni?',['Laks','Torsk','Sei','Kveite']),
+nu('Hvor mange gram er det i ett kilo?',1000),
+mc('Hvilken del av gulrotplanten spiser vi mest?',['Rota','Blomsten','Frøet','Barken']),
+tf('Ketchup er vanligvis laget av tomater.',true)],[
+mu('Hvilke er i kålfamilien?',['Brokkoli','Kålrot','Reddik'],['Spinat','Gulrot','Purre']),
+mc('Hva er tofu laget av?',['Soyabønner','Melk','Ris','Hvete']),
+pa('Hva er hovedingrediensen?',[['Hummus','Kikerter'],['Tahini','Sesamfrø'],['Marsipan','Mandler'],['Miso','Soyabønner']]),
+tx('Hva heter den italienske risretten som røres med kraft?',['risotto']),
+tf('Tomaten er botanisk sett et bær.',true),
+nu('En oppskrift til 4 trenger 300 gram mel. Hvor mye trengs til 6?',450,'','gram'),
+mc('Hva er karbonadedeig?',['Magert storfekjøtt','Fett svinekjøtt','Kvernet fisk','Kylling med løk']),
+sc('KARDEMOMME','krydder i bolledeig.'),
+tx('Hva heter den sterke, grønne pastaen til sushi?',['wasabi']),
+mc('Hva betyr det at pasta er al dente?',['Den har litt tyggemotstand','Den er stekt','Den er kald','Den er uten salt']),
+tf('Klippfisk er tørket uten salt.',false,'Klippfisk er saltet. Tørrfisk er tørket uten.'),
+mc('Hvilken fisk lager man vanligvis bacalao av?',['Klippfisk','Laks','Sild','Makrell']),
+or('Trykk fra minst til mest kakao.',['Hvit sjokolade','Melkesjokolade','Sjokolade 70 %','Rent kakaopulver'])],[
+mc('Hva skiller grønn og svart te?',['Hvor mye bladene er oksidert','Hvilken plante den kommer fra','Hvor mye sukker den har','Hvilken farge som er tilsatt']),
+tx('Hvilken kostbar sopp letes fram med hund eller gris?',['trøffel','trøfler','trøffelen']),
+pa('Hvilken melk er osten laget av?',[['Roquefort','Sau'],['Chèvre','Geit'],['Mozzarella di bufala','Bøffel'],['Parmesan','Ku']]),
+mu('Hvilke er pastatyper?',['Orecchiette','Rigatoni','Farfalle'],['Focaccia','Bruschetta','Polenta']),
+mc('Hva reagerer når kjøtt får brun stekeskorpe?',['Aminosyrer og sukker','Salt og vann','Fett og jern','Vitaminer og luft'],'Det kalles maillardreaksjonen.'),
+tf('Cashewnøtta vokser på utsiden av en frukt.',true),
+nu('Du skal bruke 2/3 av 4,5 desiliter. Hvor mye er det?',3,'','dl'),
+tx('Hva heter den ungarske gryta med paprika?',['gulasj','gulasch','goulash','gulyas','gulyás']),
+mc('Hva er ghee?',['Klarnet smør','Fermentert melk','Søt ris','Tørket ost']),
+sc('FENALÅR','saltet og tørket fra sau.'),
+mc('Hva får en surdeig til å heve?',['Villgjær og melkesyrebakterier','Natron','Bakepulver','Hjortesalt']),
+tf('Mye av wasabien på restauranter er farget pepperrot.',true),
+es('Ved hvilken temperatur blir vanlig melk pasteurisert?',72,40,120,4,'Minst 72 grader i 15 sekunder.','°C')]],
+kultur:[[
+mc('Hvem skrev «Karius og Baktus»?',['Thorbjørn Egner','Alf Prøysen','Astrid Lindgren','Roald Dahl']),
+mc('Hvem skrev om Pippi Langstrømpe?',['Astrid Lindgren','Tove Jansson','Enid Blyton','Anne-Cath. Vestly']),
+nu('Hvor mange spillere har et fotballag på banen?',11),
+mc('Hvilket instrument har 88 tangenter?',['Piano','Trekkspill','Gitar','Fløyte']),
+tf('Skiskyting er en blanding av langrenn og skyting.',true),
+pa('Hva bruker de?',[['Tennis','Racket'],['Ishockey','Kølle'],['Fekting','Kårde'],['Bueskyting','Pil']]),
+tx('Hva heter den norske nasjonalsangen?',['ja vi elsker','ja, vi elsker','ja vi elsker dette landet','ja, vi elsker dette landet']),
+mu('Hvilke er strykeinstrumenter?',['Fiolin','Cello','Kontrabass'],['Trompet','Fløyte','Tromme']),
+nu('Hvor mange ringer er det i det olympiske symbolet?',5),
+sc('TROMPET','blåseinstrument av messing.'),
+mc('Hvilken farge får du av blått og gult?',['Grønn','Lilla','Oransje','Brun']),
+mc('Hva heter brødrene til Espen Askeladd?',['Per og Pål','Ola og Kari','Knut og Lars','Hans og Jens']),
+or('Trykk løpene fra kortest til lengst.',['100 meter','1500 meter','Halvmaraton','Maraton']),
+nu('Hvor mange strenger har en vanlig gitar?',6),
+mc('Hvilken idrett har «slalåm»?',['Alpint','Svømming','Håndball','Roing'])],[
+mc('Hvem skrev «Et dukkehjem»?',['Henrik Ibsen','Bjørnstjerne Bjørnson','Knut Hamsun','Alexander Kielland']),
+tx('Hvilken norsk komponist skrev musikken til Peer Gynt?',['grieg','edvard grieg']),
+nu('Hvor mange ruter har et sjakkbrett?',64),
+mu('Hvilke er norske forfattere?',['Jo Nesbø','Maja Lunde','Jon Fosse'],['Stieg Larsson','Jussi Adler-Olsen','Tove Jansson']),
+pa('Hva malte de?',[['Leonardo da Vinci','Mona Lisa'],['Van Gogh','Stjernenatt'],['Picasso','Guernica'],['Kittelsen','Nøkken']]),
+tf('Jon Fosse fikk nobelprisen i litteratur i 2023.',true),
+mc('Når var det vinter-OL i Oslo?',['1952','1936','1968','1994']),
+mc('Hvem malte «Vinternatt i Rondane»?',['Harald Sohlberg','J.C. Dahl','Christian Krohg','Nikolai Astrup']),
+or('Trykk forfatterne etter når de ble født.',['Ludvig Holberg','Henrik Wergeland','Sigrid Undset','Jon Fosse']),
+nu('Hvor mange hele kilometer er en maraton?',42,'42,195 kilometer.'),
+mc('Hvilken sjakkbrikke går bare på skrå?',['Løper','Tårn','Springer','Konge']),
+tx('Hvilket norsk band slo gjennom med Take On Me?',['a-ha','aha','a ha']),
+sc('HARDINGFELE','norsk fele med ekstra strenger under.'),
+tf('Et symfoniorkester stemmer vanligvis etter oboen.',true),
+mc('Hvem laget filmen Flåklypa Grand Prix?',['Ivo Caprino','Arne Skouen','Erik Løchen','Nils Gaup'])],[
+mc('Hvem skrev «Kristin Lavransdatter»?',['Sigrid Undset','Cora Sandel','Amalie Skram','Camilla Collett']),
+nu('Hvilket år fikk Sigrid Undset nobelprisen?',1928),
+tx('Hvem skrev «Sult»?',['hamsun','knut hamsun']),
+pa('Hvem komponerte verket?',[['Beethoven','Skjebnesymfonien'],['Vivaldi','De fire årstider'],['Bizet','Carmen'],['Tsjajkovskij','Svanesjøen']]),
+mu('Hvilke var impresjonister?',['Monet','Renoir','Degas'],['Dalí','Rembrandt','Warhol']),
+mc('Hvem tegnet operahuset i Oslo?',['Snøhetta','Sverre Fehn','Niels Torp','Lund+Slaatto']),
+tf('Ibsen skrev Peer Gynt mens han bodde i Norge.',false,'Han skrev det i Italia i 1867.'),
+or('Trykk epokene i rett rekkefølge.',['Renessanse','Barokk','Klassisisme','Romantikk']),
+tx('Hva heter den japanske diktformen med 17 stavelser?',['haiku']),
+mc('Hvilket tempo er langsomst?',['Largo','Allegro','Presto','Vivace']),
+nu('Hvor mange linjer har en sonett?',14),
+mc('Hva arbeidet dikteren Olav H. Hauge som?',['Gartner','Fisker','Prest','Lege']),
+tf('Magnus Carlsen ble verdensmester i sjakk for første gang i 2013.',true),
+es('Når kom Erlend Loes «Naiv. Super.» ut?',1996,1950,2020,3,'1996.'),
+sc('KUBISME','kunstretningen til Picasso og Braque.'),
+mc('Hvem komponerte melodien til Ja, vi elsker?',['Rikard Nordraak','Edvard Grieg','Ole Bull','Johan Svendsen'])]],
+sprak:[[
+mc('Hvilket ord rimer på «katt»?',['Hatt','Hund','Kake','Pus']),
+mc('Hva er flertall av «bok»?',['Bøker','Boker','Bøkene','Booker']),
+tx('Hva er det motsatte av «mørk»?',['lys']),
+mu('Hvilke ord er satt sammen av to ord?',['Solbriller','Fotball','Snømann'],['Banan','Kjøkken','Vakker']),
+mc('Hvilket ord kommer først i ordboka?',['Bil','Brød','Buss','Båt']),
+tf('Æ, ø og å ligger sist i det norske alfabetet.',true),
+nu('Hvor mange bokstaver er det i det norske alfabetet?',29),
+or('Trykk i alfabetisk rekkefølge.',['Ape','Elg','Rev','Ørn']),
+pa('Finn det motsatte.',[['Varm','Kald'],['Høy','Lav'],['Rask','Treg'],['Våt','Tørr']]),
+mc('Hva betyr «bonjour» på fransk?',['God dag','Takk','Ha det','Unnskyld']),
+mc('Hva er bestemt form av «et hus»?',['Huset','Husa','Husen','Huser']),
+tx('Hvilket ord får du når du leser REGAL baklengs?',['lager']),
+sc('ORDBOK','her slår du opp hva ord betyr.'),
+mc('Hvilket tegn hører til etter et spørsmål?',['?','!','.',','])],[
+mu('Hvilke ord er like begge veier?',['Anna','Radar','Otto'],['Karl','Rader','Nora'],'Slike ord heter palindromer.'),
+mc('Hva betyr det å være på bærtur?',['Å ta helt feil','Å være sulten','Å være på ferie','Å jobbe sakte']),
+pa('Hva forteller setningsleddet?',[['Subjekt','Hvem som gjør noe'],['Verbal','Hva som skjer'],['Direkte objekt','Hva det går ut over'],['Tidsadverbial','Når det skjer']]),
+tx('Hva er fortid (preteritum) av «å synge»?',['sang']),
+tf('Norsk og islandsk stammer fra samme språk.',true,'Norrønt.'),
+mc('Hvilken setning er riktig?',['Jeg liker å lese og skrive','Jeg liker og lese å skrive','Jeg liker og lese og skrive','Jeg liker å lese å skrive']),
+mc('Hvilken setning er riktig?',['Da jeg var liten, bodde vi på gård','Når jeg var liten, bodde vi på gård']),
+nu('Hvor mange grammatiske kjønn har norsk?',3,'Hankjønn, hunkjønn og intetkjønn.'),
+pa('På hvilket språk betyr det hund?',[['Perro','Spansk'],['Chien','Fransk'],['Cane','Italiensk'],['Koira','Finsk']]),
+mc('Hva betyr svensk «glass» når det er godt og kaldt?',['Iskrem','Brus','Vindu','Slush']),
+mc('Hva betyr «rolig» på svensk?',['Morsom','Stille','Trøtt','Treg']),
+mc('Hvilken setning har en metafor?',['Han er en løve på banen','Han er sterk som en løve','Han så en løve','Han ropte høyt']),
+or('Trykk fra svakest til sterkest.',['Irritert','Sint','Rasende']),
+mc('Du selger lår av lam. Hva skriver du på skiltet?',['Lammelår','Lamme lår','Lamme-lår','Lam lår']),
+mc('Hva står P-en for i PEF-modellen?',['Påstand','Prosess','Punktum','Problem']),
+sc('SYNONYM','ord som betyr omtrent det samme.')],[
+mc('Hva er et oksymoron?',['To ord som motsier hverandre','En overdrivelse','Et ord uten vokaler','Et gjentatt rim'],'For eksempel «levende død».'),
+tx('Hva er «takk» på nordsamisk?',['giitu']),
+mc('Hva betydde det norrøne ordet bak «vindu»?',['Vindøye','Lyshull','Glassdør','Veggåpning'],'Vindauga.'),
+mu('Hvilke lånord kommer opprinnelig fra arabisk?',['Algebra','Sofa','Alkohol'],['Sauna','Robot','Ski']),
+pa('Hvilket virkemiddel er det?',[['Simile','Sterk som en bjørn'],['Besjeling','Vinden hvisker'],['Hyperbol','Ventet i tusen år'],['Allitterasjon','Vill vind vrir veden']]),
+mc('Hva betyr «å forfordele» i tradisjonell bruk?',['Å gi noen for lite','Å gi noen for mye','Å dele likt','Å dele på forhånd']),
+tf('Finsk og svensk er i samme språkfamilie.',false,'Finsk er uralsk, svensk er indoeuropeisk.'),
+nu('Hvor mange kasus har moderne tysk?',4),
+tx('Hva er ubestemt form flertall av «museum»?',['museer']),
+or('Trykk språktrinnene fra eldst til yngst.',['Urnordisk','Norrønt','Mellomnorsk','Moderne norsk']),
+mc('Hva er en bjørnetjeneste i tradisjonell betydning?',['Hjelp som gjør vondt verre','En svært stor tjeneste','Tungt arbeid','En tjeneste mot betaling']),
+mc('Hvem laget grunnlaget for nynorsk?',['Ivar Aasen','Knud Knudsen','Henrik Wergeland','Arne Garborg']),
+sc('ETYMOLOGI','læren om hvor ord kommer fra.'),
+mc('Hva er en eufemisme?',['En mildere omskriving','En overdrivelse','Et fremmedord','Et slagord'])]],matte:[[],[],[]]};
+/* Større tabeller, brukes bare i ekstrarundene, så lukene er like for alle. */
+const LAND2=[...LAND.map(x=>[...x]).map((x,i)=>x.concat([pr('Storbritannia=London=-|Spania=Madrid=-|Hellas=Athen=-|Portugal=Lisboa=-|Kina=Beijing=-|USA=Washington=-|Egypt=Kairo=-|Russland=Moskva=-'),pr('Tyrkia=Ankara=-|India=New Delhi=-|Brasil=Brasilia=-|Argentina=Buenos Aires=-|Cuba=Havanna=-|Kenya=Nairobi=-|Sør-Korea=Seoul=-|Thailand=Bangkok=-|Tsjekkia=Praha=-|Kroatia=Zagreb=-|Serbia=Beograd=-|Mexico=Mexico by=-|Chile=Santiago=-|Marokko=Rabat=-'),pr('Slovenia=Ljubljana=-|Slovakia=Bratislava=-|Georgia=Tbilisi=-|Vietnam=Hanoi=-|Mongolia=Ulan Bator=-|Nepal=Katmandu=-|Senegal=Dakar=-|Ghana=Accra=-|Etiopia=Addis Abeba=-|Uruguay=Montevideo=-|Jamaica=Kingston=-|Gabon=Libreville=ga|Mali=Bamako=ml|Sierra Leone=Freetown=sl|Bangladesh=Dhaka=bd|Pakistan=Islamabad=-|Iran=Teheran=-|Albania=Tirana=-|Filippinene=Manila=-|Madagaskar=Antananarivo=-')][i]))];
+const EV2=[EV[0].concat([['Harald blir konge',1991],['Første iPhone kommer',2007],['Tsunamien i Indiahavet',2004],['Norge får konge igjen, Haakon VII',1905],['Slaget ved Stiklestad',1030],['Den første utgaven av Donald Duck på norsk',1948]]),EV[1].concat([['Norge blir med i NATO',1949],['Nelson Mandela løslates',1990],['Kon-Tiki krysser Stillehavet',1947],['Den russiske revolusjonen',1917],['Penicillinet oppdages',1928],['Sovjetunionen oppløses',1991],['Flystyrten uten overlevende på Operafjellet',1996],['Reformasjonen i Danmark-Norge',1537]].filter(x=>!/Flystyrt/.test(x[0]))),EV[2].concat([['Universitetet i Bologna, tradisjonelt',1088],['Magellans ekspedisjon legger ut',1519],['Newtons Principia',1687],['Den industrielle utstillingen i Crystal Palace',1851],['Suezkanalen åpner',1869],['Darwin gir ut Artenes opprinnelse',1859],['Norge innfører parlamentarisme',1884],['Romtraktaten undertegnes',1957]])];
+const SYN2=[SYN[0].concat(pr('liten=bitteliten|trist=lei seg|bråk=støy|gave=presang|venn=kamerat|hoppe=sprette|gråte=grine|morsom=gøyal|kald=iskald|slutte=stoppe|hus=bolig|lege=doktor').filter(x=>!/liten|kald/.test(x[0]))),SYN[1].concat(pr('fornøyd=tilfreds|beskjeden=forsagt|triumf=seier|hindre=forhindre|beundre=se opp til|håndverker=fagarbeider|nøyaktig=presis|skitten=møkkete|forbause=overraske|berømt=kjent|farlig=risikabel|krympe=skrumpe|lure=narre|arg=sint')),SYN[2].concat(pr('servil=underdanig|triviell=hverdagslig|penibel=pinlig|autentisk=ekte|inert=treg|altruistisk=uselvisk|kompleks=sammensatt|frapperende=slående|resignere=gi opp|suksessiv=trinnvis|hybris=overmot|latent=skjult|konsis=kortfattet|pragmatisk=praktisk innstilt'))];
+const ENG2=[ENG[0].concat(pr('bridge=bro|chair=stol|cloud=sky|strawberry=jordbær|horse=hest|rain=regn|Christmas=jul|island=øy|bird=fugl|sister=søster|green=grønn|mirror=speil|shoe=sko|cheese=ost|school=skole')),ENG[1].concat(pr('knowledge=kunnskap|spider=edderkopp|pillow=pute|grief=sorg|nail=spiker|actually=faktisk|weird=rar|shore=strand|envelope=konvolutt|lawyer=advokat|stubborn=sta|recipe=oppskrift|threat=trussel|dawn=daggry|plumber=rørlegger')),ENG[2].concat(pr('resilient=robust|mortgage=boliglån|gullible=godtroende|bribe=bestikkelse|verdict=dom|eloquent=veltalende|nuisance=plage|merger=fusjon|whim=innfall|dreary=trist og grå|lenient=mild|spurious=falsk|heir=arving|gravel=grus|hinge=hengsel'))];
+const NYN2=[NYN[0].concat(pr('mye=mykje|bare=berre|hun=ho|dere=de|se=sjå|komme=kome|spørre=spørje|først=fyrst|sulten=svolten|høre=høyre')),NYN[1].concat(pr('forelskelse=forelsking|selvstendig=sjølvstendig|fremtid=framtid|utdannelse=utdanning|spennende=spennande|likhet=likskap|dessuten=dessutan|allerede=allereie|hjemme=heime|smerte=smerte').filter(x=>x[0]!==x[1])),NYN[2].concat(pr('nysgjerrig=nyfiken|virkelighet=røyndom|ansvarlig=ansvarleg|oppgave=oppgåve|avtale=avtale|betingelse=vilkår|egenskap=eigenskap|innbygger=innbyggjar|uttrykk=uttrykk|mangfoldig=mangfaldig|overraske=overraske').filter(x=>x[0]!==x[1]))];
+Object.assign(FL,{ga:['h','#009e60','#fcd116','#3a75c4'],ml:['v','#14b53a','#fcd116','#ce1126'],sl:['h','#1eb53a','#fff','#0072c6']});
+const brøk=(n,d)=>{const g=(a,b)=>b?g(b,a%b):a,k=g(n,d);return`${n/k}/${d/k}`};
+const kl=m=>`${Math.floor(m/60)%24}.${String(m%60).padStart(2,'0')}`;
+const M2=[
+(r,l)=>{const n=l+3,s=rn(r,4,8+l*8);let a,t;do{a=[...Array(n-1)].map(()=>rn(r,Math.max(1,s-6-l*3),s+6+l*3));t=s*n-a.reduce((x,y)=>x+y)}while(t<1);return nu(`Hva er gjennomsnittet av ${shuf(r,[...a,t]).join(', ')}?`,s,`Summen er ${s*n}. Del på ${n}.`)},
+(r,l)=>{const a=rn(r,15,20)*60+pk(r,[0,15,30,45,10,40]),d=[pk(r,[30,45,60]),pk(r,[95,105,110,125]),pk(r,[137,148,163,172])][l];const e=a+d;return mc(`En film starter ${kl(a)} og varer i ${d} minutter. Når er den ferdig?`,[...new Set([kl(e),kl(e+10),kl(e-15),kl(e+60)])])},
+(r,l)=>{const a=rn(r,2,9+l*9),b=rn(r,1,8+l*6);return nu(`Det er ${a} minusgrader om morgenen og ${b} plussgrader midt på dagen. Hvor mange grader har det steget?`,a+b)},
+(r,l)=>{const p=rn(r,...[[11,49],[63,189],[212,467]][l])*(l?1:2),m=[100,200,500][l];return nu(`Du handler for ${p} kr og betaler med ${m} kr. Hvor mye får du igjen?`,m-p,'','kr')},
+(r,l)=>{const x=rn(r,2,9),u=[[['meter','centimeter',100],['liter','desiliter',10],['kilo','gram',1000],['timer','minutter',60]],[['kilometer','meter',1000],['døgn','timer',24],['mil','kilometer',10],['desiliter','milliliter',100]],[['kvadratmeter','kvadratdesimeter',100],['kubikkmeter','liter',1000],['timer','sekunder',3600],['mål','kvadratmeter',1000]]][l],[a,b,f]=pk(r,u);return nu(`Hvor mange ${b} er ${x} ${a}?`,x*f)},
+(r,l)=>l==0?mc('Du kaster en mynt. Hva er sjansen for kron?',['1/2','1/3','1/4','1/6']):l==1?(()=>{const a=rn(r,2,5),b=rn(r,2,5),c=a+b;return mc(`I en pose er det ${a} røde og ${b} blå kuler. Hva er sjansen for å trekke en rød?`,[...new Set([brøk(a,c),brøk(1,c),brøk(a,c+1),brøk(b,c+2)])])})():mc('Du kaster to terninger. Hva er sjansen for at summen blir 7?',['1/6','1/12','7/36','1/7'],'6 av 36 muligheter.'),
+(r,l)=>{const h=rn(r,2,5+l*4),s=rn(r,2,5+l*4);return l==0?nu(`På tunet er det ${h} høner og ${s} sauer. Hvor mange bein har de til sammen?`,2*h+4*s,`${h} × 2 + ${s} × 4`):nu(`Høner og sauer har til sammen ${h+s} hoder og ${2*h+4*s} bein. Hvor mange sauer er det?`,s,`Var alle høner, ble det ${2*(h+s)} bein. Hver sau gir to ekstra.`)},
+(r,l)=>{const n=rn(r,3,6+l*2),k=pk(r,[[20,30,40,50],[35,45,60,80],[37,58,64,73]][l]);return nu(`En planke på ${n*k} cm sages i ${n} like deler. Hvor lang blir hver del?`,k,'','cm')},
+(r,l)=>{const g=pk(r,[[200,500,250],[300,400,250],[320,375,450]][l]),d=rn(r,l?12:4,l?40:12)*(g%100==50||g==375?4:5);const t=g*d/1000;return Number.isInteger(t*10)?nu(`En hund spiser ${g} gram fôr om dagen. Hvor mange dager varer ${no(t)} kilo?`,d):nu(`En hund spiser ${g} gram fôr om dagen. Hvor mange gram går med på 7 dager?`,g*7)},
+(r,l)=>{const a=rn(r,3,9+l*6),b=rn(r,2,9),o=pk(r,[['+',a+b],['−',a+b],['×',a*b],[':',a*b]]),[x,z]=o[0]=='+'||o[0]=='×'?[a,o[1]]:[o[1],a];return mc(`Hvilket regnetegn mangler? ${x} ▢ ${b} = ${z}`,[o[0],...['+','−','×',':'].filter(c=>c!=o[0]&&({'+':x+b,'−':x-b,'×':x*b,':':x/b})[c]!=z)])},
+(r,l)=>{const P=[[2,3,5,7,11,13],[17,19,23,29,31,37],[41,43,47,53,59,61,67]][l],N=[[4,6,8,9,10,12,15],[21,25,27,33,35,39],[49,51,57,63,69,87,91]][l];return l?mu('Hvilke er primtall?',some(r,P,3),some(r,N,3),'Primtall kan bare deles på 1 og seg selv.'):mu('Hvilke tall er partall?',some(r,[4,8,12,16,20,26,34,48],3),some(r,[5,9,13,17,21,27,35,49],3))},
+(r,l)=>{const a=rn(r,l?4:2,[6,12,19][l]);return l?nu(`Hva er kvadratroten av ${a*a}?`,a,`${a} × ${a} = ${a*a}`):nu(`Hva er ${a} × ${a}?`,a*a)},
+(r,l)=>{if(!l){const a=rn(r,12,98);return a%10==5?nu(`Hva er halvparten av ${a*2}?`,a):nu(`Rund av ${a} til nærmeste tier.`,Math.round(a/10)*10)}const m=pk(r,[50,100,200]),c=rn(r,2,9)*2;return nu(`På en tegning i målestokk 1:${m} er veggen ${c} cm. Hvor mange meter er den?`,c*m/100,`${c} × ${m} = ${c*m} cm`,'m')},
+(r,l)=>{const a=rn(r,2,l?9:5),b=rn(r,2,l?8:4),c=rn(r,2,5);return nu(l?`En grop er ${a} m lang, ${b} m bred og ${c} m dyp. Hvor mange kubikkmeter er det?`:`En eske har plass til ${a} kuler bortover, ${b} innover og ${c} oppover. Hvor mange kuler er det plass til?`,a*b*c,`${a} × ${b} × ${c}`)},
+(r,l)=>{const a=rn(r,5,16)*5,b=rn(r,5,16)*5;return l?nu(`To vinkler i en trekant er ${a}° og ${b}°. Hvor stor er den tredje?`,180-a-b,'Vinkelsummen er 180 grader.','grader'):mc('Hvor mange kanter har figuren sekskant?',['6','5','7','8'])},
+(r,l)=>{const s=rn(r,8,15+l*20),f=rn(r,2,l+2);return nu(`Mor er ${f+1} ganger så gammel som ${pk(r,['Ola','Kari','Nils','Eva'])}. Til sammen er de ${s*(f+2)} år. Hvor gammelt er barnet?`,s,`${s*(f+2)} : ${f+2}`)}];
+M2[15]=(r,l)=>{const s=rn(r,15,l?22:20),f=rn(r,3,4);return nu(`Bestefar er ${f} ganger så gammel som ${pk(r,['Ola','Kari','Nils','Eva'])}. Til sammen er de ${s*(f+1)} år. Hvor gammelt er barnet?`,s,`Del ${s*(f+1)} på ${f+1}.`)};
+const flagg=l=>LAND2[l].filter(x=>x[2]!='-');
+const G2={sprak:[
+(r,l)=>pairMc(r,SYN2[l],a=>`Hvilket ord betyr omtrent det samme som «${a}»?`),
+(r,l)=>pairMc(r,NYN2[l],a=>`Hva heter «${a}» på nynorsk?`),
+(r,l)=>pa('Koble engelsk til norsk.',some(r,ENG2[l],4)),
+(r,l)=>pairMc(r,ENG2[l],a=>`Hva betyr «${a}» på norsk?`),
+G.sprak[4],G.sprak[5],G.sprak[6],G.sprak[7]],
+matte:[...G.matte,...M2],
+verden:[
+(r,l)=>{const x=pk(r,flagg(l)),T=[...flagg(l),...flagg(l?l-1:1)].filter(y=>y[0]!=x[0]);return mc('Hvilket land har dette flagget?',[x[0],...some(r,T,3).map(y=>y[0])],`Hovedstaden er ${x[1]}.`,{p:['flag',x[2]]})},
+(r,l)=>pa('Finn hovedstaden.',some(r,LAND2[l],4).map(x=>x.slice(0,2))),
+(r,l)=>{const x=pk(r,LAND2[l]);return mc(`I hvilket land er ${x[1]} hovedstad?`,[x[0],...some(r,LAND2[l].filter(y=>y!==x),3).map(y=>y[0])])}],
+historie:[
+(r,l)=>{const s=some(r,EV2[l],3).sort((a,b)=>a[1]-b[1]);if(s[0][1]==s[1][1])return G2.historie[0](r,l);return mc('Hva skjedde først?',s.map(x=>x[0]),s.map(x=>`${x[0]}: ${x[1]}`).join('. ')+'.')},
+(r,l)=>{let s;do s=some(r,EV2[l],4).sort((a,b)=>a[1]-b[1]);while(new Set(s.map(x=>x[1])).size<4);return or('Trykk fra eldst til nyest.',s.map(x=>x[0]),s.map(x=>x[1]).join(', ')+'.')},
+(r,l)=>{const [n,y]=pk(r,EV2[l]),lo=Math.floor((y-rn(r,40,150))/50)*50,hi=Math.min(2030,lo+300);return es(`Hvilket år? ${n}.`,y,lo,hi,[12,8,5][l],`${y}.`)}],
+natur:[...G.natur],mat:[],kultur:[]};
+/* Emneknagger: samme land, ord eller hendelse skal ikke komme igjen i samme runde, og helst ikke i de neste. */
+const NAVN=LAND2.flat().filter(x=>x[0]!='Norge'&&x[0]!='Mali').map(x=>[x[0],[x[0],x[1]]]);
+function knagg(q){const t=[q.q,JSON.stringify(q.a),JSON.stringify(q.o||'')].join(' ');const g=NAVN.filter(([,w])=>w.some(x=>t.includes(x))).map(x=>x[0]);const fl=q.k=='pa'?q.a.map(x=>x[0]):q.k=='or'?q.a:[typeof q.a=='string'?q.a:''];return[...new Set([...g,...fl.filter(x=>x.length>3)])]}
+const husk=()=>ls.get('rq-sett-'+me)||{u:[],g:[]};
+function free(t,l){const r=rng(''+Math.random()+Date.now()),q=[],H=husk(),U=new Map(H.u.map((x,i)=>[x,i])),gl=new Set(H.g),tb=new Set,kb={},gb={};const th=t=='miks'?shuf(r,[...BASE,...some(r,BASE,3)]):Array(10).fill(t);
+for(const T of th){let best=null,bs=1e9;const B=MER[T][l],F=G2[T];for(let n=0;n<70;n++){const hand=B.length&&(!F.length||r()<.65),j=Math.floor(r()*(hand?B.length:F.length));const x=fin(hand?B[j]:F[j](r,l),r,T,l),u=x.q+(hand?'':JSON.stringify(x.a))+(x.p||''),g=knagg(x),gen=hand?'h':T+j;let s=r();if(q.some(y=>y.u==u))s+=1000;if(U.has(u))s+=60+40*U.get(u)/H.u.length;s+=30*g.filter(y=>tb.has(y)).length+5*g.filter(y=>gl.has(y)).length+(hand?0:9*(gb[gen]||0))+3*(kb[x.k]||0);if(s<bs){bs=s;best={...x,u,g,gen}}}
+q.push(best);best.g.forEach(y=>tb.add(y));kb[best.k]=(kb[best.k]||0)+1;gb[best.gen]=(gb[best.gen]||0)+1}return q}
+function merk(q){if(!q.u)return;const H=husk();ls.set('rq-sett-'+me,{u:[...H.u.filter(x=>x!=q.u),q.u].slice(-500),g:[...H.g,...q.g].slice(-60)})}
+/* Par som brukes både til kobling og flervalg */
+const PAR={
+mat:[['Hvilket land forbinder vi med',[pr('Köttbullar=Sverige|Smørrebrød=Danmark|Hamburger=USA|Croissant=Frankrike|Fish and chips=Storbritannia|Lasagne=Italia|Vårruller=Kina|Nanbrød=India|Tzatziki=Hellas|Kebab=Tyrkia|Nachos=Mexico|Tapas=Spania|Wienerschnitzel=Østerrike'),pr('Kimchi=Sør-Korea|Ramen=Japan|Pad thai=Thailand|Moussaka=Hellas|Pho=Vietnam|Gazpacho=Spania|Haggis=Skottland|Borsjtsj=Ukraina|Fondue=Sveits|Pastel de nata=Portugal|Poutine=Canada|Pierogi=Polen|Currywurst=Tyskland|Ceviche=Peru|Quiche lorraine=Frankrike'),pr('Nasi goreng=Indonesia|Khachapuri=Georgia|Injera=Etiopia|Feijoada=Brasil|Tajine=Marokko|Bibimbap=Sør-Korea|Stroopwafel=Nederland|Hákarl=Island|Bandeja paisa=Colombia|Plov=Usbekistan|Lángos=Ungarn|Karelske piroger=Finland|Adobo=Filippinene|Jerk chicken=Jamaica|Surströmming=Sverige|Biltong=Sør-Afrika')]],
+['Hva er hovedingrediensen i',[pr('Sjokolade=Kakaobønner|Brødmel=Korn|Chips=Poteter|Karamell=Sukker|Fiskekaker=Fisk|Majones=Olje og egg|Pesto=Basilikum|Omelett=Egg|Eplemost=Epler|Tomatsuppe=Tomater'),pr('Polenta=Mais|Couscous=Hvete|Tempeh=Soyabønner|Falafel=Kikerter|Sauerkraut=Kål|Kaviar=Rogn|Tapenade=Oliven|Risnudler=Ris|Pinnekjøtt=Lam|Rømmegrøt=Rømme'),pr('Halva=Sesam|Tapiokaperler=Kassava|Agar=Alger|Baba ganoush=Aubergine|Mochi=Klebrig ris|Pumpernikkel=Rug|Sobanudler=Bokhvete|Gelatin=Kollagen|Seitan=Hvetegluten|Edamame=Unge soyabønner')]]],
+kultur:[['Hvem står bak',[pr('Albert Åberg=Gunilla Bergström|Mummitrollet=Tove Jansson|Harry Potter=J.K. Rowling|Den stygge andungen=H.C. Andersen|Teskjekjerringa=Alf Prøysen|Doktor Proktor=Jo Nesbø|Matilda=Roald Dahl|Emil i Lønneberget=Astrid Lindgren|Mormor og de åtte ungene=Anne-Cath. Vestly|Kaptein Sabeltann=Terje Formoe|En pingles dagbok=Jeff Kinney|Alice i Eventyrland=Lewis Carroll|CLUE-bøkene=Jørn Lier Horst'),pr('Sofies verden=Jostein Gaarder|Peer Gynt=Henrik Ibsen|Synnøve Solbakken=Bjørnstjerne Bjørnson|Markens grøde=Knut Hamsun|Bienes historie=Maja Lunde|Hamlet=William Shakespeare|Den gamle mannen og havet=Ernest Hemingway|1984=George Orwell|Ringenes herre=J.R.R. Tolkien|Halvbroren=Lars Saabye Christensen|Da Vinci-koden=Dan Brown|Snømannen=Jo Nesbø|Menn som hater kvinner=Stieg Larsson|Stolthet og fordom=Jane Austen|Ut og stjæle hester=Per Petterson'),pr('Forbrytelse og straff=Fjodor Dostojevskij|Krig og fred=Leo Tolstoj|Den guddommelige komedie=Dante|Alberte og Jakob=Cora Sandel|Gift=Alexander Kielland|Hellemyrsfolket=Amalie Skram|Fuglane=Tarjei Vesaas|Prosessen=Franz Kafka|Don Quijote=Miguel de Cervantes|Hundre års ensomhet=Gabriel García Márquez|Bondestudentar=Arne Garborg|Faust=Goethe|Septologien=Jon Fosse|Jeppe på Berget=Ludvig Holberg|Familien på Gilje=Jonas Lie')]],
+['Hvilken idrett hører dette til:',[pr('Hjørnespark=Fotball|Sjumeter=Håndball|Slalåmport=Alpint|Puck=Ishockey|Telemarksnedslag=Hopp|Hekkeløp=Friidrett|Butterfly=Svømming|Dunk=Basketball|Matte og salto=Turn|Klassisk stil=Langrenn'),pr('Libero=Volleyball|Birdie=Golf|Kost og stein=Curling|Tie-break=Tennis|Ippon=Judo|Strafferunde=Skiskyting|Spinnaker=Seiling|Rokade=Sjakk|Peloton=Sykling|Målgård=Håndball'),pr('Axel=Kunstløp|Wicket=Cricket|Eskimorulle=Kajakk|Scrum=Rugby|Bøylehest=Turn|Singelsculler=Roing|Fosbury-flopp=Høydehopp|Alley-oop=Basketball|Piaff=Dressurridning|Riposte=Fekting')]]],
+verden:[['Hvor finner du',[pr('Big Ben=Storbritannia|Colosseum=Italia|Den forbudte by=Kina|Hollywood=USA|Legoland i Billund=Danmark|Akropolis=Hellas|Sfinksen=Egypt|Operahuset i Sydney=Australia|Brandenburger Tor=Tyskland|Vigelandsparken=Norge|Den røde plass=Russland|Geysir=Island|Sagrada Família=Spania'),pr('Taj Mahal=India|Machu Picchu=Peru|Kristusstatuen i Rio=Brasil|Petra=Jordan|Angkor Wat=Kambodsja|Stonehenge=England|Taffelberget=Sør-Afrika|Hagia Sofia=Tyrkia|Karlsbroen=Tsjekkia|Loch Ness=Skottland|Påskeøya=Chile|Atomium=Belgia|Halongbukta=Vietnam|Plitvicesjøene=Kroatia'),pr('Borobudur=Indonesia|Chichén Itzá=Mexico|Uluru=Australia|Registan=Usbekistan|Lalibela=Etiopia|Alhambra=Spania|Salar de Uyuni=Bolivia|Meteora=Hellas|Bagan=Myanmar|Bran slott=Romania|Persepolis=Iran|Galápagosøyene=Ecuador|Trakai slott=Litauen|Suomenlinna=Finland')]]]};
+for(const t in PAR)for(const [sp,T] of PAR[t])G2[t].push((r,l)=>pairMc(r,T[l],a=>sp.endsWith(':')?`${sp} ${a}?`:`${sp} «${a}»?`),(r,l)=>pa(sp.startsWith('Hvem')?'Hvem står bak verket?':sp.startsWith('Hvilken')?'Koble til riktig idrett.':sp.includes('hoved')?'Koble maten til hovedingrediensen.':'Koble til riktig land.',(()=>{const o=[];for(const x of shuf(r,T[l]))if(o.length<4&&!o.some(y=>y[1]==x[1]))o.push(x);return o})()));
 
 /* ---------- Lager: felles database, eller bare denne nettleseren ---------- */
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -592,10 +925,10 @@ const bs=q.o.map(o=>B(esc(o),b=>{s.has(o)?s.delete(o):s.add(o);b.classList.toggl
 es(el,q,cb){const u=q.u?' '+q.u:'',mid=Math.round((q.min+q.max)/2),st=q.a==mid?q.min:mid;el.innerHTML=`<div class="slide"><output id="ov">${st}${u}</output><input type="range" id="or" aria-label="Ditt anslag" min="${q.min}" max="${q.max}" value="${st}"><div class="row"><button class="btn alt" data-s="-1">Mindre</button><button class="btn alt" data-s="1">Mer</button></div></div>`;const i=$('or'),d=()=>$('ov').textContent=i.value+u;i.oninput=d;el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{i.value=+i.value+ +b.dataset.s;d()});
 el.append(B('Svar',()=>{lock(el);const x=Math.abs(i.value-q.a);cb(x<=q.tol?1:Math.max(0,Math.round((1-(x-q.tol)/(4*q.tol))*10)/10),true)},'btn'))},
 sc(el,q,cb){const s=[],w=document.createElement('div');w.className='word';const g=document.createElement('div');g.className='letters';const go=B('Svar',()=>{lock(el);cb(+(s.map(i=>q.o[i]).join('')==q.a))},'btn');
-const d=()=>{w.textContent=s.map(i=>q.o[i]).join('');bs.forEach((b,i)=>b.disabled=s.includes(i));go.disabled=s.length<q.o.length};const bs=q.o.map((c,i)=>B(c,()=>{s.push(i);d()},''));g.append(...bs);const un=B('Angre',()=>{s.pop();d()},'btn alt');el.append(w,g,un,go);d()}};
+const d=()=>{w.textContent=s.map(i=>q.o[i]).join('');bs.forEach((b,i)=>b.disabled=s.includes(i));go.disabled=s.length<q.o.length};const bs=q.o.map((c,i)=>B(c,()=>{s.push(i);d()},''));g.append(...bs);const un=B('Angre',()=>{s.pop();d()},'btn alt');if(q.l<2){const h=document.createElement('p');h.innerHTML=`Ordet begynner på <b>${esc(q.a[0])}</b> og har ${q.a.length} bokstaver.`;el.append(h)}el.append(w,g,un,go);d()}};
 function field(el,q,test,cb,mode){const f=document.createElement('form');f.className='answer';f.innerHTML=`<input id="inp" aria-label="Svar" inputmode="${mode}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${q.u?'Svar i '+esc(q.u):'Skriv svaret'}"><button class="btn">Svar</button>`;f.onsubmit=e=>{e.preventDefault();const r=test(f.firstChild.value);if(r===null)return f.firstChild.focus();lock(el);cb(+r)};el.append(f)}
 const right=q=>q.k=='or'?q.a.join(' → '):q.k=='pa'?q.a.map(x=>x.join(' – ')).join(', '):q.k=='mu'?q.a.join(', '):q.k=='tx'?q.a[0][0].toUpperCase()+q.a[0].slice(1):q.k=='nu'||q.k=='es'?no(q.a)+(q.u?' '+q.u:''):q.a;
-function done(q,ratio){const R=round,full=ratio==1,v=R.day!=null?20:R.v;let p=Math.round(v*ratio),bonus=0;R.st=full?R.st+1:0;if(full&&R.st%3==0)bonus=R.day!=null?5:2;R.pts+=p+bonus;R.ok+=full?1:0;R.m[R.i]=full?'g':ratio>0?'p':'r';R.i++;
+function done(q,ratio){merk(q);const R=round,full=ratio==1,v=R.day!=null?20:R.v;let p=Math.round(v*ratio),bonus=0;R.st=full?R.st+1:0;if(full&&R.st%3==0)bonus=R.day!=null?5:2;R.pts+=p+bonus;R.ok+=full?1:0;R.m[R.i]=full?'g':ratio>0?'p':'r';R.i++;
 if(R.day!=null){const d=dates[R.day];put('quiz',me+'_'+d,{p:me,d,on:today(),lvl:R.l,i:R.i,pts:R.pts,ok:R.ok,st:R.st,m:[...R.m],done:R.i>=R.q.length})}
 $('fb').innerHTML=`<div class="fb"><b style="color:var(${full?'--ok':ratio?'--ink':'--no'})">${full?'Riktig!':ratio?'Delvis riktig':'Ikke helt'} ${p+bonus?`+${p+bonus} poeng`:''}</b>${bonus?'<p>Tre på rad gir ekstra.</p>':''}${full&&q.k!='es'?'':`<p>Svar: <strong>${esc(right(q))}</strong></p>`}${q.e?`<p>${esc(q.e)}</p>`:''}<button class="btn" id="next">${R.i<R.q.length?'Neste':'Se resultatet'}</button></div>`;
 $('next').onclick=quiz;$('next').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}
@@ -605,7 +938,10 @@ function result(pts,txt,note,again){round=null;stop=null;const s=scores(''),r=s.
 /* ---------- Små spill ---------- */
 const gend=(k,l,p,t,o)=>{if(stop){stop();stop=null}const g=flush({pts:p,...o});result(g,t,g<p?'Du har nådd dagens tak på 300 poeng for temaer og spill.':null,()=>GAMES[k](l))};
 const ghead=(k,sub)=>{const g=GM.find(x=>x[0]==k);return head(g[4],g[2],`<span id="gs">${sub}</span>`,'',g[1])};
-const W5=[['SKOLE','KAKAO','BANAN','TIGER','KLOVN','TROLL','STEIN','GRØNN','SVANE','KRONE','NISSE','LAMPE','KJOLE','TAVLE','FROSK','SLOTT','PIZZA','FJELL','LEKSE','JAKKE','BUKSE'],['SKRUE','BJØRK','TRAPP','HAVRE','FJORD','STORM','KVELD','NATUR','SPRÅK','TEKST','SPILL','KJEKS','KRYSS','TORSK','GRYTE','HYTTE','SETER','DRAGE','MASKE','HEKLE','PUSLE'],['ETIKK','KVOTE','FABEL','AKSJE','MORAL','IRONI','EPOKE','DOGME','FOKUS','KONTO','KVASS','ATLAS','CELLO','ZEBRA','TVIST','ANGST','RYKTE','FLUKT','GNIST','SKJÆR']];
+const ORD=[
+pr('SKOLE=Dit går elever|KAKAO=Varm drikk med krem|BANAN=Gul frukt|TIGER=Stripete kattedyr|KLOVN=Morsom på sirkus|TROLL=Stort og stygt i eventyr|STEIN=Hard, ligger på bakken|SVANE=Hvit fugl med lang hals|KRONE=Kongen har den på hodet|NISSE=Har rød lue i jula|LAMPE=Gir lys i stua|KJOLE=Plagg til fest|TAVLE=Læreren skriver på den|FROSK=Grønn og hopper|SLOTT=Her bor kongen|PIZZA=Rund mat med ost|FJELL=Høyt, med snø på toppen|LEKSE=Gjøres hjemme etter skolen|JAKKE=Den tar du på ute|BUKSE=Har to bein|SAUER=Går på beite og sier bæ|KATTA=Den maler når du klapper den|HJERT=x|REGNE=Det gjør du i matte|BALLE=x|SKJEI=x|EPLER=Vokser på trær, røde eller grønne|SPADE=Den graver du med|NATTA=Da sover du|SNURR=x|SUPPE=Spises med skje|TÅRER=Kommer når du gråter|VAFLE=x').filter(x=>x[1]!='x'),
+pr('SKRUE=Festes med drill|BJØRK=Tre med hvit bark|TRAPP=Går fra etasje til etasje|HAVRE=Kornet i havregrøt|FJORD=Geiranger har en|STORM=Kraftig vind|KVELD=Etter ettermiddag|NATUR=Skog, fjell og hav|SPRÅK=Norsk er et|TEKST=Den leser du|KJEKS=Sprø og god til ost|KRYSS=Her møtes veier|TORSK=Skrei er en|GRYTE=Du koker mat i den|HYTTE=Mange drar dit i påsken|SETER=Sommerfjøs på fjellet|DRAGE=Spruter ild i eventyr|MASKE=Skjuler ansiktet, eller en løkke i strikketøyet|HEKLE=Håndarbeid med én krok|PUSLE=Legge biter sammen til et bilde|VALPE=x|SPIKE=x|PLANK=x|GULVE=x|BRYST=x|HAMRE=Slå inn spiker|STIGE=Du klatrer i den|LAVVO=Samisk telt|SLEDE=Trekkes av hund eller hest|TOGET=Går på skinner|BLYANT=x|RIBBE=Julemat med svor|LEFSE=Tynt bakverk med smør og sukker|BRUDE=x|KAFFE=Mange må ha den om morgenen').filter(x=>x[1]!='x'),
+pr('ETIKK=Læren om rett og galt|KVOTE=Tildelt mengde, for eksempel fisk|FABEL=Fortelling der dyr snakker|AKSJE=Eierandel i et selskap|MORAL=Den kommer til slutt i en fabel|IRONI=Å si det motsatte av det du mener|EPOKE=Tidsperiode|DOGME=Læresetning du ikke skal tvile på|FOKUS=Brennpunkt|KONTO=Den har du i banken|KVASS=Skarp|ATLAS=Bok med kart|CELLO=Strykeinstrument mellom knærne|TVIST=Uenighet, gjerne i retten|ANGST=Sterk frykt|RYKTE=Noe folk sier, sant eller ikke|FLUKT=Rømning|GNIST=Kan starte en brann|SKJÆR=Farlig for båter|ALIBI=Bevis for at du var et annet sted|BUDSJ=x|FJÆRE=Når havet trekker seg tilbake|MYTER=Gamle fortellinger om guder|DRAMA=Tekst skrevet for scenen|GENRE=x|SONDE=Sendes ut i verdensrommet|TAKST=Verdivurdering av bolig|PLUGG=Settes i veggen før skruen|MØNET=Øverst på taket|LAFTE=Bygge vegger av tømmerstokker|BETNG=x|ARMER=x|SIRUP=Mørk og søt, i pepperkaker').filter(x=>x[1]!='x')];
 const GAMES={
 sprint(l){let n=0,t=60,a,v='';const r=Math.random;const next=()=>{const o=rn(r,0,l?2:1);let x,y;if(o==0){x=rn(r,l*8+3,l*25+15);y=rn(r,l*5+2,l*20+10);a=x+y;$('sm').firstChild.textContent=`${x} + ${y}`}else if(o==1){y=rn(r,2,l*18+9);a=rn(r,2,l*20+10);$('sm').firstChild.textContent=`${a+y} − ${y}`}else{x=rn(r,3,l==2?15:10);y=rn(r,3,9);a=x*y;$('sm').firstChild.textContent=`${x} × ${y}`}v='';d()};
 const d=()=>$('sv').textContent=v||' ';
@@ -619,11 +955,13 @@ const c=shuf(r,ps.flatMap((p,i)=>p.map(h=>({i,h}))));let up=[],hit=0,mv=0,busy=f
 $('play').innerHTML=ghead('memory',['Finn like bilder','Finn norsk og engelsk ord','Finn regnestykke og svar'][l])+`<div class="quiz"><div class="mem">${c.map((_,i)=>`<button aria-label="Kort ${i+1}"></button>`).join('')}</div></div>`;const bs=[...$('play').querySelectorAll('.mem button')];
 bs.forEach((b,i)=>b.onclick=()=>{if(busy||up.includes(i)||b.classList.contains('hit'))return;b.classList.add('up');b.innerHTML=c[i].h;up.push(i);if(up.length<2)return;mv++;$('gs').textContent=`${mv} trekk`;const [x,y]=up;busy=true;const ok=c[x].i==c[y].i;to=setTimeout(()=>{[x,y].forEach(j=>{bs[j].classList.remove('up');if(ok)bs[j].classList.add('hit');else bs[j].innerHTML=''});up=[];busy=false;if(ok&&++hit==ps.length)gend('memory',l,Math.max(10,40-Math.max(0,Math.round((mv-ps.length*1.6)*2))),`${ps.length} par på ${mv} trekk`)},ok?450:1100)});
 stop=()=>clearTimeout(to);$('quit').onclick=leave},
-ord(l){const w=pk(Math.random,W5[l]),g=[];let v='',end=false,to;const st={};
-$('play').innerHTML=ghead('ord','Grønn: rett plass. Gul: finnes i ordet.')+`<div class="quiz"><div class="grid" id="gr">${'<div><span></span><span></span><span></span><span></span><span></span></div>'.repeat(6)}</div><div class="keys" id="ks">${['QWERTYUIOPÅ','ASDFGHJKLØÆ','ZXCVBNM'].map((x,i)=>`<div>${i==2?'<button class="w">Svar</button>':''}${[...x].map(k=>`<button>${k}</button>`).join('')}${i==2?'<button class="w">Slett</button>':''}</div>`).join('')}</div></div>`;
+ord(l){const br=ls.get('rq-ord-'+me)||[],[w,hint]=pk(Math.random,ORD[l].filter(x=>!br.includes(x[0]))),g=[];ls.set('rq-ord-'+me,[...br,w].slice(-20));let v='',end=false,to,hj=0;const vist=new Set;const st={};
+$('play').innerHTML=ghead('ord','Grønn: rett plass. Gul: finnes i ordet.')+`<div class="quiz"><p class="note" style="margin-bottom:14px"><b>Hint:</b> ${esc(hint)}<br><span id="kjent"></span></p><div class="grid" id="gr">${'<div><span></span><span></span><span></span><span></span><span></span></div>'.repeat(6)}</div><div class="keys" id="ks">${['QWERTYUIOPÅ','ASDFGHJKLØÆ','ZXCVBNM'].map((x,i)=>`<div>${i==2?'<button class="w">Svar</button>':''}${[...x].map(k=>`<button>${k}</button>`).join('')}${i==2?'<button class="w">Slett</button>':''}</div>`).join('')}</div><button class="btn alt" id="hj" style="width:100%;margin-top:12px">Vis en bokstav (−5 poeng)</button></div>`;
+const kj=()=>$('kjent').innerHTML=vist.size?'Bokstaver du kjenner: <b style="letter-spacing:4px">'+[...w].map((c,i)=>vist.has(i)?c:'_').join('')+'</b>':'';if(l<2)vist.add(0);kj();
+$('hj').onclick=()=>{const m=[0,1,2,3,4].filter(i=>!vist.has(i));if(end||m.length<2)return;vist.add(pk(Math.random,m));hj++;kj();if(m.length<3)$('hj').disabled=true};
 const row=()=>[...$('gr').children[g.length]?.children||[]],d=()=>row().forEach((s,i)=>s.textContent=v[i]||'');
-const key=k=>{if(end)return;if(k=='Slett')v=v.slice(0,-1);else if(k=='Svar'){if(v.length<5)return toast('Ordet må ha fem bokstaver.',2000);const m=Array(5).fill(0),rest=[];for(let i=0;i<5;i++)v[i]==w[i]?m[i]=2:rest.push(w[i]);for(let i=0;i<5;i++)if(!m[i]&&rest.includes(v[i])){m[i]=1;rest.splice(rest.indexOf(v[i]),1)}
-row().forEach((s,i)=>{s.classList.add('a'+m[i]);st[v[i]]=Math.max(st[v[i]]??0,m[i])});$('ks').querySelectorAll('button').forEach(b=>{if(b.textContent in st)b.className='a'+st[b.textContent]});g.push(v);const won=v==w;v='';if(won||g.length==6){end=true;to=setTimeout(()=>gend('ord',l,won?46-6*g.length:0,won?`Du fant ${w} på ${g.length} forsøk`:`Ordet var ${w}`),1100)}return}else if(v.length<5)v+=k;d()};
+const key=k=>{if(end)return;if(k=='Slett')v=v.slice(0,-1);else if(k=='Svar'){if(v.length<5)return toast('Ordet må ha fem bokstaver.',2000);const m=Array(5).fill(0),rest=[];for(let i=0;i<5;i++)v[i]==w[i]?(m[i]=2,vist.add(i)):rest.push(w[i]);for(let i=0;i<5;i++)if(!m[i]&&rest.includes(v[i])){m[i]=1;rest.splice(rest.indexOf(v[i]),1)}
+row().forEach((s,i)=>{s.classList.add('a'+m[i]);st[v[i]]=Math.max(st[v[i]]??0,m[i])});$('ks').querySelectorAll('button').forEach(b=>{if(b.textContent in st)b.className='a'+st[b.textContent]});kj();g.push(v);const won=v==w;v='';if(won||g.length==6){end=true;to=setTimeout(()=>gend('ord',l,won?Math.max(8,45-5*g.length-5*hj):0,won?`Du fant ${w} på ${g.length} forsøk`:`Ordet var ${w}`),1100)}return}else if(v.length<5)v+=k;d()};
 $('ks').onclick=e=>{const b=e.target.closest('button');if(b)key(b.textContent)};const kd=e=>{const k=e.key.toUpperCase();if(e.target.tagName=='BUTTON'&&e.key=='Enter')return;if(/^[A-ZÆØÅ]$/.test(k))key(k);if(k=='BACKSPACE')key('Slett');if(k=='ENTER')key('Svar')};addEventListener('keydown',kd);stop=()=>{clearTimeout(to);removeEventListener('keydown',kd)};$('quit').onclick=leave},
 sim(l){const an=['rev','ugle','pingvin','katt'],co=['#8fd0cf','#ffd65e','#a9dcea','#f4a6b0'],s=[],sp=[650,520,380][l];let i=0,ok=false,dead=false;const wait=t=>new Promise(r=>setTimeout(r,t));
 $('play').innerHTML=ghead('sim','Følg med')+`<div class="quiz"><div class="sim">${an.map((a,j)=>`<button style="background:${co[j]}" aria-label="${a}">${art(a)}</button>`).join('')}</div></div>`;const bs=[...$('play').querySelectorAll('.sim button')];
