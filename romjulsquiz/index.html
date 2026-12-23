@@ -75,7 +75,7 @@ section{padding-block:26px 6px}
 .people button{border:0;background:var(--soft);border-radius:18px;padding:10px 12px;width:104px;font-weight:800;overflow-wrap:anywhere}
 .people svg{width:72px;height:72px;margin:0 auto 4px}
 </style>
-<section id="who" hidden><h2>Hvem spiller?</h2><div class="people" id="people"></div></section>
+<section id="who" hidden><h2>Hvem er du?</h2><div class="people" id="people"></div></section>
 
 <style>
 #form{background:var(--soft);border-radius:22px;padding:20px;margin-top:20px;display:grid;gap:16px}
@@ -88,11 +88,11 @@ fieldset{border:0;margin:0;padding:0}
 .lvls{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.lvls button{padding:10px 14px;text-align:left}.lvls b{display:block}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 </style>
-<form id="form" hidden><h2 id="fh">Ny spiller</h2>
-<div><label for="fname">Navn</label><input id="fname" type="text" maxlength="16" autocomplete="off"></div>
-<fieldset><legend>Velg figur</legend><div class="avs" id="favs"></div></fieldset>
+<form id="form" hidden><div style="display:flex;align-items:center;gap:14px"><div id="fpic" style="width:88px;flex:none"></div><h2 id="fh"></h2></div>
+<div hidden><label for="fname">Navn</label><input id="fname" type="text" maxlength="16" autocomplete="off"></div>
+<fieldset hidden><legend>Velg figur</legend><div class="avs" id="favs"></div></fieldset>
 <fieldset><legend>Velg nivå</legend><div class="lvls" id="flvl"></div></fieldset>
-<div class="row"><button class="btn" id="fsave">Lagre</button><button class="btn alt" type="button" id="fcancel">Avbryt</button><button class="btn alt" type="button" id="fdel" hidden>Slett spiller</button></div><p id="ferr" role="alert"></p></form>
+<div class="row"><button class="btn" id="fsave">Lagre</button><button class="btn alt" type="button" id="fcancel">Avbryt</button></div><p id="ferr" role="alert"></p></form>
 
 <style>
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -489,7 +489,13 @@ setTimeout(()=>{const t=ls.get('rq-tre');if(!live&&t){tree=t;all();toast('Du er 
 setInterval(push,15000);addEventListener('online',push);
 const save=(k,v)=>{out[k]=v;ls.set('rq-ut',out);push();return Promise.resolve()};
 return{collection:c=>({onSnapshot(f){L[c]=f;if(Object.keys(L).length==4)open()}}),doc:k=>({set:v=>save(k,v),delete:()=>save(k,null)})}}
-async function connect(){if(!KODE){$('status').innerHTML='<p class="note"><b>Du trenger familielenka.</b> Åpne quizen med lenka du har fått tilsendt.</p>';return}const slow=setTimeout(()=>{if(!S.ready)$('status').innerHTML='<p class="note">Får ikke hentet spillerne ennå. Sjekk nettet. Siden prøver videre.</p>'},10000);
+/* Navn og figurer er kryptert med familiekoden, siden denne fila er offentlig. */
+const HVEM='gtI2xOwCgySV1TS7GXpewvL5g1UEsxfI9PWyhxMHirzKMg1ECUNgctt6eeYiF8hIhL47kiyWboHF3PtHeJdjAQ5sRKysmVWcanBkTLCsrYvHAIM3iV1rNR1cU2l5I1xqNDYNY4ArFarLcewRDLcwYX7y2Hiy+FJGTxIt7YbyFwsQy3PwLha8Aty6PCHaDSbhJ9UvM3oSpR0CXczC1Zf/3v3fQHKy3WOAGBCPTBhy/k+ad5TiWi2gQGuyIfg0kd6SzFDhqTLGlG/xrqBGDdkqL5O4OrXkKleSInMTp2m46WVqyyfGJNBdU/F63y3qOtYUhocArqqJhX/2oWKAexDWP1UYr2Aq0UBMqHQ+gaokZ0VcXLQFlf11fcfwt6tSBD3U77c/adx1hvPdfTKCrqpnYn3wNRWQFDLHGH1XY3usley5QZv6pS7K5Mo+/x/1lnHLkj1wGuWhEVSOm9kiqSOjXylBsiT/CC5gkzKasirDKs4MbnqKXIS+lkr4gMxu08PxevVCMS6esyKSG0t+W224IiKszPZOowPtlg0EnLrGusnz1KoZmcmp10LZRQKd3irMA4++9FA57hCYjS814yGLA+T+fQ1Uz2fL43sQWMasUpvXf5B4XSBHYaIw1pseX8G6n2DGD+pNn8zJnZ9u7xIZlmgaQuBaHK21IdVUFXplXORyW2YHaZCkXR8S79Q0N8AKaVe1C1j1JWBNExpj75kR2P4W7OQKy1qXY7W6b6A=';let FAM=[];
+async function openFam(){const b=Uint8Array.from(atob(HVEM),c=>c.charCodeAt(0)),h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(KODE)),k=await crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt']);FAM=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))))}
+/* Den som rakk å spille før navnene var på plass, tar med seg poengene. */
+function pick(id){const old=me&&!FAM.some(f=>f.id==me)?me:null;if(old){for(const c of ['days','quiz'])for(const [k,v] of Object.entries(S[c]))if(v.p==old){const n=id+k.slice(old.length);if(!S[c][n])put(c,n,{...v,p:id});put(c,k,null)}const o=S.players[old];if(o&&!S.players[id])put('players',id,{...FAM.find(f=>f.id==id),id:null,lvl:o.lvl,at:Date.now()});put('players',old,null)}
+if(S.players[id]){setMe(id);home()}else{if(old)me=null;form(id)}}
+async function connect(){if(!KODE){$('status').innerHTML='<p class="note"><b>Du trenger familielenka.</b> Åpne quizen med lenka du har fått tilsendt.</p>';return}try{await openFam()}catch{ls.set('rq-kode',null);$('status').innerHTML='<p class="note"><b>Lenka stemmer ikke.</b> Sjekk at hele lenka er med, også det som står etter #.</p>';return}const slow=setTimeout(()=>{if(!S.ready)$('status').innerHTML='<p class="note">Får ikke hentet spillerne ennå. Sjekk nettet. Siden prøver videre.</p>'},10000);
 if(FIREBASE)db=firebase(FIREBASE,KODE);
 if(!db){clearTimeout(slow);Object.assign(S,ls.get('rq-data')||{});S.local=true;S.ready=true;boot();return}
 const got=new Set;for(const c of ['players','days','quiz','meta'])db.collection(c).onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());S[c]=m;if(!s.metadata.fromCache)got.add(c);if(got.size==4&&!S.ready){S.ready=true;clearTimeout(slow);boot()}else if(S.ready&&!playing)home()},()=>{clearTimeout(slow);S.ready=false;if(!playing)$('status').innerHTML='<p class="note">Mistet kontakten med ledertavla. Åpne siden på nytt.</p>'})}
@@ -516,9 +522,9 @@ $('me').hidden=!p;if(p)$('me').innerHTML=art(p.av)+`<span>${esc(p.name)}</span>`
 $('wall').innerHTML=dates.map((d,i)=>{const open=d<=t,x=p&&q(i),st=x?.done?x.pts+' p':x?'Fortsett':d==t?'Spill':'';return`<button class="win ${open?'open':'shut'} ${d==t&&!x?.done?'now':''}" data-i="${i}" aria-label="${DN[i]}${!open?', ikke åpnet ennå':x?.done?', ferdig, '+x.pts+' poeng':''}">${art(WP[i])}<b>${23+i}</b>${st?`<i>${st}</i>`:''}</button>`}).join('');
 const L=left(),any=Object.keys(S.players).length;
 $('status').innerHTML=!S.ready?'<p class="note">Henter spillerne …</p>':(S.local?'<p class="note">Den felles ledertavla er ikke koblet til ennå. Poengene dine lagres her og sendes inn når den er klar.</p>':'')+(p?`<div class="time">${art('klokke')}<b>${over()?'Quizen er slutt. Takk for i år!':L?mins(L)+' spilletid igjen i dag':'Spilletiden er brukt opp. Velkommen tilbake i morgen!'}</b><div class="meter"><div style="width:${L/limit()/.6}%"></div></div></div>`:'');
-$('who').hidden=!S.ready||!!p||!any||!$('form').hidden;
-$('people').innerHTML=Object.entries(S.players).sort((a,b)=>a[1].at-b[1].at).map(([id,x])=>`<button data-id="${esc(id)}">${art(x.av)}${esc(x.name)}</button>`).join('')+`<button data-id="+">${art('miks')}Ny spiller</button>`;
-if(S.ready&&!any&&$('form').hidden)form();
+$('who').hidden=!S.ready||(!!p&&FAM.some(f=>f.id==me))||!$('form').hidden;
+$('people').innerHTML=FAM.map(x=>`<button data-id="${x.id}">${art(x.av)}${esc(x.name)}</button>`).join('');
+
 const lv=p?.lvl||0,off=!p||!L||over()||early();
 if(lv+diff>2||lv+diff<0)diff=0;
 $('diff').innerHTML=[[-1,'Lettere'],[0,'Mitt nivå'],[1,'Vanskeligere']].filter(x=>lv+x[0]>=0&&lv+x[0]<=2).map(([v,n])=>`<button data-d="${v}" aria-pressed="${v==diff}">${n}</button>`).join('');
@@ -535,7 +541,7 @@ $('podium').innerHTML=fin&&f.length>1?`<div class="podium">${[1,0,2].filter(i=>f
 /* ---------- Spillerskjema ---------- */
 let F={};const AV=['rev','ugle','bjorn','nisse','elg','katt','pingvin','bokser','ekorn','pinnsvin','lunde'];
 const taken=a=>Object.entries(S.players).some(([i,x])=>x.av==a&&i!=F.id);
-function form(id){const p=S.players[id];F=p?{id,av:p.av,lvl:p.lvl}:{av:AV.find(a=>!Object.values(S.players).some(x=>x.av==a))||AV[0],lvl:1};$('fname').value=p?.name||'';$('fh').textContent=p?'Endre spiller':'Ny spiller';$('fdel').hidden=!p;$('fdel').textContent='Slett spiller';$('fcancel').hidden=!Object.keys(S.players).length;$('ferr').textContent='';$('form').hidden=false;$('who').hidden=true;fdraw()}
+function form(id){const f=FAM.find(x=>x.id==id),p=S.players[id];F={id,av:f.av,lvl:p?.lvl??1};$('fname').value=f.name;$('fh').textContent=`Hei, ${f.name}!`;$('fpic').innerHTML=art(f.av);$('form').hidden=false;$('who').hidden=true;fdraw();$('form').scrollIntoView({block:'center'})}
 function fdraw(){$('favs').innerHTML=AV.map(a=>`<button type="button" ${taken(a)&&!AV.every(taken)?'disabled title="Opptatt" style="opacity:.25"':''} data-a="${a}" aria-label="${a}" aria-pressed="${a==F.av}">${art(a)}</button>`).join('');$('flvl').innerHTML=LV.map((l,i)=>`<button type="button" data-v="${i}" aria-pressed="${i==F.lvl}"><b>${l[0]}</b>${l[1]}</button>`).join('')}
 $('favs').onclick=e=>{const b=e.target.closest('button');if(b){F.av=b.dataset.a;fdraw()}};
 $('flvl').onclick=e=>{const b=e.target.closest('button');if(b){F.lvl=+b.dataset.v;fdraw()}};
@@ -543,11 +549,10 @@ $('fcancel').onclick=()=>{$('form').hidden=true;home()};
 $('form').onsubmit=e=>{e.preventDefault();const name=$('fname').value.trim();if(!S.ready)return;if(!name){$('ferr').textContent='Skriv inn et navn.';return}
 if(Object.entries(S.players).some(([i,x])=>i!=F.id&&x.name.toLowerCase()==name.toLowerCase())){$('ferr').textContent='Det navnet er tatt.';return}
 const id=F.id||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);put('players',id,{name,av:F.av,lvl:F.lvl,at:S.players[id]?.at||Date.now()});setMe(id);$('form').hidden=true;home();scrollTo(0,0)};
-$('fdel').onclick=()=>{if($('fdel').textContent=='Slett spiller'){$('fdel').textContent='Trykk igjen for å slette';return}const id=F.id;for(const c of ['days','quiz'])for(const k in S[c])if(S[c][k].p==id)put(c,k,null);put('players',id,null);setMe(null);$('form').hidden=true;home()};
 function setMe(id){if(unsaved)flush();me=id;ls.set('rq-me',id);diff=0}
-$('people').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.id=='+')form();else{setMe(b.dataset.id);home()}};
+$('people').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(b.dataset.id)};
 $('me').onclick=()=>sheet();
-function sheet(){const id=me;$('status').innerHTML=`<div class="note"><b>${esc(S.players[id].name)}</b><div class="row" style="margin-top:10px"><button class="btn" id="swap">Bytt spiller</button><button class="btn alt" id="edit">Endre profil</button></div></div>`;$('swap').onclick=()=>{setMe(null);home()};$('edit').onclick=()=>{home();form(id);$('form').scrollIntoView({block:'start'})};$('status').scrollIntoView({block:'center'})}
+function sheet(){const id=me;$('status').innerHTML=`<div class="note"><b>${esc(S.players[id].name)}</b><div class="row" style="margin-top:10px"><button class="btn" id="swap">Bytt spiller</button><button class="btn alt" id="edit">Endre nivå</button></div></div>`;$('swap').onclick=()=>{setMe(null);home()};$('edit').onclick=()=>{home();form(id)};$('status').scrollIntoView({block:'center'})}
 $('diff').onclick=e=>{const b=e.target.closest('button');if(b){diff=+b.dataset.d;home()}};
 $('lbt').onclick=e=>{const b=e.target.closest('button');if(b){lb=b.dataset.l;board()}};
 $('wall').onclick=e=>{const b=e.target.closest('button');if(!b||!S.ready)return;const i=+b.dataset.i,p=S.players[me];
