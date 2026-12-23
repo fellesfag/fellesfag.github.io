@@ -474,7 +474,7 @@ function put(c,id,data){if(data)S[c][id]=data;else delete S[c][id];
 if(S.local){ls.set('rq-data',{players:S.players,days:S.days,quiz:S.quiz,meta:S.meta});return Promise.resolve()}
 const k=c+'/'+id;return chain[k]=(chain[k]||Promise.resolve()).then(async()=>{const go=()=>data?db.doc(k).set(data):db.doc(k).delete();try{await go()}catch(e){if(e?.code=='unavailable'||e?.code=='resource_exhausted'){await new Promise(r=>setTimeout(r,1500+Math.random()*1000));try{await go();return}catch{}}toast(e?.code=='invalid_argument'?'Poengene ble ikke lagret. Du må være invitert som redaktør for å spille med.':'Poengene ble ikke lagret. Sjekk nettet og prøv igjen.',9000)}})}
 /* Felles ledertavle: Firebase Realtime Database over REST. Familiekoden ligger bare i lenka, aldri i denne fila. */
-const FIREBASE='';
+const FIREBASE='https://romjulsquiz-f3219-default-rtdb.europe-west1.firebasedatabase.app';
 const KODE=(()=>{const h=location.hash.slice(1);if(/^[a-z0-9]{16,}$/.test(h)){ls.set('rq-kode',h);return h}return ls.get('rq-kode')})();
 function firebase(url,kode){const root=url.replace(/\/+$/,'')+'/familier/'+kode,L={};let tree={},live=false,busy=false,out=ls.get('rq-ut')||{};
 const old=ls.get('rq-data');if(old){for(const c in old)for(const i in old[c])out[c+'/'+i]??=old[c][i];ls.set('rq-ut',out);ls.set('rq-data',null)}
