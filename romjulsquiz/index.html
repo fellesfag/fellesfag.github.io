@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Romjulsquizen</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d2a31);--ink:light-dark(#17292e,#f2fafa);--soft:light-dark(#e3f3f2,#17414a);--line:light-dark(#b9d9d8,#2f6470);--red:#b51f31;--teal:light-dark(#0d5f6b,#8fd8d8);--sun:#ffc83d;--ok:light-dark(#16704a,#7fe0ad);--no:light-dark(#b51f31,#ff9c9c);--mut:light-dark(#4b6267,#a9c8cb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h2{font-size:28px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+svg{display:block}
+.wrap{max-width:1040px;margin:auto;padding-inline:16px}
+.btn{min-height:48px;border:0;border-radius:14px;background:var(--red);color:#fff;font:600 18px Fredoka,sans-serif;padding:10px 22px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.alt{background:var(--soft);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div id="home">
+<style>
+.scene{position:relative;overflow:hidden;background:linear-gradient(#0f6b78,#5bb0b0 45%,#ffd3bd 78%);padding-bottom:34px}
+.scene>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.top{position:relative;display:flex;align-items:center;gap:12px;justify-content:space-between;padding-block:14px 4px;color:#fff}
+.top h1{font-size:clamp(28px,7vw,44px)}
+.top p{font-weight:700;font-size:15px}
+#me{display:flex;align-items:center;gap:8px;background:#fff;color:#17292e;border:0;border-radius:30px;padding:4px 14px 4px 5px;min-height:48px;font-weight:800;max-width:48%}
+#me svg{width:40px;height:40px;flex:none}#me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hut{position:relative;width:min(430px,92vw);margin:8px auto 0}
+.hut>svg{width:100%}
+.wall{margin:-2px 7% 0;background:repeating-linear-gradient(90deg,#b51f31 0 22px,#a51a2b 22px 24px);border:solid #fff;border-width:0 7px;padding:12px 12px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.win{position:relative;aspect-ratio:1/1.05;border:5px solid #fff;border-radius:6px;padding:0;background:#24505c;color:#fff;overflow:hidden;box-shadow:0 4px 0 #7d1220}
+.win svg{position:absolute;inset:12% 8% 0;width:84%;height:88%}
+.win b{position:absolute;left:5px;top:1px;font:700 18px/1.2 Fredoka,sans-serif;z-index:1}
+.win i{position:absolute;inset:auto 0 0;font:800 13px/1.5 Nunito;background:#17292e;color:#fff;z-index:1}
+.win.open{background:#ffd65e;color:#17292e}
+.win.now{box-shadow:0 0 0 4px var(--sun),0 0 28px 8px #ffe08a;animation:glow 2s infinite alternate}
+.win.shut svg{opacity:.22;filter:none}
+@keyframes glow{to{box-shadow:0 0 0 4px var(--sun),0 0 36px 16px #ffe08a}}
+.snow{position:absolute;inset:auto 0 0;height:44px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0;transform:scaleX(1.15)}
+.status{padding-block:14px 8px;display:grid;gap:12px}
+.time{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+.time svg{width:52px;grid-row:1/3}.time b{font:600 20px Fredoka,sans-serif}
+.meter{height:12px;border-radius:9px;background:var(--soft);overflow:hidden}.meter div{height:100%;background:var(--sun)}
+.note{background:var(--soft);border-radius:14px;padding:12px 16px}
+section{padding-block:26px 6px}
+.lead{color:var(--mut);margin:6px 0 14px}
+</style>
+<div class="scene">
+<svg class="bg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="655" cy="120" r="38" fill="#fff6d8"/><circle cx="640" cy="110" r="34" fill="#2b838d"/>
+<g fill="#fff"><circle cx="90" cy="90" r="3"/><circle cx="190" cy="150" r="2"/><circle cx="330" cy="70" r="3"/><circle cx="480" cy="110" r="2"/><circle cx="560" cy="60" r="3"/><circle cx="740" cy="210" r="3"/><circle cx="60" cy="230" r="2"/></g>
+<path d="M0 420 90 270 170 370 280 220 390 380 520 240 640 390 720 290 800 380V600H0Z" fill="#8fc4c6"/>
+<path d="M90 270 60 320 88 310 104 330 122 312ZM280 220 240 275 272 268 294 292 324 282ZM520 240 482 285 512 280 534 304 556 283ZM720 290 698 318 722 314 742 326Z" fill="#fff"/>
+<path d="M0 470Q200 400 400 460T800 440V600H0Z" fill="#dff1ee"/>
+<g fill="#14545c"><path d="M70 540 110 430 150 540ZM80 480 110 395 140 480ZM10 560 40 470 70 560ZM18 510 40 440 62 510ZM660 545 700 425 740 545ZM670 480 700 385 730 480ZM745 560 772 475 800 560ZM752 512 772 445 792 512Z"/></g>
+<g fill="#fff"><path d="M96 435 110 395 124 435 110 428ZM686 428 700 385 714 428 700 420ZM30 472 40 440 50 472 40 466Z"/></g>
+</svg>
+<div class="wrap top"><div><h1>Romjulsquizen</h1><p id="sub">23.–31. desember</p></div><button id="me" hidden></button></div>
+<div class="hut">
+<svg viewBox="0 0 430 120" aria-hidden="true"><path d="M300 14h42v62h-42z" fill="#7d4a3c"/><path d="M294 6h54v14h-54z" fill="#fff"/><path d="M320-4q-14-10 2-18" stroke="#fff" stroke-width="7" fill="none" opacity=".6"/><path d="M30 120 215 14 400 120Z" fill="#b51f31"/><path d="M0 112 215-6 430 112 418 122 215 24 12 122Z" fill="#fff"/><circle cx="215" cy="76" r="22" fill="#ffd65e" stroke="#fff" stroke-width="6"/><path d="M215 54v44M193 76h44" stroke="#fff" stroke-width="4"/></svg>
+<div class="wall" id="wall"></div></div><div class="snow"></div></div>
+
+<div class="wrap">
+<div class="status" id="status"></div>
+
+<style>
+.people{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.people button{border:0;background:var(--soft);border-radius:18px;padding:10px 12px;width:104px;font-weight:800;overflow-wrap:anywhere}
+.people svg{width:72px;height:72px;margin:0 auto 4px}
+</style>
+<section id="who" hidden><h2>Hvem spiller?</h2><div class="people" id="people"></div></section>
+
+<style>
+#form{background:var(--soft);border-radius:22px;padding:20px;margin-top:20px;display:grid;gap:16px}
+#form label,#form legend{font-weight:800;padding:0;margin-bottom:6px;display:block}
+#form input[type=text],.answer input{width:100%;min-height:50px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 14px;font-size:18px}
+fieldset{border:0;margin:0;padding:0}
+.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
+.avs button,.lvls button{border:3px solid transparent;background:var(--bg);border-radius:16px;padding:5px;min-height:48px}
+.avs [aria-pressed=true],.lvls [aria-pressed=true]{border-color:var(--red)}
+.lvls{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.lvls button{padding:10px 14px;text-align:left}.lvls b{display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<form id="form" hidden><h2 id="fh">Ny spiller</h2>
+<div><label for="fname">Navn</label><input id="fname" type="text" maxlength="16" autocomplete="off"></div>
+<fieldset><legend>Velg figur</legend><div class="avs" id="favs"></div></fieldset>
+<fieldset><legend>Velg nivå</legend><div class="lvls" id="flvl"></div></fieldset>
+<div class="row"><button class="btn" id="fsave">Lagre</button><button class="btn alt" type="button" id="fcancel">Avbryt</button><button class="btn alt" type="button" id="fdel" hidden>Slett spiller</button></div><p id="ferr" role="alert"></p></form>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{border:0;border-radius:20px;padding:12px;text-align:left;color:#17292e;display:grid;gap:2px;align-content:end;min-height:170px}
+.tile svg{height:92px;width:100%;margin-bottom:6px}.tile b{font:600 19px/1.15 Fredoka,sans-serif}.tile span{font-size:14px;line-height:1.3}
+.tile:disabled{opacity:.5;cursor:default}
+.seg{display:inline-flex;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:14px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:11px;min-height:44px;padding:6px 16px;font-weight:800}
+.seg [aria-pressed=true]{background:var(--red);color:#fff}
+</style>
+<section id="more"><h2>Spill mer</h2><p class="lead">Ti spørsmål i et tema du velger. Vanskeligere spørsmål gir mer.</p><div class="seg" id="diff"></div><div class="tiles" id="themes"></div></section>
+<section><h2>Små spill</h2><p class="lead">Opptil 40 poeng per runde.</p><div class="tiles" id="games"></div></section>
+
+<style>
+.rank{display:grid;grid-template-columns:30px 54px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:2px solid var(--soft)}
+.rank>b{font:700 24px Fredoka,sans-serif;text-align:center}.rank svg{width:54px;height:54px}
+.rank strong{overflow-wrap:anywhere}.rank small{color:var(--mut);display:block;font-size:14px}
+.rank em{font:700 24px Fredoka,sans-serif;font-style:normal;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:9px;background:var(--soft);margin-top:4px}.bar div{height:100%;border-radius:9px;background:var(--teal)}.first .bar div{background:var(--sun)}
+.podium{display:flex;align-items:end;justify-content:center;gap:8px;text-align:center;margin:12px 0}.podium div{width:110px;font-weight:800}.podium svg{width:84px;margin:auto}.podium span{display:block;background:var(--red);color:#fff;font:700 30px Fredoka,sans-serif;border-radius:12px 12px 0 0}
+details{margin:26px 0 50px;background:var(--soft);border-radius:18px;padding:14px 18px}summary{font:600 19px Fredoka,sans-serif;cursor:pointer;min-height:32px}details ul{padding-left:20px}select{min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 12px}
+</style>
+<section><h2 id="lbh">Ledertavle</h2><div id="podium"></div><div class="seg" id="lbt" style="margin-top:12px"></div><div id="board"></div></section>
+<details><summary>Regler og spilletid</summary><ul>
+<li>Hver dag åpner en ny luke med ti spørsmål. Alle på samme nivå får de samme spørsmålene.</li>
+<li>Riktig svar i luka gir 20 poeng. Tre riktige på rad gir 5 ekstra.</li>
+<li>Har du gått glipp av en luke, kan du ta den senere, til og med nyttårsaften.</li>
+<li>Temaer og små spill gir til sammen høyst 300 poeng per dag.</li>
+<li>Klokka går bare mens du spiller. Er tiden ute, får du gjøre ferdig runden du er i.</li></ul>
+<label for="limit"><b>Spilletid per person per dag</b></label><br><select id="limit"><option value="30">30 minutter</option><option value="45">45 minutter</option><option value="60">60 minutter</option><option value="90">90 minutter</option></select> <span id="limby"></span></details>
+</div></div>
+
+<style>
+#play{min-height:100vh}
+.phead{background:var(--fc,#ffd65e);color:#17292e;padding-block:10px 0}
+.pbar{display:flex;align-items:center;gap:12px}.pbar .dots{display:flex;gap:4px;flex:1}.dots i{height:10px;flex:1;border-radius:6px;background:#ffffffa0}.dots .g{background:#16704a}.dots .p{background:#e58a00}.dots .r{background:#b51f31}.dots .c{background:#17292e}
+.x{border:0;background:#fff;color:#17292e;border-radius:12px;min-height:44px;padding:6px 14px;font-weight:800}
+.pic{display:flex;justify-content:space-between;align-items:end;gap:12px;min-height:128px;padding-top:10px}
+.pic>svg{height:128px;width:128px;flex:none}.pic div{padding-bottom:16px;font-weight:700}.pic div b{font:600 24px/1.1 Fredoka,sans-serif;display:block}
+.quiz{max-width:680px;margin:auto;padding:22px 16px 60px}
+.quiz h2{font-size:clamp(23px,6vw,30px);line-height:1.2;margin-bottom:18px;overflow-wrap:break-word}
+.fig{margin:0 auto 18px;max-width:260px}.fig svg{width:100%;max-height:220px}
+.answer{display:grid;gap:10px}
+.opt{min-height:56px;border:3px solid var(--line);background:var(--bg);border-radius:16px;padding:10px 16px;text-align:left;font-weight:800;font-size:18px;overflow-wrap:anywhere}
+.opt.sel{border-color:var(--teal);background:var(--soft)}.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}.opt.bad{border-color:var(--no);background:color-mix(in srgb,var(--no) 14%,var(--bg))}
+.opt:disabled{cursor:default}.opt .n{display:inline-block;min-width:28px;color:var(--teal);font:700 20px Fredoka,sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .opt{padding:8px 10px;font-size:16px;width:100%}.two>div{display:grid;gap:10px}
+.letters{display:flex;flex-wrap:wrap;gap:8px}.letters button{width:46px;height:52px;border:0;border-radius:10px;background:var(--sun);color:#17292e;font:700 24px Fredoka,sans-serif}.letters button:disabled{opacity:.2}
+.word{min-height:56px;border-bottom:4px solid var(--teal);font:700 32px/56px Fredoka,sans-serif;letter-spacing:3px}
+.slide output{display:block;text-align:center;font:700 52px Fredoka,sans-serif;color:var(--teal)}input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.fb{margin-top:18px;border-radius:18px;padding:16px 18px;background:var(--soft)}.fb b{font:600 22px Fredoka,sans-serif;display:block}.fb .btn{margin-top:12px;width:100%}
+.end{text-align:center}.end svg{width:190px;margin:0 auto}.end .big{font:700 76px/1 Fredoka,sans-serif;color:var(--teal)}.end .row{justify-content:center;margin-top:20px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:auto}.pad button{min-height:58px;border:0;border-radius:14px;background:var(--soft);font:600 26px Fredoka,sans-serif}
+.sum{text-align:center;font:700 48px Fredoka,sans-serif;min-height:120px}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mem button{aspect-ratio:1/1.1;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 clamp(12px,3.6vw,19px)/1.1 Nunito;padding:3px;overflow-wrap:anywhere}.mem button.up{background:var(--sun);color:#17292e}.mem button.hit{background:var(--soft);color:var(--ink)}.mem svg{width:100%;height:100%}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:auto}.sim button{border:0;border-radius:24px;padding:14px;opacity:.55;transition:.12s}.sim button.on{opacity:1;transform:scale(1.05);box-shadow:0 0 0 6px var(--sun)}.sim svg{width:100%}
+.grid{display:grid;gap:6px;max-width:310px;margin:0 auto 16px}.grid div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.grid span{aspect-ratio:1;border:2px solid var(--line);border-radius:10px;display:grid;place-items:center;font:700 26px Fredoka,sans-serif}
+.a2{background:#16704a!important;color:#fff!important;border-color:#16704a!important}.a1{background:#ffc83d!important;color:#17292e!important;border-color:#ffc83d!important}.a0{background:#5a7075!important;color:#fff!important;border-color:#5a7075!important}
+.keys{display:grid;gap:5px}.keys div{display:flex;gap:4px;justify-content:center}.keys button{flex:1;max-width:48px;min-height:50px;border:0;border-radius:8px;background:var(--soft);font-weight:800;padding:0}.keys .w{flex:1.9;max-width:90px}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;background:#17292e;color:#fff;border-radius:14px;padding:12px 16px;z-index:9}
+</style>
+<main id="play" hidden></main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* ---------- Illustrasjoner: hver er innmat i en 100x100-svg ---------- */
+const eyes=(y=52,d=15,c='#17292e',r=4)=>`<circle cx="${50-d}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${50+d}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${51-d}" cy="${y-1}" r="1.3" fill="#fff"/><circle cx="${51+d}" cy="${y-1}" r="1.3" fill="#fff"/>`;
+const disc=c=>`<circle cx="50" cy="50" r="50" fill="${c}"/>`;
+const ART={
+rev:disc('#8fd0cf')+`<path d="M18 14 42 32 24 52Z" fill="#c85a1c"/><path d="M82 14 58 32 76 52Z" fill="#a94812"/><path d="M23 22 36 33 27 44ZM77 22 64 33 73 44Z" fill="#3d1f12"/><path d="M50 26C74 26 84 44 82 54 78 70 62 84 50 88 38 84 22 70 18 54 16 44 26 26 50 26Z" fill="#ec7a2c"/><path d="M18 55Q36 52 50 74 64 52 82 55C78 70 62 84 50 88 38 84 22 70 18 55Z" fill="#fff"/>${eyes(52,16)}<ellipse cx="50" cy="82" rx="7" ry="5" fill="#17292e"/>`,
+ugle:disc('#ffd65e')+`<path d="M22 24 40 30H60L78 24 80 60Q78 90 50 92 22 90 20 60Z" fill="#8a5a3b"/><path d="M50 92Q78 90 80 60L72 40 60 92Z" fill="#724729"/><ellipse cx="50" cy="76" rx="18" ry="14" fill="#e9c79a"/><path d="M40 72l4 5 4-5M52 72l4 5 4-5M46 81l4 5 4-5" stroke="#8a5a3b" stroke-width="2.5" fill="none"/><circle cx="36" cy="48" r="15" fill="#fff"/><circle cx="64" cy="48" r="15" fill="#fff"/>${eyes(48,14,'#17292e',7)}<path d="M50 52 44 60 50 69 56 60Z" fill="#f29a1f"/>`,
+bjorn:disc('#0f6b78')+`<circle cx="25" cy="30" r="13" fill="#e4eef0"/><circle cx="75" cy="30" r="13" fill="#cfdee2"/><circle cx="25" cy="31" r="6" fill="#f3b8b0"/><circle cx="75" cy="31" r="6" fill="#f3b8b0"/><ellipse cx="50" cy="55" rx="34" ry="32" fill="#fff"/><path d="M50 23a34 32 0 0 1 0 64 40 40 0 0 0 0-64Z" fill="#e4eef0"/><ellipse cx="50" cy="68" rx="16" ry="12" fill="#e4eef0"/>${eyes(50,14)}<ellipse cx="50" cy="62" rx="7" ry="5" fill="#17292e"/><path d="M50 67v5m-6 1q6 5 12 0" stroke="#17292e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+nisse:disc('#cfe9e6')+`<circle cx="50" cy="55" r="24" fill="#f6c9a8"/><path d="M22 56Q26 96 50 97 74 96 78 56 66 68 50 66 34 68 22 56Z" fill="#fff"/><path d="M24 46Q28 12 62 6 86 10 88 34 76 22 72 30L76 46Z" fill="#c22436"/><path d="M62 6Q86 10 88 34 76 22 72 30L76 46H62Q70 24 62 6Z" fill="#971528"/><rect x="20" y="40" width="60" height="11" rx="5.5" fill="#fff"/><circle cx="88" cy="38" r="7" fill="#fff"/>${eyes(58,10,'#17292e',3.2)}<circle cx="50" cy="65" r="5.5" fill="#e58a7a"/><path d="M50 72Q38 66 32 76 44 80 50 73 56 80 68 76 62 66 50 72Z" fill="#dfeaec"/>`,
+elg:disc('#ffbfa8')+`<path d="M36 34Q8 38 8 12 14 20 18 10 22 22 27 12 28 24 40 28ZM64 34Q92 38 92 12 86 20 82 10 78 22 73 12 72 24 60 28Z" fill="#d9b382"/><path d="M34 42 16 38 24 52ZM66 42 84 38 76 52Z" fill="#6b4029"/><path d="M34 32H66Q72 48 66 62 72 90 50 94 28 90 34 62 28 48 34 32Z" fill="#855135"/><path d="M34 62Q28 90 50 94 72 90 66 62 50 72 34 62Z" fill="#b98760"/>${eyes(48,11)}<ellipse cx="42" cy="78" rx="3.5" ry="4.5" fill="#3d1f12"/><ellipse cx="58" cy="78" rx="3.5" ry="4.5" fill="#3d1f12"/>`,
+katt:disc('#f4a6b0')+`<path d="M20 14 44 32 22 52ZM80 14 56 32 78 52Z" fill="#525f66"/><path d="M25 24 36 33 27 42ZM75 24 64 33 73 42Z" fill="#f4a6b0"/><ellipse cx="50" cy="57" rx="33" ry="30" fill="#6e7d85"/><path d="M44 28 50 42 56 28ZM18 52l12 3-12 4ZM82 52l-12 3 12 4Z" fill="#46525a"/><ellipse cx="50" cy="71" rx="15" ry="10" fill="#fff"/><ellipse cx="35" cy="52" rx="7" ry="8" fill="#b9e06a"/><ellipse cx="65" cy="52" rx="7" ry="8" fill="#b9e06a"/><ellipse cx="35" cy="52" rx="2.5" ry="7" fill="#17292e"/><ellipse cx="65" cy="52" rx="2.5" ry="7" fill="#17292e"/><path d="M45 64h10l-5 6Z" fill="#e5687c"/><path d="M34 70 12 66M34 74 13 78M66 70 88 66M66 74 87 78" stroke="#fff" stroke-width="2"/>`,
+pingvin:disc('#a9dcea')+`<ellipse cx="50" cy="60" rx="33" ry="42" fill="#1d3a46"/><path d="M50 32Q62 20 72 38 78 60 68 88 50 100 32 88 22 60 28 38 38 20 50 32Z" fill="#fff"/>${eyes(46,11)}<path d="M41 54h18L50 66Z" fill="#f29a1f"/><circle cx="33" cy="58" r="5" fill="#ffb9b0"/><circle cx="67" cy="58" r="5" fill="#ffb9b0"/><path d="M22 74Q50 90 78 74L79 82Q50 98 21 82Z" fill="#c22436"/>`,
+bokser:disc('#ffe08a')+`<path d="M22 28Q12 30 14 58 26 60 32 38ZM78 28Q88 30 86 58 74 60 68 38Z" fill="#8a4a20"/><path d="M50 20Q78 20 78 50 78 88 50 90 22 88 22 50 22 20 50 20Z" fill="#cf7f3a"/><path d="M45 20h10l3 34H42Z" fill="#fff"/><path d="M50 52Q76 50 74 74 66 90 50 88 34 90 26 74 24 50 50 52Z" fill="#33241e"/><path d="M38 78Q50 72 62 78 60 88 50 88 40 88 38 78Z" fill="#fff"/>${eyes(44,17,'#17292e',5)}<ellipse cx="50" cy="59" rx="9" ry="6" fill="#0f0a08"/><path d="M50 65v9M34 33l-7 3M66 33l7 3" stroke="#0f0a08" stroke-width="3" stroke-linecap="round"/>`,
+sprak:`<path d="M6 30Q30 20 50 34 70 20 94 30V84Q70 74 50 88 30 74 6 84Z" fill="#b51f31"/><path d="M11 26Q32 18 50 31V82Q32 70 11 78Z" fill="#fff"/><path d="M89 26Q68 18 50 31V82Q68 70 89 78Z" fill="#dcebec"/><text x="30" y="60" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="#0d5f6b" text-anchor="middle">Æ</text><text x="70" y="60" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="#b51f31" text-anchor="middle">Ø</text><circle cx="78" cy="14" r="13" fill="#0d5f6b"/><path d="M70 22l-4 10 14-6Z" fill="#0d5f6b"/><text x="78" y="20" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="#fff" text-anchor="middle">Å</text>`,
+matte:`<path d="M8 12h10v80H8zM82 12h10v80H82z" fill="#8a4a20"/><path d="M4 86h92v9H4zM8 10h84v8H8z" fill="#a9622e"/><path d="M18 32h64M18 51h64M18 70h64" stroke="#57707a" stroke-width="3"/>${[[32,'#b51f31',[25,35,45,74]],[51,'#0d5f6b',[25,55,65,75]],[70,'#f29a1f',[25,35,65,75]]].map(([y,c,x])=>x.map(v=>`<ellipse cx="${v}" cy="${y}" rx="5" ry="8" fill="${c}"/><ellipse cx="${v-1.5}" cy="${y-3}" rx="1.3" ry="2.5" fill="#fff" opacity=".6"/>`).join('')).join('')}`,
+verden:`<path d="M50 6a40 40 0 0 1 28 68" stroke="#8a4a20" stroke-width="5" fill="none"/><circle cx="46" cy="46" r="34" fill="#3f9fc0"/><path d="M46 12a34 34 0 0 1 0 68 46 46 0 0 0 0-68Z" fill="#2b83a4"/><path d="M24 24Q38 14 44 22 48 32 38 36 36 48 28 44 18 42 18 32ZM34 52Q46 50 46 60 42 74 36 74 30 62 34 52ZM54 26Q68 20 74 34 78 46 68 48 66 62 60 62 54 52 52 44 48 34 54 26Z" fill="#54a35a"/><path d="M50 80v8M30 94q20-12 40 0Z" stroke="#8a4a20" stroke-width="5" fill="#8a4a20"/>`,
+historie:`<path d="M50 8v56" stroke="#6b4029" stroke-width="4"/><path d="M26 14h48q8 20 0 38H26q8-18 0-38Z" fill="#fff"/><path d="M34 14h9q6 20 0 38h-9q8-18 0-38ZM56 14h9q8 20 0 38h-9q6-18 0-38Z" fill="#c22436"/><path d="M10 60Q4 44 8 32 0 34 2 26 8 18 16 26 18 46 28 62H72Q82 46 88 30L96 26Q96 50 84 78 50 92 18 78 12 70 10 60Z" fill="#8a4a20"/><path d="M14 70Q50 82 87 70L84 78Q50 92 18 78Z" fill="#6b3414"/>${[30,43,56,69].map((x,i)=>`<circle cx="${x}" cy="66" r="7" fill="${i%2?'#ffc83d':'#0d5f6b'}" stroke="#17292e" stroke-width="1.5"/><circle cx="${x}" cy="66" r="2" fill="#17292e"/>`).join('')}<path d="M0 84q12-8 25 0t25 0 25 0 25 0v16H0Z" fill="#3f9fc0"/>`,
+mat:`<ellipse cx="50" cy="84" rx="44" ry="10" fill="#fff"/><ellipse cx="50" cy="82" rx="36" ry="6" fill="#d5e6e8"/><path d="M50 82Q8 56 14 32 20 12 38 16 48 18 50 28 52 18 62 16 80 12 86 32 92 56 50 82Z" fill="#e9a94a"/><path d="M28 20 74 62M16 36 60 74M46 24 84 48M72 20 28 62M84 36 40 74M54 24 16 50" stroke="#c27f25" stroke-width="3.5"/><path d="M36 36Q48 28 62 36 70 50 58 54 48 62 38 54 28 46 36 36Z" fill="#b51f31"/><circle cx="44" cy="43" r="4" fill="#e0566a"/><circle cx="56" cy="46" r="3" fill="#e0566a"/>`,
+vitenskap:`<path d="M40 8h20v26L86 82Q88 94 76 94H24Q12 94 14 82L40 34Z" fill="#fff"/><path d="M29 56H71L86 82Q88 94 76 94H24Q12 94 14 82Z" fill="#0d8794"/><path d="M60 56H71L86 82Q88 94 76 94H64Q74 80 60 56Z" fill="#0b6672"/><rect x="35" y="4" width="30" height="8" rx="4" fill="#57707a"/><circle cx="40" cy="70" r="6" fill="#a8eaea"/><circle cx="56" cy="80" r="4" fill="#a8eaea"/><circle cx="50" cy="46" r="4" fill="#ffc83d"/><circle cx="52" cy="24" r="3" fill="#ffc83d"/><path d="M40 8v26L14 82" stroke="#c9dde0" stroke-width="3" fill="none"/>`,
+jul:`<path d="M44 80h12v14H44z" fill="#6b4029"/><path d="M50 10 72 38H62L82 60H70L90 84H10L30 60H18L38 38H28Z" fill="#1d7a4d"/><path d="M50 10 72 38H62L82 60H70L90 84H58Z" fill="#145c39"/><path d="M50 0l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#ffc83d"/>${[[44,34,'#c22436'],[58,46,'#ffc83d'],[36,56,'#8fd0cf'],[54,64,'#c22436'],[28,77,'#ffc83d'],[70,76,'#8fd0cf'],[48,78,'#fff']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${c}"/>`).join('')}`,
+miks:`<rect x="10" y="38" width="46" height="46" rx="10" fill="#fff" transform="rotate(-10 33 61)"/><g fill="#17292e" transform="rotate(-10 33 61)"><circle cx="22" cy="50" r="4.5"/><circle cx="44" cy="50" r="4.5"/><circle cx="33" cy="61" r="4.5"/><circle cx="22" cy="72" r="4.5"/><circle cx="44" cy="72" r="4.5"/></g><rect x="50" y="12" width="40" height="40" rx="9" fill="#b51f31" transform="rotate(14 70 32)"/><g fill="#fff" transform="rotate(14 70 32)"><circle cx="61" cy="23" r="4"/><circle cx="70" cy="32" r="4"/><circle cx="79" cy="41" r="4"/></g>`,
+lys:`<ellipse cx="50" cy="90" rx="30" ry="7" fill="#b98a1f"/><rect x="38" y="42" width="24" height="46" rx="3" fill="#fff"/><path d="M54 42h8v46h-8z" fill="#dfeaec"/><path d="M50 42v-8" stroke="#17292e" stroke-width="3"/><path d="M50 6Q66 24 50 36 34 24 50 6Z" fill="#f26a21"/><path d="M50 18q7 9 0 16-7-7 0-16Z" fill="#fff3b8"/>`,
+tre:'',
+gave:`<rect x="16" y="42" width="68" height="48" rx="4" fill="#0d7683"/><path d="M60 42h24v48H60z" fill="#0b5f6a"/><rect x="11" y="32" width="78" height="15" rx="4" fill="#12909f"/><path d="M43 32h14v58H43z" fill="#fff"/><path d="M50 32Q22 30 28 14 42 8 50 32 58 8 72 14 78 30 50 32Z" fill="#c22436" stroke="#fff" stroke-width="3"/>`,
+kjelke:`<path d="M12 84H80Q94 82 90 66" stroke="#57707a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M28 84V60M64 84V60" stroke="#8a4a20" stroke-width="6"/><path d="M12 52h68v9H12z" fill="#c22436"/><path d="M80 56Q92 48 90 66" stroke="#8a4a20" stroke-width="5" fill="none"/><path d="M26 52V32h24v20Z" fill="#0d7683"/><path d="M34 32h7v20h-7z" fill="#fff"/><path d="M50 52q6-20 16 0Z" fill="#1d7a4d"/>`,
+snomann:`<circle cx="50" cy="72" r="25" fill="#fff"/><path d="M50 47a25 25 0 0 1 0 50 32 32 0 0 0 0-50Z" fill="#d5e6e8"/><circle cx="50" cy="38" r="18" fill="#fff"/><path d="M34 24h32v5H34zM39 6h22v20H39z" fill="#17292e"/><path d="M39 19h22v5H39z" fill="#c22436"/><circle cx="44" cy="35" r="2.6" fill="#17292e"/><circle cx="56" cy="35" r="2.6" fill="#17292e"/><path d="M50 39 70 44 50 45Z" fill="#f26a21"/><path d="M33 50Q50 60 67 50L68 57Q50 66 32 57Z" fill="#c22436"/><path d="M27 66 8 52M73 66 92 52" stroke="#6b4029" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="70" r="2.6" fill="#17292e"/><circle cx="50" cy="81" r="2.6" fill="#17292e"/>`,
+kopp:`<path d="M72 48q22-2 18 16-4 16-22 14" stroke="#c22436" stroke-width="8" fill="none"/><path d="M16 38H76V74Q76 92 58 92H34Q16 92 16 74Z" fill="#c22436"/><path d="M60 38H76V74Q76 92 58 92H50Q62 84 60 38Z" fill="#971528"/><ellipse cx="46" cy="38" rx="30" ry="8" fill="#5a2f1b"/><ellipse cx="38" cy="36" rx="10" ry="5" fill="#fff"/><ellipse cx="54" cy="38" rx="9" ry="4.5" fill="#fff"/><path d="M34 22q-6-8 2-16M54 22q-6-8 2-16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M46 56l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z" fill="#fff"/>`,
+vott:`<path d="M30 74V34Q30 10 50 10 70 10 70 34V46Q78 34 88 42 90 58 70 74Z" fill="#0d7683"/><path d="M58 12Q70 16 70 34V46Q78 34 88 42 90 58 70 74H60Q66 40 58 12Z" fill="#0b5f6a"/><rect x="26" y="72" width="48" height="20" rx="6" fill="#fff"/><path d="M36 74v16M46 74v16M56 74v16M66 74v16" stroke="#cfdee2" stroke-width="3"/><path d="M50 26v28M36 40h28M40 30l20 20M60 30 40 50" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
+lykt:`<path d="M36 18a14 14 0 0 1 28 0" stroke="#17292e" stroke-width="4" fill="none"/><path d="M26 34 50 14 74 34Z" fill="#c22436"/><rect x="28" y="34" width="44" height="48" fill="#fff3b8"/><path d="M28 34v48M50 34v48M72 34v48" stroke="#c22436" stroke-width="5"/><rect x="20" y="80" width="60" height="12" rx="3" fill="#971528"/><rect x="42" y="60" width="16" height="20" fill="#fff"/><path d="M50 42q9 10 0 18-9-8 0-18Z" fill="#f26a21"/>`,
+rakett:`<path d="M46 46 30 96" stroke="#8a4a20" stroke-width="4"/><path d="M38 24 60 30 50 66 28 60Z" fill="#c22436"/><path d="M53 28 60 30 50 66 43 64Z" fill="#971528"/><path d="M36 26 54 4 62 32Z" fill="#0d7683"/><path d="M34 40 56 46 54 53 32 47Z" fill="#fff"/><g stroke-width="4" stroke-linecap="round"><path d="M80 14v10M80 40v10M66 32h8M86 32h10" stroke="#c22436"/><path d="M70 22l5 5M90 42l-5-5M70 42l5-5M90 22l-5 5" stroke="#0d7683"/></g><circle cx="78" cy="74" r="4" fill="#f26a21"/><circle cx="88" cy="64" r="3" fill="#0d7683"/><circle cx="66" cy="84" r="3" fill="#c22436"/>`,
+klokke:`<path d="M44 4h12v12H44zM76 18l8 8-6 6-8-8z" fill="#57707a"/><circle cx="50" cy="56" r="38" fill="#c22436"/><circle cx="50" cy="56" r="30" fill="#fff"/><path d="M50 56V34M50 56l14 8" stroke="#17292e" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="56" r="4" fill="#17292e"/>`,
+kort:`<rect x="10" y="20" width="44" height="60" rx="8" fill="#0d7683" transform="rotate(-10 32 50)"/><path d="M32 34l12 16-12 16-12-16Z" fill="#fff" transform="rotate(-10 32 50)"/><rect x="46" y="20" width="44" height="60" rx="8" fill="#fff" transform="rotate(9 68 50)"/><path d="M68 66Q48 52 54 42 62 36 68 46 74 36 82 42 88 52 68 66Z" fill="#c22436" transform="rotate(9 68 50)"/>`,
+brev:`${['#16704a','#ffc83d','#5a7075','#16704a'].map((c,i)=>`<rect x="${8+(i%2)*44}" y="${8+(i>>1)*44}" width="40" height="40" rx="9" fill="${c}"/><text x="${28+(i%2)*44}" y="${38+(i>>1)*44}" font-family="Fredoka,sans-serif" font-weight="700" font-size="28" text-anchor="middle" fill="${i==1?'#17292e':'#fff'}">${'ORDÅ'[i]}</text>`).join('')}`,
+pokal:`<path d="M28 20Q4 18 10 38 16 54 36 52M72 20Q96 18 90 38 84 54 64 52" stroke="#d99a12" stroke-width="7" fill="none"/><path d="M26 10H74Q76 54 56 62V76H44V62Q24 54 26 10Z" fill="#ffc83d"/><path d="M60 10H74Q76 54 56 62V76H50Q66 50 60 10Z" fill="#e5a81d"/><path d="M28 76H72V92H28Z" fill="#b51f31"/><path d="M48 22l3 8 9 1-7 6 2 9-7-5-7 5 2-9-7-6 9-1Z" fill="#fff"/>`};
+ART.tre=ART.jul;ART.dyr=ART.bokser;ART.natur=ART.ugle;ART.sim=ART.rev;
+const art=n=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ART[n]||''}</svg>`;
+
+const TH={sprak:['Språk','#ffc2b0'],matte:['Matematikk','#ffd65e'],dyr:['Dyr','#9fdcc0'],verden:['Verden','#ffcf8a'],historie:['Historie','#a9dcea'],mat:['Mat','#f7b6be'],vitenskap:['Vitenskap','#cfd98a'],jul:['Jul','#f7b6be'],natur:['Natur','#9fdcc0'],miks:['Miks','#a9dcea']};
+
+/* ---------- Spørsmål ---------- */
+const mc=(q,a,e,x)=>({k:'mc',q,a,e,...x}),tf=(q,a,e)=>({k:'tf',q,a,e}),nu=(q,a,e,u,x)=>({k:'nu',q,a,e,u,...x}),tx=(q,a,e,x)=>({k:'tx',q,a,e,...x}),or=(q,a,e)=>({k:'or',q,a,e}),pa=(q,a,e)=>({k:'pa',q,a,e}),mu=(q,a,w,e)=>({k:'mu',q,a,w,e}),es=(q,a,min,max,tol,e,u,x)=>({k:'es',q,a,min,max,tol,e,u,...x}),sc=(a,h)=>({k:'sc',q:'Sett bokstavene i rett rekkefølge: '+h,a});
+/* Ni spørsmål per tema og nivå: nummer 1 brukes 23. desember, nummer 9 på nyttårsaften. */
+const BANK={
+dyr:[[
+mc('Hva heter ungen til en hest?',['Føll','Kalv','Kje','Killing']),
+pa('Finn ungen til hvert dyr.',[['Sau','Lam'],['Geit','Kje'],['Ku','Kalv'],['Hund','Valp']]),
+tf('Isbjørner jakter på pingviner i naturen.',false,'Isbjørner lever i Arktis i nord. Ville pingviner lever nesten bare på den sørlige halvkule.'),
+mu('Hvilke av disse er pattedyr?',['Hval','Flaggermus','Elg'],['Hai','Pingvin','Frosk'],'Pattedyr føder som regel levende unger og gir dem melk.'),
+nu('Hvor mange bein har en edderkopp?',8,'Insekter har seks, edderkopper har åtte.'),
+sc('EKORN','et lite dyr med buskete hale.'),
+or('Trykk fra lettest til tyngst.',['Mus','Katt','Ulv','Elefant']),
+mc('Hvilken fugl er Norges nasjonalfugl?',['Fossekall','Havørn','Kjøttmeis','Skjære'],'Fossekallen dykker etter mat i elver og bekker, også om vinteren.'),
+tx('Hvilket dyr feller trær og bygger demninger?',['bever','beveren'],'Beveren har fortenner som vokser hele livet.')],[
+es('Omtrent hvor fort kan en gepard løpe?',100,40,160,12,'Rundt 100 km/t, men bare over korte strekninger.','km/t'),
+mc('Hvor mange hjerter har en blekksprut?',['Tre','Ett','To','Åtte'],'To pumper blod til gjellene, ett til resten av kroppen.'),
+tf('Hos reinsdyr kan både hanner og hunner ha gevir.',true,'Reinen er det eneste hjortedyret der det er vanlig.'),
+mu('Hvilke dyr lever vilt i Norge?',['Jerv','Gaupe','Moskus'],['Bison','Koala','Stinkdyr'],'Moskusen på Dovrefjell ble satt ut på 1900-tallet.'),
+pa('Hvor kommer hunderasene fra?',[['Bokser','Tyskland'],['Dalmatiner','Kroatia'],['Akita','Japan'],['Chihuahua','Mexico']]),
+nu('Hvor mange tenner har en voksen hund vanligvis?',42,'En valp har 28 melketenner.'),
+mc('Hva er verdens største nålevende fugl?',['Struts','Kondor','Albatross','Emu'],'Vandrealbatrossen har størst vingespenn, men strutsen er størst og tyngst.'),
+sc('MARSVIN','et kjæledyr som verken er svin eller bor i havet.'),
+or('Trykk fra kortest til lengst levetid.',['Døgnflue','Mus','Hund','Elefant','Grønlandshai'],'Grønlandshaien kan bli flere hundre år gammel.')],[
+mc('Hva kalles dyr som er mest aktive i skumring og grålysning?',['Krepuskulære','Nokturnale','Diurnale','Arboreale'],'Nokturnale er nattaktive, diurnale dagaktive og arboreale trelevende.'),
+es('Omtrent hvor mange dager går en tispe drektig?',63,30,120,4,'Rundt 63 dager, altså ni uker.','dager'),
+tx('Hvilket pattedyr legger egg og har nebb som ei and?',['nebbdyr','nebbdyret'],'Maurpinnsvinene legger også egg.'),
+mu('Hvilke er pungdyr?',['Koala','Wombat','Opossum'],['Nebbdyr','Dovendyr','Jordsvin']),
+tf('Sjiraffen har flere halsvirvler enn mennesket.',false,'Begge har sju. Sjiraffens er bare mye lengre.'),
+pa('Koble dyret til det latinske navnet.',[['Ulv','Canis lupus'],['Rødrev','Vulpes vulpes'],['Elg','Alces alces'],['Brunbjørn','Ursus arctos']]),
+mc('Kua har fire magekamre. Hvilket er den egentlige magesekken?',['Løpen','Vomma','Nettmagen','Bladmagen'],'Osteløpe er laget av enzymer fra løpen hos kalv.'),
+nu('Hvor mange øyne har de fleste edderkopper?',8,'Noen arter har seks, fire, to eller ingen.'),
+tx('Hva kalles hunnen hos rev?',['tispe','revetispe','tispa'],'Samme ord som hos hund.')]],
+verden:[[
+tx('Hva heter hovedstaden i Sverige?',['stockholm']),
+mc('Hva er Norges lengste elv?',['Glomma','Tana','Numedalslågen','Otra'],'Glomma er litt over 600 kilometer lang.'),
+mu('Hvilke land har landegrense mot Norge?',['Sverige','Finland','Russland'],['Danmark','Island','Estland']),
+pa('Finn hovedstaden.',[['Danmark','København'],['Finland','Helsingfors'],['Island','Reykjavik'],['Frankrike','Paris']]),
+tf('Afrika er et land.',false,'Afrika er en verdensdel med over 50 land.'),
+mc('Hva er Norges høyeste fjell?',['Galdhøpiggen','Glittertind','Snøhetta','Slogen'],'2469 meter over havet.'),
+or('Trykk byene fra nord til sør.',['Tromsø','Trondheim','Ålesund','Kristiansand']),
+mc('Hvilken farge er ikke i det norske flagget?',['Gul','Rød','Hvit','Blå']),
+sc('ITALIA','landet som er formet som en støvel.')],[
+nu('Hvor mange fylker har Norge?',15,'Det har vært 15 siden 1. januar 2024.'),
+mc('Hvilket land er størst i areal?',['Russland','Canada','Kina','USA']),
+tx('Hva heter hovedstaden i Australia?',['canberra'],'Canberra ble bygd som et kompromiss mellom Sydney og Melbourne.'),
+es('Hvor høyt er Galdhøpiggen?',2469,1800,3000,50,'2469 meter over havet.','m'),
+or('Trykk fra færrest til flest innbyggere.',['Island','Norge','Sverige','Tyskland']),
+pa('Hvilken elv renner gjennom byen?',[['Paris','Seinen'],['London','Themsen'],['Roma','Tiberen'],['Budapest','Donau']]),
+tf('Det bor flere mennesker i Norge enn i Danmark.',false,'Danmark har rundt 6 millioner, Norge rundt 5,6 millioner.'),
+mu('Hvilke land ligger i sin helhet sør for ekvator?',['New Zealand','Sør-Afrika','Argentina'],['Egypt','Mexico','India']),
+sc('PORTUGAL','landet lengst vest på det europeiske fastlandet.')],[
+tx('Hva heter hovedstaden i Kasakhstan?',['astana','nur-sultan','nursultan'],'Byen het Nur-Sultan fra 2019 til 2022.'),
+mc('Hva er verdens dypeste innsjø?',['Bajkal','Tanganyika','Kaspihavet','Hornindalsvatnet'],'Bajkal er over 1600 meter dyp.'),
+es('Hvor dypt er Hornindalsvatnet, den dypeste innsjøen i Norge?',514,200,900,30,'514 meter.','m'),
+mu('Hvilke land mangler kyst?',['Bolivia','Østerrike','Nepal'],['Peru','Bulgaria','Thailand']),
+or('Trykk byene fra vest til øst.',['Lisboa','Paris','Berlin','Warszawa','Kyiv']),
+pa('Hva skiller sundet?',[['Gibraltar','Spania og Marokko'],['Beringstredet','Russland og USA'],['Øresund','Danmark og Sverige'],['Bosporos','Europa og Asia']]),
+tf('Istanbul er hovedstaden i Tyrkia.',false,'Det er Ankara.'),
+nu('Hvor mange land grenser Tyskland til?',9,'Danmark, Polen, Tsjekkia, Østerrike, Sveits, Frankrike, Luxembourg, Belgia og Nederland.'),
+mc('Hvilket land har flest pyramider?',['Sudan','Egypt','Mexico','Peru'],'Sudan har over 200 nubiske pyramider, flere enn Egypt. De er mindre.')]],
+historie:[[
+nu('Hvilket år fikk Norge sin egen grunnlov?',1814,'17. mai 1814 på Eidsvoll.'),
+mc('Hvilken norrøn gud har hammeren Mjølner?',['Tor','Odin','Loke','Balder']),
+tf('Vikingene hadde horn på hjelmene sine.',false,'Det er en myte som ble populær på 1800-tallet.'),
+or('Trykk fra eldst til nyest.',['Steinalder','Bronsealder','Jernalder','Middelalder']),
+tx('Hvilken norsk by brant ned natt til 23. januar 1904?',['ålesund','aalesund'],'Byen ble bygd opp igjen i jugendstil.'),
+mc('Hva skrev de gamle egypterne på?',['Papyrus','Never','Silke','Pergament av rein'],'Papyrus ble laget av en sivplante langs Nilen.'),
+pa('Hva er personen kjent for?',[['Roald Amundsen','Sørpolen'],['Edvard Munch','Skrik'],['Edvard Grieg','I Dovregubbens hall'],['Thorbjørn Egner','Kardemomme by']]),
+mu('Hva fantes ikke i Norge i vikingtida?',['Poteter','Sykler','Armbåndsur'],['Brød','Sverd','Skip'],'Potetene kom til Norge på 1700-tallet.'),
+sc('VIKING','en som seilte i langskip.')],[
+nu('Hvilket år ble unionen mellom Norge og Sverige oppløst?',1905),
+mc('Hvem var Norges første kvinnelige statsminister?',['Gro Harlem Brundtland','Erna Solberg','Kaci Kullmann Five','Anne Enger'],'Hun tiltrådte i 1981.'),
+or('Trykk kongene i rekkefølgen de regjerte.',['Oscar II','Haakon VII','Olav V','Harald V']),
+es('Hvilket år sank Titanic?',1912,1880,1940,2,'Natt til 15. april 1912.'),
+tf('Den kinesiske mur kan ses fra månen med det blotte øye.',false,'Muren er lang, men altfor smal.'),
+pa('Hvem står bak oppfinnelsen?',[['Gutenberg','Trykkpressa'],['Bell','Telefonen'],['Nobel','Dynamitten'],['Rotheim','Sprayboksen']],'Erik Rotheim var norsk og fikk patent på 1920-tallet.'),
+mu('Hvilke hørte til antikkens sju underverker?',['Kheopspyramiden','De hengende hagene','Fyrtårnet i Alexandria'],['Colosseum','Eiffeltårnet','Petra']),
+tx('Hva kaller vi pesten som kom til Norge i 1349?',['svartedauden','svartedauen','svartedøden']),
+mc('Hvem ledet den første ekspedisjonen til Sørpolen?',['Roald Amundsen','Fridtjof Nansen','Robert Scott','Ernest Shackleton'],'Han kom fram 14. desember 1911, om lag en måned før Scott.')],[
+nu('Hvilket år falt Olav Haraldsson på Stiklestad?',1030),
+mc('Hvilken avtale overførte Norge fra Danmark til Sverige i januar 1814?',['Kieltraktaten','Freden i Brömsebro','Mossekonvensjonen','Karlstadforliket']),
+or('Trykk i kronologisk rekkefølge.',['Den franske revolusjonen starter','Norge får grunnlov','Den amerikanske borgerkrigen starter','Unionen med Sverige oppløses','Første verdenskrig starter'],'1789, 1814, 1861, 1905 og 1914.'),
+es('Hvilket år fikk norske kvinner allmenn stemmerett ved stortingsvalg?',1913,1880,1950,2,'1913.'),
+tx('Adolph Tidemand malte Brudeferd i Hardanger sammen med en annen. Hvem?',['gude','hans gude','hans fredrik gude'],'Hans Gude malte landskapet, Tidemand menneskene.'),
+mu('I hvilke byer hadde Hansaen et av sine store kontorer?',['Bergen','London','Brugge'],['Paris','Roma','Madrid'],'Det fjerde lå i Novgorod.'),
+pa('Koble slaget til årstallet.',[['Hafrsfjord','ca. 872'],['Svolder','1000'],['Hastings','1066'],['Waterloo','1815']]),
+tf('Kvinner i Norge fikk lik arverett som menn i 1854.',true,'Før det arvet døtre vanligvis halvparten av det sønner gjorde.'),
+mc('Hvem var statsminister da unionen med Sverige ble oppløst i 1905?',['Christian Michelsen','Johan Sverdrup','Gunnar Knudsen','Jørgen Løvland'])]],
+mat:[[
+mc('Hva får en gjærdeig til å heve?',['Gjæren lager gassbobler','Saltet smelter','Melet koker','Vannet fryser'],'Gjæren spiser sukker og lager karbondioksid.'),
+nu('Hvor mange desiliter er det i en liter?',10),
+mu('Hva vokser under jorda?',['Potet','Gulrot','Rødbete'],['Tomat','Agurk','Eple']),
+tf('Honning lages av bier.',true,'Biene lager den av nektar fra blomster.'),
+pa('Hvor kommer maten fra?',[['Sushi','Japan'],['Pizza','Italia'],['Taco','Mexico'],['Paella','Spania']]),
+sc('VAFFEL','har ofte hjerteform og spises med syltetøy.'),
+or('Trykk fra minst til størst.',['Teskje','Spiseskje','Desiliter','Liter']),
+tx('Hva heter den norske nasjonalretten med sau og kål?',['fårikål']),
+mc('Hva er rosiner laget av?',['Druer','Plommer','Blåbær','Kirsebær'])],[
+mc('Hvilken plante kommer safran fra?',['Krokus','Tulipan','Solsikke','Rose'],'Bare arrene i blomsten brukes. Derfor er safran så dyrt.'),
+nu('Hvor mange teskjeer er det i en spiseskje?',3,'15 ml delt på 5 ml.'),
+pa('Hvor kommer osten fra?',[['Gouda','Nederland'],['Feta','Hellas'],['Brie','Frankrike'],['Manchego','Spania']]),
+tf('Peanøtter er egentlig belgfrukter.',true,'De er i slekt med erter og bønner.'),
+mu('Hva skal være i bearnaisesaus?',['Eggeplomme','Smør','Estragon'],['Mel','Fløte','Tomat']),
+es('Omtrent hvilken kjernetemperatur bør kylling ha for å være gjennomstekt?',74,40,110,3,'Rundt 74–75 grader.','°C'),
+sc('RAKFISK','fermentert ørret eller røye.'),
+or('Trykk fra mildest til sterkest.',['Paprika','Jalapeño','Habanero','Carolina Reaper']),
+tx('Hva heter den italienske kaffen med espresso og melkeskum, oppkalt etter munkekapper?',['cappuccino','cappucino','capuccino','capucino'])],[
+mc('Hvilket stoff gir umamismak?',['Glutamat','Kapsaicin','Koffein','Laktose']),
+pa('Hvilken del av planten er krydderet?',[['Kanel','Bark'],['Ingefær','Rotstengel'],['Nellik','Blomsterknopp'],['Vanilje','Frøkapsel']]),
+tx('Hva heter stoffet som gjør chili sterk?',['kapsaicin','capsaicin']),
+tf('Hvit sjokolade inneholder kakaomasse.',false,'Den inneholder bare kakaosmør, fettet fra kakaobønna.'),
+mu('Hvilke er klassiske franske grunnsauser?',['Béchamel','Hollandaise','Velouté'],['Pesto','Aioli','Chimichurri']),
+es('Omtrent hvor mange liter melk går med til ett kilo gulost?',10,2,30,2,'Rundt ti liter.','liter'),
+sc('GAMALOST','en sterk, brun ost fra Vik i Sogn.'),
+or('Trykk fra lavest til høyest smeltepunkt.',['Is','Kakaosmør','Sukker','Bordsalt'],'Omtrent 0, 34, 185 og 801 grader.'),
+mc('Hva brukes tradisjonelt når tørrfisk skal bli lutefisk?',['Lut','Eddik','Sitronsaft','Salpeter'],'Luten er sterkt basisk, og fisken vannes ut etterpå.')]],
+vitenskap:[[
+mc('Hvilken planet er nærmest sola?',['Merkur','Venus','Mars','Jupiter']),
+nu('Ved hvor mange grader koker vann ved havnivå?',100,'På høye fjell koker det ved lavere temperatur.','°C'),
+tf('Lyd går raskere enn lys.',false,'Derfor ser du lynet før du hører tordenen.'),
+or('Trykk planetene fra nærmest til lengst fra sola.',['Merkur','Venus','Jorda','Mars']),
+mu('Hva kan en magnet trekke til seg?',['Jernspiker','Binders av stål'],['Gullring','Trepinne','Plastlokk']),
+tx('Hva heter gassen i lufta som kroppen trenger når vi puster?',['oksygen','surstoff']),
+pa('Hvilket organ hører til sansen?',[['Syn','Øyet'],['Hørsel','Øret'],['Smak','Tunga'],['Lukt','Nesa']]),
+sc('MAGNET','har nordpol og sørpol.'),
+mc('Hvorfor lyser månen?',['Den reflekterer sollys','Den brenner','Den er full av lava','Den har egne lyn'])],[
+es('Omtrent hvor mange bein har skjelettet til en voksen?',206,100,350,10,'206. En nyfødt har rundt 270 til 300, og mange vokser sammen.'),
+mc('Hva er kroppens største organ?',['Huden','Leveren','Lungene','Hjernen']),
+pa('Hvilket grunnstoff er det?',[['Na','Natrium'],['Fe','Jern'],['Au','Gull'],['K','Kalium']]),
+tf('Varm luft er tyngre enn like mye kald luft.',false,'Varm luft utvider seg, og samme volum veier mindre. Derfor stiger den.'),
+or('Trykk fra minst til størst.',['Atom','Virus','Bakterie','Sandkorn']),
+nu('Omtrent hvor mange hele minutter bruker lyset fra sola til jorda?',8,'Rundt 8 minutter og 20 sekunder.'),
+mu('Hvilke energikilder er fornybare?',['Vind','Sol','Vannkraft'],['Olje','Kull','Naturgass']),
+tx('Hva heter prosessen der planter lager sukker av lys, vann og karbondioksid?',['fotosyntese','fotosyntesen']),
+mc('Hva er måleenheten for kraft?',['Newton','Joule','Watt','Volt'])],[
+mc('Hvilket metall har høyest smeltepunkt?',['Wolfram','Titan','Platina','Jern'],'Over 3400 grader. Derfor ble det brukt i glødetråder.'),
+nu('Hvilket atomnummer har karbon?',6,'Seks protoner i kjernen.'),
+es('Hvor fort går lyd i luft ved 20 grader?',343,200,600,15,'343 meter per sekund.','m/s'),
+tf('Venus bruker lengre tid på å snurre én gang rundt seg selv enn på å gå rundt sola.',true,'Omtrent 243 jorddøgn mot 225.'),
+mu('Hvilke er edelgasser?',['Helium','Neon','Argon'],['Nitrogen','Klor','Hydrogen']),
+pa('Hvilken enhet hører til?',[['Motstand','Ohm'],['Frekvens','Hertz'],['Trykk','Pascal'],['Energi','Joule']]),
+or('Trykk fra kortest til lengst bølgelengde.',['Gammastråling','Røntgenstråling','Synlig lys','Mikrobølger','Radiobølger']),
+tx('Hva heter cellenes kraftverk?',['mitokondrie','mitokondrier','mitokondriene','mitokondriet','mitokondrium','mitokondria']),
+mc('En bjelke ligger helt i ro. Hva vet vi om summen av kreftene på den?',['Den er null','Den er lik tyngden','Den peker oppover','Den er størst på midten'],'Kreftene balanserer. Det er grunnlaget for statikken.')]],
+jul:[[
+nu('Hvor mange lys har en adventskrans?',4,'Ett for hver søndag i advent.'),
+mc('Hva setter mange ut til fjøsnissen på julaften?',['Grøt','Pizza','Sild','Appelsin'],'Han vil gjerne ha en smørklatt i.'),
+pa('Hva er julematen laget av?',[['Pinnekjøtt','Sau'],['Ribbe','Gris'],['Lutefisk','Torsk'],['Kalkun','Fugl']]),
+tf('I Norge feirer vi julaften 25. desember.',false,'Julaften er 24. desember. Den 25. er første juledag.'),
+or('Trykk dagene i rett rekkefølge.',['Lucia','Lille julaften','Julaften','Nyttårsaften']),
+sc('PEPPERKAKE','kan bli til mann, kone og hus.'),
+tx('Hva setter mange helt på toppen av juletreet?',['stjerne','stjerna','en stjerne','julestjerne','spir','et spir']),
+nu('Hvor mange dager er det i desember?',31),
+mc('Hva lager man vanligvis flettede julekurver av?',['Glanspapir','Bark','Ståltråd','Lefser'])],[
+mu('Hvilke hører til de tradisjonelle sju slagene?',['Goro','Krumkaker','Sandkaker'],['Sveler','Skoleboller','Pannekaker'],'Listene varierer, men disse tre er vanlige.'),
+mc('Fra hvilket område spredte skikken med juletre seg?',['Tyskland','Norge','England','Russland']),
+tx('Hva heter den varme, krydrede juledrikken med rosiner og mandler?',['gløgg','glogg']),
+nu('Hvilken dato i januar er trettendedag jul?',6,'Første juledag er dag én.'),
+pa('Hvordan sier de god jul?',[['Spansk','Feliz Navidad'],['Tysk','Frohe Weihnachten'],['Fransk','Joyeux Noël'],['Italiensk','Buon Natale']]),
+tf('Oslo gir hvert år et juletre til London.',true,'Treet på Trafalgar Square har vært en takk for hjelpen under krigen siden 1947.'),
+sc('RIBBEFETT','mange heller det over julemiddagen.'),
+mc('Hvem skrev Musevisa?',['Alf Prøysen','Thorbjørn Egner','Margrethe Munthe','Inger Hagerup']),
+or('Slik blir det pepperkaker. Trykk i rett rekkefølge.',['Kok opp sirup og sukker','La deigen hvile kaldt','Kjevle ut','Stek kakene','Pynt med melisglasur'])],[
+mc('I hvilket land ble Stille natt framført første gang?',['Østerrike','Tyskland','Sveits','England'],'I Oberndorf ved Salzburg.'),
+es('Hvilket år ble Stille natt framført første gang?',1818,1700,1950,8,'Julaften 1818.'),
+tx('Hva heter skikken med å gå utkledd fra dør til dør i romjula?',['julebukk','gå julebukk','å gå julebukk','julebukking']),
+tf('Ifølge Snorre flyttet Håkon den gode jula slik at den falt sammen med den kristne.',true,'Før det skal jul ha vært feiret midt på vinteren.'),
+pa('Hvor hører maten særlig hjemme?',[['Smalahove','Voss'],['Rakfisk','Valdres'],['Boknafisk','Nord-Norge'],['Sodd','Trøndelag']]),
+mu('Hvilke hører til gammel norsk juletro?',['Oskoreia','Lussi','Julebukken'],['Nøkken','Draugen','Huldra']),
+mc('Hvor kommer planten julestjerne opprinnelig fra?',['Mexico','Israel','Nederland','Finland']),
+nu('I sangen The Twelve Days of Christmas får man alle de tidligere gavene på nytt hver dag. Hvor mange blir det i alt?',364,'Summen av 1, 3, 6, 10 og så videre til 78 er 364.'),
+sc('JULEKALENDER','har vanligvis 24 luker.')]]};
+
+/* ---------- Tilfeldighet med frø ---------- */
+const rng=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const rn=(r,a,b)=>a+Math.floor(r()*(b-a+1)),pk=(r,a)=>a[Math.floor(r()*a.length)];
+const shuf=(r,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const some=(r,a,n)=>shuf(r,a).slice(0,n);
+const no=n=>String(n).replace('.',',');
+
+/* ---------- Generatorer: språk ---------- */
+const pr=s=>s.split('|').map(x=>x.split('='));
+const SYN=[pr('glad=blid|stor=svær|rask=hurtig|redd=engstelig|vakker=pen|sint=rasende|snakke=prate|klok=smart|begynne=starte|sliten=trøtt'),pr('gjerrig=gnien|taus=ordløs|forsiktig=varsom|krangel=konflikt|modig=tapper|flittig=arbeidsom|sta=egenrådig|ettertenksom=tankefull|sjelden=uvanlig|rolig=avbalansert'),pr('eklatant=iøynefallende|lakonisk=ordknapp|ambivalent=splittet|prekær=kritisk|redundant=overflødig|pittoresk=malerisk|obsolet=foreldet|eksplisitt=uttrykkelig|marginal=ubetydelig|filantrop=menneskevenn')];
+const NYN=[pr('ikke=ikkje|hva=kva|uke=veke|melk=mjølk|noe=noko|hvem=kven|hvordan=korleis|jeg=eg'),pr('kjærlighet=kjærleik|forskjell=skilnad|virksomhet=verksemd|ensom=einsam|begynnelse=byrjing|frihet=fridom|mulighet=moglegheit|sykdom=sjukdom'),pr('oppmerksomhet=merksemd|bevis=prov|anledning=høve|erfaring=røynsle|forsøke=freiste|misunnelse=ovund|tålmodighet=tolmod|undersøke=granske')];
+const ENG=[pr('butterfly=sommerfugl|squirrel=ekorn|kitchen=kjøkken|yesterday=i går|candle=stearinlys|snowman=snømann|spoon=skje|bread=brød|reindeer=reinsdyr|window=vindu'),pr('hedgehog=pinnsvin|carpenter=snekker|eventually=til slutt|borrow=låne|neighbour=nabo|thumb=tommel|scissors=saks|blueberry=blåbær|ladder=stige|excavator=gravemaskin'),pr('conscientious=samvittighetsfull|ubiquitous=allestedsnærværende|reluctant=motvillig|thrifty=sparsommelig|procrastinate=utsette|ambiguous=tvetydig|scaffolding=stillas|acquaintance=bekjent|tedious=kjedsommelig|negligible=ubetydelig')];
+const IDI=[pr('Mange bekker små gjør en stor …=å|Borte bra, men hjemme …=best|Morgenstund har gull i …=munn|Øvelse gjør …=mester|Mange kokker, mye …=søl|Etter regn kommer …=sol'),pr('Å gå som katten rundt den varme …=grøten|Å kjøpe katta i …=sekken|Brent barn skyr …=ilden|Å slå to fluer i én …=smekk|Når katten er borte, danser musene på …=bordet|Å få blod på …=tann|Å tråkke i …=salaten'),pr('Å rette baker for …=smed|Å gå over bekken etter …=vann|Å ta noe for god …=fisk|Å skjære alle over én …=kam|Å sette tæring etter …=næring|Å ha bein i …=nesa|Å stikke fingeren i …=jorda')];
+const SPL=[pr('kjøkken=skjøkken=kjøken|hjelpe=jelpe=hjælpe|gjerne=jerne=gjærne|sykkel=sykel=sykkell|mandag=manndag=mandagg|hjemme=jemme=hjæmme'),pr('interessert=interresert=interesert|spesielt=spessielt=spesiellt|nysgjerrig=nysgjærrig=nyskjerrig|adresse=addresse=adrese|egentlig=ejentlig=egentli|i dag=idag=i-dag|til slutt=tilslutt=til slut'),pr('parallell=paralell=parallel|abonnement=abonement=abbonement|terrasse=terasse=terrase|dilemma=dillemma=dilema|karriere=karierre=kariere|restaurant=resturant=restaurang|annerledes=anderledes=anneledes')];
+const SCR=[pr('SNØMANN=har gulrotnese|SKOLE=har ferie nå|BANAN=en gul frukt|SYKKEL=har to hjul|VINTER=en årstid|KANIN=har lange ører|PLANET=jorda er en|FROSK=begynner livet som rumpetroll'),pr('BIBLIOTEK=her låner du bøker|SOMMERFUGL=var larve først|TØMRER=bygger hus av tre|STILLAS=står utenpå hus som bygges|ELEFANT=har snabel|HEMMELIG=noe du ikke skal fortelle|KOMPASS=viser nord'),pr('PARADOKS=en tilsynelatende selvmotsigelse|SYMFONI=et stort orkesterverk|NOSTALGI=lengsel etter det som var|VATERPASS=viser om noe er i vater|METAFOR=et språklig bilde|HORISONT=der himmel møter hav|LABYRINT=her er det lett å gå seg vill|KVADRATROT=den er 5 for tallet 25')];
+const WC=[['verb',['løpe','spise','le','tenke','skrive','hoppe']],['substantiv',['stol','hund','glede','bil','skole','fjell']],['adjektiv',['rød','glad','rask','kald','tung','snill']]];
+const pairMc=(r,T,q)=>{const [a,b]=pk(r,T);return mc(q(a),[b,...some(r,T.filter(x=>x[1]!==b),3).map(x=>x[1])])};
+const G={
+sprak:[
+(r,l)=>pairMc(r,SYN[l],a=>`Hvilket ord betyr omtrent det samme som «${a}»?`),
+(r,l)=>pairMc(r,NYN[l],a=>`Hva heter «${a}» på nynorsk?`),
+(r,l)=>pa('Koble engelsk til norsk.',some(r,ENG[l],4)),
+(r,l)=>{const [a,b]=pk(r,l?ENG[l]:ENG[0]);return l==2?tx(`Hva heter «${b}» på engelsk?`,[a]):mc(`Hva betyr «${a}» på norsk?`,[b,...some(r,ENG[l].filter(x=>x[1]!==b),3).map(x=>x[1])])},
+(r,l)=>{const [a,b]=pk(r,IDI[l]),alt={ilden:['ild','ilden','varmen'],nesa:['nesa','nesen'],jorda:['jorda','jorden'],kam:['kam'],søl:['søl']}[b]||[b];return l?tx(`Fullfør uttrykket: ${a}`,alt):mc(`Fullfør ordtaket: ${a}`,[b,...some(r,IDI[l].filter(x=>x[1]!==b),3).map(x=>x[1])])},
+(r,l)=>mc('Hvilken skrivemåte er riktig på bokmål?',pk(r,SPL[l])),
+(r,l)=>sc(...pk(r,SCR[l])),
+(r,l)=>{const [n,w]=pk(r,WC);return mu(`Hvilke ord er ${n}?`,some(r,w,l+2),some(r,WC.filter(x=>x[0]!==n).flatMap(x=>x[1]),4-(l>1)))}],
+matte:[
+(r,l)=>{if(l==0){const a=rn(r,3,10),b=rn(r,3,10);return nu(`Hva er ${a} × ${b}?`,a*b)}if(l==1){const a=rn(r,12,25),b=rn(r,3,9);return nu(`Hva er ${a} × ${b}?`,a*b)}const a=rn(r,13,29),b=rn(r,12,19);return nu(`Hva er ${a} × ${b}?`,a*b)},
+(r,l)=>{const m=[[0,15,30,45],[5,10,20,25,35,40,50,55],[7,13,22,38,47,56]][l],h=rn(r,1,12),mi=pk(r,m),f=(h,m)=>`${h}.${String(m).padStart(2,'0')}`;const w=[f(h%12+1,mi),f(h,(mi+30)%60),f((mi/5|0)||12,h*5%60)].filter(x=>x!==f(h,mi));return mc('Hva viser klokka?',[f(h,mi),...new Set(w)],'',{p:['clock',h,mi]})},
+(r,l)=>{const d=pk(r,[[2,3,4],[5,6,8],[6,8,10,12]][l]),n=rn(r,1,d-1);if(l==0)return mc('Hvor stor del av kaka er rød?',[...new Set([`${n}/${d}`,`${d-n==n?n+1:d-n}/${d}`,`${n}/${d+1}`,`${n+1}/${d+2}`])].filter((x,i)=>{const [a,b]=x.split('/');return!i||a*d!=b*n}),'',{p:['pie',n,d]});const g=(a,b)=>b?g(b,a%b):a,k=g(n,d);const x=rn(r,2,l==1?6:12)*d;return nu(`Hva er ${n/k}/${d/k} av ${x}?`,x*n/d,`${x} : ${d/k} × ${n/k} = ${x*n/d}`)},
+(r,l)=>{const a=rn(r,2,9),s=l==0?i=>a+i*rnS:l==1?i=>a*2**i:i=>a+i*i+i;const rnS=rn(r,3,9);const t=[0,1,2,3,4].map(s);return nu(`Hvilket tall kommer nå? ${t.slice(0,4).join(', ')}, …`,t[4],l==0?`Det øker med ${rnS} hver gang.`:l==1?'Tallet dobles hver gang.':'Økningen er 2, 4, 6 og så 8.')},
+(r,l)=>{const w=rn(r,3,l?14:9),h=rn(r,2,l?12:8);if(l==0)return nu('Hvor mange ruter er det i rektangelet?',w*h,`${w} × ${h} = ${w*h}`,'ruter',{p:['rect',w,h,1]});if(l==1)return nu('Hva er omkretsen av rektangelet?',2*(w+h),`2 × (${w} + ${h})`,'m',{p:['rect',w,h]});const t=pk(r,[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]]);return nu('Hvor lang er den skrå siden?',t[2],`${t[0]}² + ${t[1]}² = ${t[2]}²`,'m',{p:['tri',t[0],t[1]]})},
+(r,l)=>{const p=pk(r,[[50,10,25],[20,30,75,5],[15,35,12.5,40]][l]),b=rn(r,2,l?12:9)*(p==12.5?80:20)*(l==1?1:5);return l==2?nu(`Ei jakke koster ${b} kr og settes ned ${no(p)} %. Hva koster den nå?`,b*(100-p)/100,`${no(100-p)} % av ${b} kr`,'kr'):nu(`Hva er ${p} % av ${b}?`,b*p/100)},
+(r,l)=>{const x=rn(r,2,l?15:9),a=rn(r,2,l+4),b=rn(r,3,20);return l==0?nu(`Jeg tenker på et tall. Legger jeg til ${b}, får jeg ${x+b}. Hvilket tall?`,x):l==1?nu(`Hva er x? ${a}x + ${b} = ${a*x+b}`,x,`${a}x = ${a*x}`):nu(`Hva er x? ${a+2}x − ${b} = ${a}x + ${2*x-b}`.replace('+ -','− '),x,'Samle x-leddene på den ene siden.')},
+(r,l)=>{const s=[[['1/4',.25],['1/2',.5],['3/4',.75],['1',1]],[['0,2',.2],['1/4',.25],['30 %',.3],['1/2',.5],['0,75',.75]],[['0,3',.3],['1/3',1/3],['35 %',.35],['3/8',.375],['2/5',.4],['0,45',.45]]][l];return or('Trykk fra minst til størst.',some(r,s,4).sort((a,b)=>a[1]-b[1]).map(x=>x[0]))},
+(r,l)=>{if(l==0){const n=rn(r,2,6),p=rn(r,5,15);return nu(`${n} boller koster ${p} kr hver. Hva blir det til sammen?`,n*p,'','kr')}if(l==1){const h=rn(r,2,5),v=pk(r,[60,70,80]);return nu(`En bil kjører ${v} km/t i ${h} timer. Hvor langt kommer den?`,v*h,'','km')}const a=pk(r,[[2,3],[3,4],[2,5]]),t=rn(r,3,12);return nu(`Saft blandes ${a[0]} deler saft og ${a[1]} deler vann. Hvor mange dl saft trengs til ${t*(a[0]+a[1])} dl ferdig blanding?`,t*a[0],'','dl')},
+(r,l)=>{const n=rn(r,...[[4,20],[40,99],[1400,2026]][l]);let x=n,s='';for(const [v,c] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(x>=v){s+=c;x-=v}return nu(`Hvilket tall er romertallet ${s}?`,n)}]};
+
+/* ---------- Generatorer: verden, historie, natur ---------- */
+const LAND=[pr('Norge=Oslo=no|Sverige=Stockholm=se|Danmark=København=dk|Finland=Helsingfors=fi|Island=Reykjavik=is|Tyskland=Berlin=de|Frankrike=Paris=fr|Italia=Roma=it|Japan=Tokyo=jp|Polen=Warszawa=pl'),pr('Irland=Dublin=ie|Nederland=Amsterdam=nl|Belgia=Brussel=be|Østerrike=Wien=at|Ukraina=Kyiv=ua|Ungarn=Budapest=hu|Estland=Tallinn=ee|Sveits=Bern=ch|Færøyene=Tórshavn=fo'),pr('Litauen=Vilnius=lt|Latvia=Riga=lv|Bulgaria=Sofia=bg|Romania=Bucuresti=ro|Armenia=Jerevan=am|Colombia=Bogotá=co|Nigeria=Abuja=ng|Elfenbenskysten=Yamoussoukro=ci|Mauritius=Port Louis=mu|Peru=Lima=pe')];
+const EV=[[['Slaget ved Svolder',1000],['Svartedauden kommer til Norge',1349],['Columbus når Amerika',1492],['Norge får grunnlov',1814],['Bybrannen i Ålesund',1904],['Titanic synker',1912],['Andre verdenskrig slutter',1945],['De første menneskene på månen',1969],['Berlinmuren faller',1989],['OL på Lillehammer',1994]],
+[['Slaget på Stiklestad',1030],['Luther publiserer 95 teser',1517],['USA erklærer uavhengighet',1776],['Den franske revolusjonen starter',1789],['Unionen med Sverige oppløses',1905],['Amundsen når Sørpolen',1911],['Første verdenskrig starter',1914],['Everest bestiges for første gang',1953],['Tsjernobyl-ulykken',1986]],
+[['Magna Carta',1215],['Kalmarunionen',1397],['Konstantinopel faller',1453],['Første universitet i Norge grunnlegges',1811],['Slaget ved Waterloo',1815],['Norges Bank opprettes',1816],['Eiffeltårnet står ferdig',1889],['Norge får allmenn stemmerett for kvinner',1913],['Fleming oppdager penicillinet',1928],['Første olje fra Ekofisk',1971]]];
+const DYR=[['pattedyr',['Hval','Flaggermus','Pinnsvin','Delfin','Sel','Mus','Oter']],['fugler',['Pingvin','Struts','Lunde','Ugle','Kråke','Emu']],['fisker',['Hai','Torsk','Laks','Ål','Sjøhest','Kveite']],['insekter',['Maur','Bie','Mygg','Marihøne','Øyenstikker']],['krypdyr',['Hoggorm','Skilpadde','Krokodille','Firfisle','Kameleon']]];
+const ELM=[pr('O=Oksygen|H=Hydrogen|C=Karbon|Fe=Jern|He=Helium'),pr('Na=Natrium|Ag=Sølv|Au=Gull|Cu=Kobber|Pb=Bly|Ca=Kalsium|N=Nitrogen'),pr('W=Wolfram|Sn=Tinn|Sb=Antimon|Hg=Kvikksølv|K=Kalium|Mn=Mangan|Mg=Magnesium')];
+const lands=l=>l?[...LAND[l],...LAND[l-1]]:LAND[0];
+G.verden=[
+(r,l)=>{const T=lands(l),x=pk(r,LAND[l]);return mc('Hvilket land har dette flagget?',[x[0],...some(r,T.filter(y=>y!==x),3).map(y=>y[0])],'',{p:['flag',x[2]]})},
+(r,l)=>{const T=lands(l),x=pk(r,LAND[l]);return mc('Hvilket land har dette flagget?',[x[0],...some(r,T.filter(y=>y!==x),3).map(y=>y[0])],`Hovedstaden er ${x[1]}.`,{p:['flag',x[2]]})},
+(r,l)=>pa('Finn hovedstaden.',some(r,LAND[l],4).map(x=>x.slice(0,2))),
+(r,l)=>{const x=pk(r,LAND[l]);return l==1?tx(`Hva heter hovedstaden ${x[0]=='Færøyene'?'på':'i'} ${x[0]}?`,[x[1],...(x[1]=='Kyiv'?['kiev','kyjiv']:x[1]=='Tórshavn'?['torshavn']:[])]):mc(`${x[1]} er hovedstaden i hvilket land?`,[x[0],...some(r,LAND[l].filter(y=>y!==x),3).map(y=>y[0])])}];
+G.historie=[
+(r,l)=>{const s=some(r,EV[l],3).sort((a,b)=>a[1]-b[1]);return mc('Hva skjedde først?',s.map(x=>x[0]),s.map(x=>`${x[0]}: ${x[1]}`).join('. ')+'.')},
+(r,l)=>{const s=some(r,EV[l],l+3>4?5:4).sort((a,b)=>a[1]-b[1]);return or('Trykk fra eldst til nyest.',s.map(x=>x[0]),s.map(x=>x[1]).join(', ')+'.')},
+(r,l)=>{const [n,y]=pk(r,EV[l]),lo=Math.floor((y-rn(r,40,150))/50)*50,hi=Math.min(2030,lo+300);return es(`Hvilket år? ${n}.`,y,lo,hi,[12,8,5][l],`${y}.`)},
+(r,l)=>pa('Koble hendelsen til årstallet.',some(r,EV[l],4).map(x=>[x[0],''+x[1]]))];
+G.natur=[
+(r,l)=>{const [n,w]=pk(r,DYR);return mu(`Hvilke av disse er ${n}?`,some(r,w,2+(l>0)),some(r,DYR.filter(x=>x[0]!==n).flatMap(x=>x[1]),l?3:2))},
+(r,l)=>pairMc(r,ELM[l],a=>`Hvilket grunnstoff har symbolet ${a}?`),
+(r,l)=>{const P=['Merkur','Venus','Jorda','Mars','Jupiter','Saturn','Uranus','Neptun'],i=rn(r,0,7);return l?or('Trykk planetene fra nærmest til lengst fra sola.',some(r,P,l+3).sort((a,b)=>P.indexOf(a)-P.indexOf(b))):mc(`Hvilken planet er nummer ${i+1} fra sola?`,[P[i],...some(r,P.filter(x=>x!==P[i]),3)])},
+(r,l)=>{const a=pk(r,pr('rev=Rev|ugle=Ugle|bjorn=Isbjørn|elg=Elg|katt=Katt|pingvin=Pingvin|bokser=Hund')),e={Rev:'fox',Ugle:'owl',Isbjørn:'polar bear',Elg:'moose',Katt:'cat',Pingvin:'penguin',Hund:'dog'},la={Rev:'Vulpes',Ugle:'Strigiformes',Isbjørn:'Ursus',Elg:'Alces',Katt:'Felis',Pingvin:'Spheniscidae',Hund:'Canis'};return l==2?mc('Hvilket vitenskapelig navn hører til dyret eller dyregruppa på bildet?',[la[a[1]],...some(r,Object.values(la).filter(x=>x!==la[a[1]]),3)],a[1]+'.',{p:['art',a[0]]}):tx('Hva heter dyret på bildet på engelsk?',a[1]=='Elg'?['moose','elk']:a[1]=='Isbjørn'?['polar bear','polarbear']:[e[a[1]]],'',{p:['art',a[0]]})}];
+const BASE=['sprak','matte','verden','historie','natur'];
+
+/* Gjør et spørsmål ferdig: stokk alternativer, legg på tema og nivå. Resultatet er ren JSON. */
+function fin(q,r,t,l){q={...q,t,l};if(q.k=='mc'){q.o=shuf(r,q.a);q.a=q.a[0]}
+if(q.k=='tf'){q.k='mc';q.o=['Sant','Usant'];q.a=q.a?'Sant':'Usant'}
+if(q.k=='or'){do q.o=shuf(r,q.a);while(q.o.join()==q.a.join())}
+if(q.k=='pa')q.o=shuf(r,q.a.map(x=>x[1]));if(q.k=='mu')q.o=shuf(r,[...q.a,...q.w]);
+if(q.k=='sc'){do q.o=shuf(r,[...q.a]);while(q.o.join('')==q.a)}return q}
+const START=[2026,11,23],DAYS=9;
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dates=[...Array(DAYS)].map((_,i)=>iso(new Date(2026,11,23+i)));
+const dq={};function daily(i,l){if(dq[i+'-'+l])return dq[i+'-'+l];const old=new Set;for(let j=0;j<i;j++)daily(j,l).forEach(x=>old.add(x.q+JSON.stringify(x.a)+(x.p||'')));const r=rng('romjul'+i+'-'+l),q=[];for(const t in BANK)q.push(fin(BANK[t][l][i],r,t,l));
+for(const t of ['sprak','matte']){const n=G[t].length,a=(i*2+l)%n;for(const j of [a,(a+1)%n]){let x,n=0;do x=fin(G[t][j](r,l),r,t,l);while(old.has(x.q+JSON.stringify(x.a)+(x.p||''))&&n++<60);q.push(x)}}return dq[i+'-'+l]=shuf(r,q)}
+function free(t,l){const r=rng(''+Math.random()+Date.now()),q=[],seen=new Set;let n=0;const order={};while(q.length<10&&n++<200){const th=t=='miks'?BASE[q.length%5]:t;order[th]=order[th]?.length?order[th]:shuf(r,G[th].map((_,i)=>i));const x=fin(G[th][order[th].pop()](r,l),r,th,l),key=x.q+JSON.stringify(x.a)+(x.p||'');if(!seen.has(key)){seen.add(key);q.push(x)}}return q}
+
+/* ---------- Figurer i spørsmål ---------- */
+const FL={fr:['v','#0055a4','#fff','#ef4135'],it:['v','#009246','#fff','#ce2b37'],ie:['v','#169b62','#fff','#ff883e'],be:['v','#000','#fae042','#ed2939'],ro:['v','#002b7f','#fcd116','#ce1126'],ng:['v','#008751','#fff','#008751'],ci:['v','#f77f00','#fff','#009e60'],pe:['v','#d91023','#fff','#d91023'],de:['h','#000','#d00','#ffce00'],nl:['h','#ae1c28','#fff','#21468b'],at:['h','#ed2939','#fff','#ed2939'],hu:['h','#ce2939','#fff','#477050'],ee:['h','#0072ce','#000','#fff'],lt:['h','#fdb913','#006a44','#c1272d'],bg:['h','#fff','#00966e','#d62612'],am:['h','#d90012','#0033a0','#f2a800'],pl:['h','#fff','#dc143c'],ua:['h','#0057b7','#ffd700'],mu:['h','#ea2839','#1a206d','#ffd500','#00a551'],no:['x','#ba0c2f','#fff','#00205b'],is:['x','#02529c','#fff','#dc1e35'],fo:['x','#fff','#0065bd','#ed2939'],se:['x','#006aa7','#fecc00'],dk:['x','#c8102e','#fff'],fi:['x','#fff','#003580']};
+function figure(p){const [k,a,b,g]=p;let s='',v='0 0 150 100';
+if(k=='art')return art(a);
+if(k=='flag'){const f=FL[a],c=f?.slice(1);if(!f){s=a=='jp'?'<rect width="150" height="100" fill="#fff"/><circle cx="75" cy="50" r="30" fill="#bc002d"/>':a=='ch'?'<rect width="150" height="100" fill="#d52b1e"/><path d="M65 20h20v20h20v20H85v20H65V60H45V40h20z" fill="#fff"/>':a=='lv'?'<rect width="150" height="100" fill="#9e3039"/><rect y="40" width="150" height="20" fill="#fff"/>':'<rect width="150" height="50" fill="#fcd116"/><rect y="50" width="150" height="25" fill="#003893"/><rect y="75" width="150" height="25" fill="#ce1126"/>'}
+else if(f[0]=='x'){const o=c[2]?24:20,cr=(w,col)=>`<path d="M${56-w/2} 0h${w}v100h-${w}zM0 ${50-w/2}h150v${w}H0z" fill="${col}"/>`;s=`<rect width="150" height="100" fill="${c[0]}"/>`+cr(o,c[1])+(c[2]?cr(12,c[2]):'')}
+else s=c.map((x,i)=>f[0]=='v'?`<rect x="${i*150/c.length}" width="${150/c.length+.5}" height="100" fill="${x}"/>`:`<rect y="${i*100/c.length}" width="150" height="${100/c.length+.5}" fill="${x}"/>`).join('');
+s+='<rect x=".75" y=".75" width="148.5" height="98.5" fill="none" stroke="#7d9296" stroke-width="1.5"/>'}
+if(k=='clock'){v='0 0 200 200';const h=(an,len,w)=>{const t=an*Math.PI/180;return`<path d="M100 100L${100+len*Math.sin(t)} ${100-len*Math.cos(t)}" stroke="#17292e" stroke-width="${w}" stroke-linecap="round"/>`};s='<circle cx="100" cy="100" r="96" fill="#b51f31"/><circle cx="100" cy="100" r="84" fill="#fff"/>'+[...Array(12)].map((_,i)=>{const t=(i+1)*Math.PI/6;return`<text x="${100+68*Math.sin(t)}" y="${107-68*Math.cos(t)}" font-family="Fredoka,sans-serif" font-weight="600" font-size="20" text-anchor="middle" fill="#17292e">${i+1}</text>`}).join('')+h((a%12+b/60)*30,36,9)+h(b*6,56,5)+'<circle cx="100" cy="100" r="7" fill="#b51f31"/>'}
+if(k=='pie'){v='0 0 200 200';for(let i=0;i<b;i++){const p=t=>`${100+90*Math.sin(t)} ${100-90*Math.cos(t)}`,x=2*Math.PI/b;s+=`<path d="M100 100L${p(i*x)}A90 90 0 ${b<2?1:0} 1 ${p((i+1)*x)}Z" fill="${i<a?'#b51f31':'#ffe9b0'}" stroke="#17292e" stroke-width="3"/>`}}
+if(k=='rect'){const u=140/Math.max(a,b*1.5);v='0 0 200 130';const w=a*u,h=b*u,x=(200-w)/2+(g?0:8),y=5;s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffd65e" stroke="#17292e" stroke-width="3"/>`;if(g){for(let i=1;i<a;i++)s+=`<path d="M${x+i*u} ${y}v${h}" stroke="#17292e"/>`;for(let i=1;i<b;i++)s+=`<path d="M${x} ${y+i*u}h${w}" stroke="#17292e"/>`}else s+=`<g fill="currentColor" font-family="Fredoka,sans-serif" font-size="16" text-anchor="middle"><text x="${x+w/2}" y="${y+h+18}">${a} m</text><text x="${x-20}" y="${y+h/2+5}">${b} m</text></g>`}
+if(k=='tri'){v='0 0 220 150';const u=Math.min(150/b,110/a);s=`<path d="M50 ${10+a*u}V10L${50+b*u} ${10+a*u}Z" fill="#8fd0cf" stroke="#17292e" stroke-width="3"/><path d="M50 ${a*u-4}h14v14" fill="none" stroke="#17292e" stroke-width="2"/><g fill="currentColor" font-family="Fredoka,sans-serif" font-size="16" text-anchor="middle"><text x="26" y="${15+a*u/2}">${a} m</text><text x="${50+b*u/2}" y="${28+a*u}">${b} m</text><text x="${62+b*u/2}" y="${4+a*u/2}" font-weight="700">?</text></g>`}
+return`<svg viewBox="${v}" role="img" aria-label="Figur til spørsmålet">${s}</svg>`}
+
+/* ---------- Lager: felles database, eller bare denne nettleseren ---------- */
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const S={players:{},days:{},quiz:{},meta:{},ready:false,local:false};
+let db=null,me=ls.get('rq-me'),diff=0,lb='sum',round=null,playing=false,stop=null,unsaved=0,lastAct=0;
+const toast=(t,ms=6000)=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,ms)};
+const chain={};
+function put(c,id,data){if(data)S[c][id]=data;else delete S[c][id];
+if(S.local){ls.set('rq-data',{players:S.players,days:S.days,quiz:S.quiz,meta:S.meta});return Promise.resolve()}
+const k=c+'/'+id;return chain[k]=(chain[k]||Promise.resolve()).then(async()=>{const go=()=>data?db.doc(k).set(data):db.doc(k).delete();try{await go()}catch(e){if(e?.code=='unavailable'||e?.code=='resource_exhausted'){await new Promise(r=>setTimeout(r,1500+Math.random()*1000));try{await go();return}catch{}}toast(e?.code=='invalid_argument'?'Poengene ble ikke lagret. Du må være invitert som redaktør for å spille med.':'Poengene ble ikke lagret. Sjekk nettet og prøv igjen.',9000)}})}
+/* Felles ledertavle: Firebase Realtime Database over REST. Familiekoden ligger bare i lenka, aldri i denne fila. */
+const FIREBASE='';
+const KODE=(()=>{const h=location.hash.slice(1);if(/^[a-z0-9]{16,}$/.test(h)){ls.set('rq-kode',h);return h}return ls.get('rq-kode')})();
+function firebase(url,kode){const root=url.replace(/\/+$/,'')+'/familier/'+kode,L={};let tree={},live=false,busy=false,out=ls.get('rq-ut')||{};
+const old=ls.get('rq-data');if(old){for(const c in old)for(const i in old[c])out[c+'/'+i]??=old[c][i];ls.set('rq-ut',out);ls.set('rq-data',null)}
+const setAt=(p,v)=>{const k=p.split('/').filter(Boolean);if(!k.length){tree=v||{};return}let t=tree;for(const x of k.slice(0,-1))t=t[x]??={};if(v==null)delete t[k.at(-1)];else t[k.at(-1)]=v};
+const emit=c=>{const m={...tree[c]};for(const k in out){const [a,i]=k.split('/');if(a==c)out[k]?m[i]=out[k]:delete m[i]}L[c]?.({docs:Object.entries(m).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:false}})};
+const all=()=>Object.keys(L).forEach(emit);
+const push=async()=>{if(busy)return;busy=true;for(const k of Object.keys(out)){const v=out[k];try{const r=await fetch(root+'/'+k+'.json',{method:v?'PUT':'DELETE',body:v?JSON.stringify(v):undefined});if(r.status==401||r.status==403){toast('Poengene kom ikke fram. Åpne lenka du fikk fra familien på nytt.',9000);break}if(!r.ok)break;setAt(k,v);if(out[k]===v){delete out[k];ls.set('rq-ut',out)}}catch{break}}busy=false};
+const open=()=>{const es=new EventSource(root+'.json'),on=f=>e=>{const d=JSON.parse(e.data);if(!d)return;f(d);live=true;ls.set('rq-tre',tree);all();push()};
+es.addEventListener('put',on(d=>setAt(d.path,d.data)));es.addEventListener('patch',on(d=>{for(const k in d.data)setAt(d.path+'/'+k,d.data[k])}));
+es.onerror=()=>{if(es.readyState==2)setTimeout(open,8000)}};
+setTimeout(()=>{const t=ls.get('rq-tre');if(!live&&t){tree=t;all();toast('Du er uten nett. Poengene sendes når du er på nett igjen.')}},6000);
+setInterval(push,15000);addEventListener('online',push);
+const save=(k,v)=>{out[k]=v;ls.set('rq-ut',out);push();return Promise.resolve()};
+return{collection:c=>({onSnapshot(f){L[c]=f;if(Object.keys(L).length==4)open()}}),doc:k=>({set:v=>save(k,v),delete:()=>save(k,null)})}}
+async function connect(){if(!KODE){$('status').innerHTML='<p class="note"><b>Du trenger familielenka.</b> Åpne quizen med lenka du har fått tilsendt.</p>';return}const slow=setTimeout(()=>{if(!S.ready)$('status').innerHTML='<p class="note">Får ikke hentet spillerne ennå. Sjekk nettet. Siden prøver videre.</p>'},10000);
+if(FIREBASE)db=firebase(FIREBASE,KODE);
+if(!db){clearTimeout(slow);Object.assign(S,ls.get('rq-data')||{});S.local=true;S.ready=true;boot();return}
+const got=new Set;for(const c of ['players','days','quiz','meta'])db.collection(c).onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());S[c]=m;if(!s.metadata.fromCache)got.add(c);if(got.size==4&&!S.ready){S.ready=true;clearTimeout(slow);boot()}else if(S.ready&&!playing)home()},()=>{clearTimeout(slow);S.ready=false;if(!playing)$('status').innerHTML='<p class="note">Mistet kontakten med ledertavla. Åpne siden på nytt.</p>'})}
+
+/* ---------- Tid og poeng ---------- */
+const today=()=>iso(new Date),limit=()=>S.meta.settings?.limit||60,over=()=>today()>dates[DAYS-1],early=()=>today()<dates[0];
+const dayDoc=(d=today())=>S.days[me+'_'+d]||{p:me,d,sec:0,pts:0,ok:0,n:0};
+const left=()=>Math.max(0,limit()*60-dayDoc().sec-unsaved);
+function flush(extra={}){if(!me||!S.players[me])return;const d=dayDoc(),n={...d,sec:d.sec+unsaved,pts:Math.min(300,d.pts+(extra.pts||0)),ok:d.ok+(extra.ok||0),n:d.n+(extra.n||0)};unsaved=0;put('days',me+'_'+n.d,n);return n.pts-d.pts}
+for(const e of ['pointerdown','keydown','input'])addEventListener(e,()=>lastAct=Date.now(),true);
+let dayNow=today();
+setInterval(()=>{if(playing&&!document.hidden&&Date.now()-lastAct<90000){unsaved++;if(unsaved>=30)flush();const t=$('tl');if(t)t.textContent=mins(left())}
+if(today()!=dayNow){dayNow=today();if(!playing&&S.ready)home()}},1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&unsaved)flush()});
+const mins=s=>s<=0?'0 min':s<60?'under 1 min':Math.ceil(s/60)+' min';
+
+/* ---------- Forsiden ---------- */
+const WP=['lys','tre','gave','kjelke','snomann','kopp','vott','lykt','rakett'],DN=['Lille julaften','Julaften','1. juledag','2. juledag','27. desember','28. desember','29. desember','30. desember','Nyttårsaften'];
+const LV=[['Lett','Passer fra rundt 10 år'],['Middels','Ungdom og voksne som vil kose seg'],['Vrien','For dem som vil ha motstand']];
+const GM=[['sprint','klokke','Regnesprint','Så mange du klarer på ett minutt','#ffd65e'],['memory','kort','Huskespill','Finn parene med få trekk','#a9dcea'],['ord','brev','Ordgåta','Fem bokstaver, seks forsøk','#ffc2b0'],['sim','sim','Dyrerekka','Husk en rekke som vokser','#9fdcc0']];
+function home(){playing=false;$('play').hidden=true;$('home').hidden=false;const p=S.players[me],t=today(),q=i=>S.quiz[me+'_'+dates[i]];
+$('sub').textContent=over()?'Ferdigspilt':early()?'Starter 23. desember':DN[dates.indexOf(t)]+(t==dates[8]?', siste dag':'');
+$('me').hidden=!p;if(p)$('me').innerHTML=art(p.av)+`<span>${esc(p.name)}</span>`;
+$('wall').innerHTML=dates.map((d,i)=>{const open=d<=t,x=p&&q(i),st=x?.done?x.pts+' p':x?'Fortsett':d==t?'Spill':'';return`<button class="win ${open?'open':'shut'} ${d==t&&!x?.done?'now':''}" data-i="${i}" aria-label="${DN[i]}${!open?', ikke åpnet ennå':x?.done?', ferdig, '+x.pts+' poeng':''}">${art(WP[i])}<b>${23+i}</b>${st?`<i>${st}</i>`:''}</button>`}).join('');
+const L=left(),any=Object.keys(S.players).length;
+$('status').innerHTML=!S.ready?'<p class="note">Henter spillerne …</p>':(S.local?'<p class="note">Den felles ledertavla er ikke koblet til ennå. Poengene dine lagres her og sendes inn når den er klar.</p>':'')+(p?`<div class="time">${art('klokke')}<b>${over()?'Quizen er slutt. Takk for i år!':L?mins(L)+' spilletid igjen i dag':'Spilletiden er brukt opp. Velkommen tilbake i morgen!'}</b><div class="meter"><div style="width:${L/limit()/.6}%"></div></div></div>`:'');
+$('who').hidden=!S.ready||!!p||!any||!$('form').hidden;
+$('people').innerHTML=Object.entries(S.players).sort((a,b)=>a[1].at-b[1].at).map(([id,x])=>`<button data-id="${esc(id)}">${art(x.av)}${esc(x.name)}</button>`).join('')+`<button data-id="+">${art('miks')}Ny spiller</button>`;
+if(S.ready&&!any&&$('form').hidden)form();
+const lv=p?.lvl||0,off=!p||!L||over()||early();
+if(lv+diff>2||lv+diff<0)diff=0;
+$('diff').innerHTML=[[-1,'Lettere'],[0,'Mitt nivå'],[1,'Vanskeligere']].filter(x=>lv+x[0]>=0&&lv+x[0]<=2).map(([v,n])=>`<button data-d="${v}" aria-pressed="${v==diff}">${n}</button>`).join('');
+$('themes').innerHTML=['miks',...BASE].map(k=>`<button class="tile" data-t="${k}" style="background:${TH[k][1]}" ${off?'disabled':''}>${art(k)}<b>${TH[k][0]}</b></button>`).join('');
+$('games').innerHTML=GM.map(g=>`<button class="tile" data-g="${g[0]}" style="background:${g[4]}" ${off?'disabled':''}>${art(g[1])}<b>${g[2]}</b><span>${g[3]}</span></button>`).join('');
+board();$('limit').value=limit();$('limby').textContent=S.meta.settings?.by?`Sist endret av ${S.meta.settings.by}`:''}
+function scores(day){return Object.entries(S.players).map(([id,x])=>{let pts=0,ok=0,n=0,w=0;for(const d of Object.values(S.days))if(d.p==id&&(!day||d.d==day)){pts+=d.pts;ok+=d.ok;n+=d.n}for(const d of Object.values(S.quiz))if(d.p==id){if(d.done)w++;if(!day||d.on==day){pts+=d.pts;ok+=d.ok;n+=d.i}}return{id,...x,pts,ok,n,w}}).sort((a,b)=>b.pts-a.pts||a.name.localeCompare(b.name,'nb'))}
+function board(){const s=scores(lb=='day'?today():''),max=s[0]?.pts||1;
+$('lbt').innerHTML=[['sum','Totalt'],['day','I dag']].map(([k,n])=>`<button data-l="${k}" aria-pressed="${k==lb}">${n}</button>`).join('');
+$('board').innerHTML=s.length?s.map(x=>{const r=s.findIndex(y=>y.pts==x.pts)+1;return`<div class="rank ${r==1&&x.pts?'first':''}"><b>${r}</b>${art(x.av)}<div><strong>${esc(x.name)}</strong><small>${LV[x.lvl]?.[0]||''} · ${x.w} av 9 luker${x.n?` · ${Math.round(x.ok/x.n*100)} % riktig`:''}</small><div class="bar"><div style="width:${x.pts/max*100}%"></div></div></div><em>${x.pts}</em></div>`}).join(''):'<p class="note">Ledertavla fylles når den første spilleren er på plass.</p>';
+const f=scores(''),fin=over()||today()==dates[8];$('lbh').textContent=over()?'Årets vinnere':'Ledertavle';
+$('podium').innerHTML=fin&&f.length>1?`<div class="podium">${[1,0,2].filter(i=>f[i]).map(i=>`<div>${art(f[i].av)}${esc(f[i].name)}<span style="padding:${[34,20,10][i]}px 0">${i+1}</span></div>`).join('')}</div>`:''}
+
+/* ---------- Spillerskjema ---------- */
+let F={};const AV=['rev','ugle','bjorn','nisse','elg','katt','pingvin','bokser'];
+function form(id){const p=S.players[id];F=p?{id,av:p.av,lvl:p.lvl}:{av:AV[Object.keys(S.players).length%8],lvl:1};$('fname').value=p?.name||'';$('fh').textContent=p?'Endre spiller':'Ny spiller';$('fdel').hidden=!p;$('fdel').textContent='Slett spiller';$('fcancel').hidden=!Object.keys(S.players).length;$('ferr').textContent='';$('form').hidden=false;$('who').hidden=true;fdraw()}
+function fdraw(){$('favs').innerHTML=AV.map(a=>`<button type="button" data-a="${a}" aria-label="${a}" aria-pressed="${a==F.av}">${art(a)}</button>`).join('');$('flvl').innerHTML=LV.map((l,i)=>`<button type="button" data-v="${i}" aria-pressed="${i==F.lvl}"><b>${l[0]}</b>${l[1]}</button>`).join('')}
+$('favs').onclick=e=>{const b=e.target.closest('button');if(b){F.av=b.dataset.a;fdraw()}};
+$('flvl').onclick=e=>{const b=e.target.closest('button');if(b){F.lvl=+b.dataset.v;fdraw()}};
+$('fcancel').onclick=()=>{$('form').hidden=true;home()};
+$('form').onsubmit=e=>{e.preventDefault();const name=$('fname').value.trim();if(!S.ready)return;if(!name){$('ferr').textContent='Skriv inn et navn.';return}
+if(Object.entries(S.players).some(([i,x])=>i!=F.id&&x.name.toLowerCase()==name.toLowerCase())){$('ferr').textContent='Det navnet er tatt.';return}
+const id=F.id||'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);put('players',id,{name,av:F.av,lvl:F.lvl,at:S.players[id]?.at||Date.now()});setMe(id);$('form').hidden=true;home();scrollTo(0,0)};
+$('fdel').onclick=()=>{if($('fdel').textContent=='Slett spiller'){$('fdel').textContent='Trykk igjen for å slette';return}const id=F.id;for(const c of ['days','quiz'])for(const k in S[c])if(S[c][k].p==id)put(c,k,null);put('players',id,null);setMe(null);$('form').hidden=true;home()};
+function setMe(id){if(unsaved)flush();me=id;ls.set('rq-me',id);diff=0}
+$('people').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.id=='+')form();else{setMe(b.dataset.id);home()}};
+$('me').onclick=()=>sheet();
+function sheet(){const id=me;$('status').innerHTML=`<div class="note"><b>${esc(S.players[id].name)}</b><div class="row" style="margin-top:10px"><button class="btn" id="swap">Bytt spiller</button><button class="btn alt" id="edit">Endre profil</button></div></div>`;$('swap').onclick=()=>{setMe(null);home()};$('edit').onclick=()=>{home();form(id);$('form').scrollIntoView({block:'start'})};$('status').scrollIntoView({block:'center'})}
+$('diff').onclick=e=>{const b=e.target.closest('button');if(b){diff=+b.dataset.d;home()}};
+$('lbt').onclick=e=>{const b=e.target.closest('button');if(b){lb=b.dataset.l;board()}};
+$('limit').onchange=e=>{if(S.ready)put('meta','settings',{limit:+e.target.value,by:S.players[me]?.name||''}).then(()=>home())};
+$('wall').onclick=e=>{const b=e.target.closest('button');if(!b||!S.ready)return;const i=+b.dataset.i,p=S.players[me];
+if(dates[i]>today())return toast(`Denne luka åpner ${23+i}. desember.`);
+if(!p){toast('Velg hvem som spiller først.');($('form').hidden?$('who'):$('form')).scrollIntoView({block:'center'});return}
+const x=S.quiz[me+'_'+dates[i]];if(x?.done)return toast(`Du fikk ${x.pts} poeng her, med ${x.ok} av 10 riktige.`);
+if(over())return toast('Quizen er slutt for i år.');if(!left())return toast('Spilletiden er brukt opp i dag.');
+const l=x?.lvl??p.lvl;round={day:i,l,q:daily(i,l),i:x?.i||0,pts:x?.pts||0,ok:x?.ok||0,st:x?.st||0,m:x?.m||[]};begin();quiz()};
+$('themes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=S.players[me].lvl+diff;round={th:b.dataset.t,l,v:[3,5,8][diff+1],q:free(b.dataset.t,l),i:0,pts:0,ok:0,st:0,m:[]};begin();quiz()};
+$('games').onclick=e=>{const b=e.target.closest('button');if(b){begin();GAMES[b.dataset.g](S.players[me].lvl)}};
+function begin(){playing=true;lastAct=Date.now();$('home').hidden=true;$('play').hidden=false;scrollTo(0,0)}
+function leave(){if(stop){stop();stop=null}if(unsaved)flush();round=null;home();scrollTo(0,0)}
+
+/* ---------- Quiz ---------- */
+const head=(t,title,sub,dots,pic)=>`<div class="phead" style="--fc:${t}"><div class="wrap"><div class="pbar"><button class="x" id="quit">Avslutt</button><div class="dots">${dots||''}</div><span id="tl" style="font-weight:800" title="Spilletid igjen">${mins(left())}</span></div><div class="pic"><div><b>${title}</b>${sub}</div>${art(pic)}</div></div></div>`;
+function quiz(){const R=round,q=R.q[R.i];if(!q)return finish();const [tn,tc]=TH[q.t];
+$('play').innerHTML=head(tc,tn,`Spørsmål ${R.i+1} av ${R.q.length}`,R.q.map((_,i)=>`<i class="${i==R.i?'c':R.m[i]||''}"></i>`).join(''),q.t)+`<div class="quiz"><h2 id="qh" tabindex="-1">${esc(q.q)}</h2>${q.p?`<div class="fig">${figure(q.p)}</div>`:''}<div class="answer" id="ans"></div><div id="fb" aria-live="polite"></div></div>`;
+$('quit').onclick=()=>R.day!=null?leave():finish();ASK[q.k]($('ans'),q,ratio=>done(q,ratio));scrollTo(0,0)}
+const B=(html,fn,c='opt')=>{const b=document.createElement('button');b.className=c;b.innerHTML=html;b.onclick=()=>fn(b);return b};
+const lock=el=>el.querySelectorAll('button,input').forEach(b=>b.disabled=true);
+const norm=s=>s.toLowerCase().trim().replace(/[.!?«»"]/g,'').replace(/^(en|ei|et|å|the|a|an) (?=.{2})/,'').replace(/\s+/g,' ');
+const ASK={
+mc(el,q,cb){q.o.forEach(o=>el.append(B(esc(o),b=>{lock(el);const ok=o==q.a;b.classList.add(ok?'good':'bad');[...el.children].find(x=>x.textContent==q.a)?.classList.add('good');cb(+ok)})))},
+nu(el,q,cb){field(el,q,v=>{const n=parseFloat(v.replace(/\s/g,'').replace(',','.'));return isNaN(n)?null:Math.abs(n-q.a)<1e-6},cb,'decimal')},
+tx(el,q,cb){field(el,q,v=>v.trim()?q.a.map(norm).includes(norm(v)):null,cb,'text')},
+or(el,q,cb){const s=[];const go=B('Svar',()=>{lock(el);const r=s.filter((x,i)=>x==q.a[i]).length/q.a.length;bs.forEach((b,i)=>b.classList.add(s.indexOf(q.o[i])==q.a.indexOf(q.o[i])?'good':'bad'));cb(r)},'btn');go.disabled=true;
+const bs=q.o.map(o=>B(`<span class="n">–</span>${esc(o)}`,()=>{const i=s.indexOf(o);i<0?s.push(o):s.splice(i);bs.forEach((b,j)=>{const n=s.indexOf(q.o[j]);b.firstChild.textContent=n<0?'–':n+1;b.classList.toggle('sel',n>=0)});go.disabled=s.length<q.o.length}));el.append(...bs,go)},
+pa(el,q,cb){const m={};let L=null,Rr=null;const g=document.createElement('div');g.className='two';const l=document.createElement('div'),r=document.createElement('div');g.append(l,r);
+const go=B('Svar',()=>{lock(el);let n=0;q.a.forEach(([a,b],i)=>{const ok=m[i]!=null&&q.o[m[i]]==b;n+=ok;lb[i].classList.add(ok?'good':'bad');rb[m[i]].classList.add(ok?'good':'bad')});cb(n/q.a.length)},'btn');
+const draw=()=>{lb.forEach((b,i)=>{b.classList.toggle('sel',L==i||m[i]!=null);b.firstChild.textContent=m[i]!=null?i+1:''});rb.forEach((b,j)=>{const i=Object.keys(m).find(k=>m[k]==j);b.classList.toggle('sel',Rr==j||i!=null);b.firstChild.textContent=i!=null?+i+1:''});go.disabled=Object.keys(m).length<q.a.length};
+const join=()=>{if(L!=null&&Rr!=null){m[L]=Rr;L=Rr=null}draw()};
+const lb=q.a.map((x,i)=>B(`<span class="n" style="min-width:0;margin-right:5px"></span>${esc(x[0])}`,()=>{if(m[i]!=null){delete m[i];L=i}else L=L==i?null:i;join()}));
+const rb=q.o.map((x,j)=>B(`<span class="n" style="min-width:0;margin-right:5px"></span>${esc(x)}`,()=>{const k=Object.keys(m).find(k=>m[k]==j);if(k!=null)delete m[k];Rr=Rr==j?null:j;join()}));
+l.append(...lb);r.append(...rb);el.append(g,go);draw()},
+mu(el,q,cb){const s=new Set;const go=B('Svar',()=>{lock(el);let h=0,w=0;bs.forEach((b,i)=>{const o=q.o[i],r=q.a.includes(o);if(s.has(o))r?h++:w++;if(r)b.classList.add('good');else if(s.has(o))b.classList.add('bad')});cb(Math.max(0,(h-w)/q.a.length))},'btn');go.disabled=true;
+const bs=q.o.map(o=>B(esc(o),b=>{s.has(o)?s.delete(o):s.add(o);b.classList.toggle('sel');b.setAttribute('aria-pressed',s.has(o));go.disabled=!s.size}));const t=document.createElement('p');t.textContent='Velg alle som passer.';el.append(t,...bs,go)},
+es(el,q,cb){const u=q.u?' '+q.u:'',mid=Math.round((q.min+q.max)/2),st=q.a==mid?q.min:mid;el.innerHTML=`<div class="slide"><output id="ov">${st}${u}</output><input type="range" id="or" aria-label="Ditt anslag" min="${q.min}" max="${q.max}" value="${st}"><div class="row"><button class="btn alt" data-s="-1">Mindre</button><button class="btn alt" data-s="1">Mer</button></div></div>`;const i=$('or'),d=()=>$('ov').textContent=i.value+u;i.oninput=d;el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{i.value=+i.value+ +b.dataset.s;d()});
+el.append(B('Svar',()=>{lock(el);const x=Math.abs(i.value-q.a);cb(x<=q.tol?1:Math.max(0,Math.round((1-(x-q.tol)/(4*q.tol))*10)/10),true)},'btn'))},
+sc(el,q,cb){const s=[],w=document.createElement('div');w.className='word';const g=document.createElement('div');g.className='letters';const go=B('Svar',()=>{lock(el);cb(+(s.map(i=>q.o[i]).join('')==q.a))},'btn');
+const d=()=>{w.textContent=s.map(i=>q.o[i]).join('');bs.forEach((b,i)=>b.disabled=s.includes(i));go.disabled=s.length<q.o.length};const bs=q.o.map((c,i)=>B(c,()=>{s.push(i);d()},''));g.append(...bs);const un=B('Angre',()=>{s.pop();d()},'btn alt');el.append(w,g,un,go);d()}};
+function field(el,q,test,cb,mode){const f=document.createElement('form');f.className='answer';f.innerHTML=`<input id="inp" aria-label="Svar" inputmode="${mode}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${q.u?'Svar i '+esc(q.u):'Skriv svaret'}"><button class="btn">Svar</button>`;f.onsubmit=e=>{e.preventDefault();const r=test(f.firstChild.value);if(r===null)return f.firstChild.focus();lock(el);cb(+r)};el.append(f)}
+const right=q=>q.k=='or'?q.a.join(' → '):q.k=='pa'?q.a.map(x=>x.join(' – ')).join(', '):q.k=='mu'?q.a.join(', '):q.k=='tx'?q.a[0][0].toUpperCase()+q.a[0].slice(1):q.k=='nu'||q.k=='es'?no(q.a)+(q.u?' '+q.u:''):q.a;
+function done(q,ratio){const R=round,full=ratio==1,v=R.day!=null?20:R.v;let p=Math.round(v*ratio),bonus=0;R.st=full?R.st+1:0;if(full&&R.st%3==0)bonus=R.day!=null?5:2;R.pts+=p+bonus;R.ok+=full?1:0;R.m[R.i]=full?'g':ratio>0?'p':'r';R.i++;
+if(R.day!=null){const d=dates[R.day];put('quiz',me+'_'+d,{p:me,d,on:today(),lvl:R.l,i:R.i,pts:R.pts,ok:R.ok,st:R.st,m:[...R.m],done:R.i>=R.q.length})}
+$('fb').innerHTML=`<div class="fb"><b style="color:var(${full?'--ok':ratio?'--ink':'--no'})">${full?'Riktig!':ratio?'Delvis riktig':'Ikke helt'} ${p+bonus?`+${p+bonus} poeng`:''}</b>${bonus?'<p>Tre på rad gir ekstra.</p>':''}${full&&q.k!='es'?'':`<p>Svar: <strong>${esc(right(q))}</strong></p>`}${q.e?`<p>${esc(q.e)}</p>`:''}<button class="btn" id="next">${R.i<R.q.length?'Neste':'Se resultatet'}</button></div>`;
+$('next').onclick=quiz;$('next').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function finish(){const R=round;if(R.day!=null){if(unsaved)flush();result(R.pts,`${R.ok} av 10 riktige i luke ${23+R.day}`,null)}else{if(!R.i)return leave();const g=flush({pts:R.pts,ok:R.ok,n:R.i});result(g,`${R.ok} av ${R.i} riktige i ${TH[R.th][0].toLowerCase()}`,g<R.pts?'Du har nådd dagens tak på 300 poeng for temaer og spill.':null,()=>{round={...R,q:free(R.th,R.l),i:0,pts:0,ok:0,st:0,m:[]};quiz()})}}
+function result(pts,txt,note,again){round=null;stop=null;const s=scores(''),r=s.findIndex(x=>x.id==me)+1;$('play').innerHTML=`<div class="quiz end">${art(pts?'pokal':S.players[me].av)}<div class="big">${pts}</div><h2>poeng</h2><p>${esc(txt)}</p>${note?`<p>${note}</p>`:''}<p><b>Du ligger på ${r}. plass.</b></p><div class="row">${again&&left()?'<button class="btn" id="again">Én runde til</button>':''}<button class="btn ${again&&left()?'alt':''}" id="back">Til hytta</button></div></div>`;$('back').onclick=leave;if($('again'))$('again').onclick=again;scrollTo(0,0)}
+
+/* ---------- Små spill ---------- */
+const gend=(k,l,p,t,o)=>{if(stop){stop();stop=null}const g=flush({pts:p,...o});result(g,t,g<p?'Du har nådd dagens tak på 300 poeng for temaer og spill.':null,()=>GAMES[k](l))};
+const ghead=(k,sub)=>{const g=GM.find(x=>x[0]==k);return head(g[4],g[2],`<span id="gs">${sub}</span>`,'',g[1])};
+const W5=[['SKOLE','KAKAO','BANAN','TIGER','KLOVN','TROLL','STEIN','GRØNN','SVANE','KRONE','NISSE','LAMPE','KJOLE','TAVLE','FROSK','SLOTT','PIZZA','FJELL','LEKSE','JAKKE','BUKSE'],['SKRUE','BJØRK','TRAPP','HAVRE','FJORD','STORM','KVELD','NATUR','SPRÅK','TEKST','SPILL','KJEKS','KRYSS','TORSK','GRYTE','HYTTE','SETER','DRAGE','MASKE','HEKLE','PUSLE'],['ETIKK','KVOTE','FABEL','AKSJE','MORAL','IRONI','EPOKE','DOGME','FOKUS','KONTO','KVASS','ATLAS','CELLO','ZEBRA','TVIST','ANGST','RYKTE','FLUKT','GNIST','SKJÆR']];
+const GAMES={
+sprint(l){let n=0,t=60,a,v='';const r=Math.random;const next=()=>{const o=rn(r,0,l?2:1);let x,y;if(o==0){x=rn(r,l*8+3,l*25+15);y=rn(r,l*5+2,l*20+10);a=x+y;$('sm').firstChild.textContent=`${x} + ${y}`}else if(o==1){y=rn(r,2,l*18+9);a=rn(r,2,l*20+10);$('sm').firstChild.textContent=`${a+y} − ${y}`}else{x=rn(r,3,l==2?15:10);y=rn(r,3,9);a=x*y;$('sm').firstChild.textContent=`${x} × ${y}`}v='';d()};
+const d=()=>$('sv').textContent=v||' ';
+$('play').innerHTML=ghead('sprint','60 sekunder')+`<div class="quiz"><div class="sum" id="sm"><div></div><div id="sv" style="color:var(--teal)"></div></div><div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9,'Slett',0,'Hopp'].map(x=>`<button ${typeof x=='string'?'style="font-size:18px"':''}>${x}</button>`).join('')}</div></div>`;
+const key=k=>{if(k=='Slett')v=v.slice(0,-1);else if(k=='Hopp')return next();else v=(v+k).slice(0,4);d();if(+v===a&&v){n++;next()}};
+$('pad').onclick=e=>{const b=e.target.closest('button');if(b)key(b.textContent)};const kd=e=>{if(/^\d$/.test(e.key))key(e.key);if(e.key=='Backspace')key('Slett')};addEventListener('keydown',kd);
+const iv=setInterval(()=>{t--;$('gs').textContent=`${t} sekunder igjen, ${n} riktige`;if(t<=0)gend('sprint',l,Math.min(40,Math.round(n*2.5)),`${n} riktige på ett minutt`)},1000);
+stop=()=>{clearInterval(iv);removeEventListener('keydown',kd)};$('quit').onclick=leave;next()},
+memory(l){const r=Math.random;let ps;if(l==0)ps=some(r,['rev','ugle','bjorn','nisse','elg','katt','pingvin','bokser','snomann','gave','kopp','rakett'],6).map(x=>[art(x),art(x)]);else if(l==1)ps=some(r,[...ENG[0],...ENG[1]],8).map(x=>x.map(esc));else{const u=new Set;ps=[];while(ps.length<8){const a=rn(r,3,12),b=rn(r,3,12);if(!u.has(a*b)){u.add(a*b);ps.push([`${a} × ${b}`,''+a*b])}}}
+const c=shuf(r,ps.flatMap((p,i)=>p.map(h=>({i,h}))));let up=[],hit=0,mv=0,busy=false,to;
+$('play').innerHTML=ghead('memory',['Finn like bilder','Finn norsk og engelsk ord','Finn regnestykke og svar'][l])+`<div class="quiz"><div class="mem">${c.map((_,i)=>`<button aria-label="Kort ${i+1}"></button>`).join('')}</div></div>`;const bs=[...$('play').querySelectorAll('.mem button')];
+bs.forEach((b,i)=>b.onclick=()=>{if(busy||up.includes(i)||b.classList.contains('hit'))return;b.classList.add('up');b.innerHTML=c[i].h;up.push(i);if(up.length<2)return;mv++;$('gs').textContent=`${mv} trekk`;const [x,y]=up;busy=true;const ok=c[x].i==c[y].i;to=setTimeout(()=>{[x,y].forEach(j=>{bs[j].classList.remove('up');if(ok)bs[j].classList.add('hit');else bs[j].innerHTML=''});up=[];busy=false;if(ok&&++hit==ps.length)gend('memory',l,Math.max(10,40-Math.max(0,Math.round((mv-ps.length*1.6)*2))),`${ps.length} par på ${mv} trekk`)},ok?450:1100)});
+stop=()=>clearTimeout(to);$('quit').onclick=leave},
+ord(l){const w=pk(Math.random,W5[l]),g=[];let v='',end=false,to;const st={};
+$('play').innerHTML=ghead('ord','Grønn: rett plass. Gul: finnes i ordet.')+`<div class="quiz"><div class="grid" id="gr">${'<div><span></span><span></span><span></span><span></span><span></span></div>'.repeat(6)}</div><div class="keys" id="ks">${['QWERTYUIOPÅ','ASDFGHJKLØÆ','ZXCVBNM'].map((x,i)=>`<div>${i==2?'<button class="w">Svar</button>':''}${[...x].map(k=>`<button>${k}</button>`).join('')}${i==2?'<button class="w">Slett</button>':''}</div>`).join('')}</div></div>`;
+const row=()=>[...$('gr').children[g.length]?.children||[]],d=()=>row().forEach((s,i)=>s.textContent=v[i]||'');
+const key=k=>{if(end)return;if(k=='Slett')v=v.slice(0,-1);else if(k=='Svar'){if(v.length<5)return toast('Ordet må ha fem bokstaver.',2000);const m=Array(5).fill(0),rest=[];for(let i=0;i<5;i++)v[i]==w[i]?m[i]=2:rest.push(w[i]);for(let i=0;i<5;i++)if(!m[i]&&rest.includes(v[i])){m[i]=1;rest.splice(rest.indexOf(v[i]),1)}
+row().forEach((s,i)=>{s.classList.add('a'+m[i]);st[v[i]]=Math.max(st[v[i]]??0,m[i])});$('ks').querySelectorAll('button').forEach(b=>{if(b.textContent in st)b.className='a'+st[b.textContent]});g.push(v);const won=v==w;v='';if(won||g.length==6){end=true;to=setTimeout(()=>gend('ord',l,won?46-6*g.length:0,won?`Du fant ${w} på ${g.length} forsøk`:`Ordet var ${w}`),1100)}return}else if(v.length<5)v+=k;d()};
+$('ks').onclick=e=>{const b=e.target.closest('button');if(b)key(b.textContent)};const kd=e=>{const k=e.key.toUpperCase();if(e.target.tagName=='BUTTON'&&e.key=='Enter')return;if(/^[A-ZÆØÅ]$/.test(k))key(k);if(k=='BACKSPACE')key('Slett');if(k=='ENTER')key('Svar')};addEventListener('keydown',kd);stop=()=>{clearTimeout(to);removeEventListener('keydown',kd)};$('quit').onclick=leave},
+sim(l){const an=['rev','ugle','pingvin','katt'],co=['#8fd0cf','#ffd65e','#a9dcea','#f4a6b0'],s=[],sp=[650,520,380][l];let i=0,ok=false,dead=false;const wait=t=>new Promise(r=>setTimeout(r,t));
+$('play').innerHTML=ghead('sim','Følg med')+`<div class="quiz"><div class="sim">${an.map((a,j)=>`<button style="background:${co[j]}" aria-label="${a}">${art(a)}</button>`).join('')}</div></div>`;const bs=[...$('play').querySelectorAll('.sim button')];
+const fl=async(j,t)=>{bs[j].classList.add('on');await wait(t);bs[j].classList.remove('on')};
+const go=async()=>{ok=false;s.push(rn(Math.random,0,3));$('gs').textContent=`Følg med: ${s.length}`;await wait(700);for(const j of s){if(dead)return;await fl(j,sp);await wait(sp/3)}if(dead)return;i=0;ok=true;$('gs').textContent='Din tur'};
+bs.forEach((_,j)=>bs[j].onclick=()=>{if(!ok||dead)return;fl(j,180);if(j!=s[i]){ok=false;const n=s.length-1;return gend('sim',l,Math.min(40,n*4),`Du husket en rekke på ${n}`)}if(++i==s.length)go()});stop=()=>dead=true;$('quit').onclick=leave;go()}};
+
+/* ---------- Start ---------- */
+let resume=null;
+function boot(){if(me&&!S.players[me])me=null;if(resume?.R&&me){round=resume.R;resume=null;begin();quiz()}else home()}
+const start=d=>{resume=d||{};home();connect()};
+start();
+</script></body></html>
